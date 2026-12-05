@@ -425,7 +425,7 @@ function book(){const have=new Set(me().st);view(`
 /* ---- question games ---- */
 let R=null;
 function opts(x,n){const same=shuf(ALL.filter(y=>y.u===x.u&&y.w!==x.w)),other=shuf(pool().filter(y=>y.u!==x.u));return shuf([x,...[...same,...other].slice(0,n-1)])}
-function start(kind){const A=AGES[S.age];R={kind,seq:0,list:shuf(pool()).slice(0,A.n),k:0,right:0,coins:0,newSt:[],miss:[]};ask()}
+function start(kind){const A=AGES[S.age];R={kind,seq:0,bseq:0,list:shuf(pool()).slice(0,A.n),k:0,right:0,coins:0,newSt:[],miss:[]};ask()}
 function top(k,n){const pct=n?k/n:0;return `<div class="qtop"><button class="btn w" id="quit" aria-label="離開">✕</button>
  <div class="track"><div class="dots"></div><span class="hero" style="left:calc(14px + (100% - 58px) * ${pct})">${AGES[S.age].hero}</span><span class="chest">🎁</span></div>
  <span class="coin">🪙 ${me().coins}</span></div>`}
@@ -454,13 +454,20 @@ function ask(){
   bindPick('.blocks','.blk');
  }else if(k==='sent'){
   shell('句子少了一個字，是哪一個呢？',`<div class="sent" style="margin-top:4px"><div class="s" id="ss">${esc(x.s).replace(new RegExp('\\b'+x.w+'\\w*','i'),'<i id="blank">_____</i>')}</div><div class="tw">${esc(x.sz)}</div></div>
-   <div class="choices">${opts(x,4).map(o=>`<button class="ch" data-a="${esc(o.w)}">${esc(o.w)}</button>`).join('')}</div>`,x);
-  R.ans=x.w;R.hint=()=>{q(`[data-a="${x.w}"]`).classList.add('glow');$('blank').textContent=x.w};
+   <div class="choices">${opts(x,4).map(o=>`<button class="ch" data-a="${esc(o.w)}">${esc(o.w)}</button>`).join('')}</div>`,x,true);
+  R.ans=x.w;const rb=()=>speakBlank(x);rb();$('rep').onclick=rb;R.hint=()=>{q(`[data-a="${x.w}"]`).classList.add('glow');$('blank').textContent=x.w};
   R.onOk=()=>{$('ss').innerHTML=markS(x.s,x.w)};R.after=()=>speak(x.s);
   bindPick('.choices','.ch');
  }else if(k==='rocket'){rocket(x)}
 }
 const q=s=>$('stage').querySelector(s);
+function speakBlank(x){
+ const m=new RegExp('\\b'+x.w+'\\w*','i').exec(x.s);if(!m){speak(x.s);return}
+ const a=x.s.slice(0,m.index).trim(),b=x.s.slice(m.index+m[0].length).trim(),id=++R.bseq;
+ const ding=()=>{if(id!==R.bseq||R.locked)return;tone([1046]);if(/[a-z]/i.test(b))setTimeout(()=>{if(id===R.bseq&&!R.locked)say(b)},450)};
+ try{speechSynthesis.cancel()}catch(e){}
+ if(a)say(a,{end:()=>setTimeout(ding,150)});else ding();
+}
 function bindPick(wrap,sel){
  q(wrap).onclick=e=>{const b=e.target.closest(sel);if(!b||R.locked||b.disabled)return;
   if(b.dataset.a===R.ans){b.classList.add(R.kind==='bubble'?'pop':'ok');b.classList.remove('glow');resolve(true)}
@@ -572,11 +579,12 @@ function speed(){
  const P=shuf(pool());let qi=0,left=60,combo=0;
  R={kind:'speed',list:P,k:0,right:0,coins:0,newSt:[],miss:[],tot:0};
  const next=()=>{const x=P[qi++%P.length];R.x=x;R.hinted=false;R.locked=false;
-  $('sq').innerHTML=`<div class="pic">${x.e}</div><div class="zh">${esc(x.zh)}</div><div class="choices">${opts(x,4).map(o=>`<button class="ch en" data-a="${esc(o.w)}">${esc(o.w)}</button>`).join('')}</div>`};
+  $('sq').innerHTML=`<div class="pic">${x.e}</div><div class="zh">${esc(x.zh)}</div><div class="choices">${opts(x,4).map(o=>`<button class="ch en" data-a="${esc(o.w)}">${esc(o.w)}</button>`).join('')}</div>`;speak(x.w)};
  view(`<div class="qtop"><button class="btn w" id="quit" aria-label="離開">✕</button><div style="flex:1"><div class="timer"><i id="tb" style="width:100%"></i></div></div><span class="coin">🪙 ${me().coins}</span></div>
-  <div class="card"><div class="talk">${MASCOT}<p>看圖選英文字，越快越好！</p></div><div class="combo" id="cb"></div><div id="sq"></div>
+  <div class="card"><div class="talk">${MASCOT}<p>聽發音、看圖，選出英文字！</p><button class="btn rep" id="rep" aria-label="再聽一次">🔊</button></div><div class="combo" id="cb"></div><div id="sq"></div>
   <div class="fb" id="fb"></div><div class="acts" id="ctl"><button class="btn y" id="hint">💡 看答案</button></div></div>`,true);
  $('quit').onclick=()=>{stopTimer();menu()};
+ $('rep').onclick=()=>speak(R.x.w);
  $('hint').onclick=()=>{if(R.locked)return;R.hinted=true;q(`.ch[data-a="${R.x.w}"]`).classList.add('glow')};
  $('sq').onclick=e=>{const b=e.target.closest('.ch');if(!b||R.locked)return;R.locked=true;R.tot++;const x=R.x;
   if(b.dataset.a===x.w){b.classList.add('ok');R.right++;combo++;const c=(R.hinted?0:1)+(combo>=3&&!R.hinted?1:0);R.coins+=c;me().coins+=c;
