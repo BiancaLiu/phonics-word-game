@@ -244,9 +244,23 @@ main.play{padding-top:10px;padding-bottom:10px}
  .play .lrnR .wl{flex-wrap:wrap;overflow-x:visible;overflow-y:auto;min-height:0;flex:0 1 auto;align-content:flex-start;justify-content:center;background:#fff;border:3px solid var(--line);border-radius:20px;padding:10px}
  .play .lrn .pic{font-size:clamp(50px,calc(var(--avail) / 2.6),140px)}
 }
+.play .slots{gap:4px}.play .slots span{width:min(48px,calc((100vw - 64px) / var(--n,6) - 4px));height:min(58px,calc((100vw - 64px) / var(--n,6) + 6px));font-size:min(40px,calc((100vw - 64px) / var(--n,6) * .8));line-height:min(58px,calc((100vw - 64px) / var(--n,6) + 6px))}
+.play .tiles{gap:6px}.play .tiles .tile{width:min(54px,calc((100vw - 64px) / max(7,var(--n,7) / 2) - 6px));height:min(58px,calc((100vw - 64px) / max(7,var(--n,7) / 2)));font-size:min(32px,calc((100vw - 64px) / max(7,var(--n,7) / 2) * .6))}
+.play .ch{font-size:clamp(16px,4.4vw,28px)}
+@media(max-width:420px){.play .sent .s{font-size:18px}.play .ch{padding:4px}}
+@media(max-aspect-ratio:5/4){.play .bub{width:clamp(90px,calc((var(--avail) - 12px) / 2),190px)}}
 .play .answered .tiles,.play .answered #del{display:none}
 .play .mem{max-width:min(100%,calc((var(--avail) + 110px) * var(--k,1)));margin-inline:auto;margin-top:6px}
 @media(min-aspect-ratio:5/4){.play .bubbles{grid-template-columns:repeat(4,minmax(0,1fr))}.play .bub{width:clamp(90px,calc(var(--avail) + 20px),230px);font-size:clamp(40px,calc((var(--avail) + 20px) / 2.3),100px)}.play .pic{font-size:clamp(48px,calc(var(--avail) / 3),140px)}.play .choices{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bub .bz{position:absolute;left:0;right:0;top:72%;font:700 clamp(12px,2.2vh,16px) "Noto Sans TC";color:var(--ink)}
+.bub.glow .bz{display:none}
+.matbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.matbar .mats button{font:700 16px "Fredoka","Noto Sans TC";padding:4px 14px}
+.matbar .lvls button{min-width:44px;font:700 18px "Fredoka";padding:2px 10px;line-height:1.1}
+.matbar .lvls button small{display:block;font:500 10px "Noto Sans TC";color:var(--soft)}
+.units button.soon{opacity:.55}
+.soonmsg{background:var(--yl);border-radius:14px;padding:8px 12px;margin:4px 0 8px;font-size:15px}
+.games.off .game:not([data-g=book]){opacity:.35;pointer-events:none}
 .modal{position:fixed;inset:0;background:rgba(20,40,20,.45);z-index:20;display:grid;place-items:center;padding:16px}
 .sheet{background:#fff;border-radius:24px;padding:16px 18px;width:min(520px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 10px 0 rgba(0,0,0,.15)}
 .shead{display:flex;justify-content:space-between;align-items:center;font-size:20px}
@@ -286,9 +300,28 @@ const U=[
 {n:'Unit 7',b:['sh','ch'],w:[['shape','🔷','形狀','A circle is a shape.','圓形是一種形狀。'],['ship','🚢','船','The ship is on the sea.','船在海上。'],['shop','🏪','商店','Let us go to the shop.','我們去商店吧。'],['brush','🖌️','刷子；畫筆','I paint with a brush.','我用畫筆畫畫。'],['fish','🐟','魚','The fish can swim.','魚會游泳。'],['flash','⚡','閃光','I see a flash of light.','我看到一道閃光。'],['cherry','🍒','櫻桃','The cherry is red.','櫻桃是紅色的。'],['chick','🐥','小雞','The chick says peep.','小雞嗶嗶叫。'],['chin','🧔','下巴','Touch your chin.','摸摸你的下巴。'],['bench','🪑','長椅','Sit on the bench.','坐在長椅上。'],['branch','🌿','樹枝','The bird is on the branch.','鳥在樹枝上。'],['catch','⚾','接住','Catch the ball!','接住球！']]},
 {n:'Unit 8',b:['th','wh'],w:[['thick','📚','厚的','This book is thick.','這本書很厚。'],['thin','📄','薄的','The paper is thin.','這張紙很薄。'],['thumb','👍','大拇指','Show me your thumb.','給我看你的大拇指。'],['bath','🛁','洗澡','I take a bath every night.','我每天晚上洗澡。'],['math','➕','數學','I like math class.','我喜歡數學課。'],['teeth','🦷','牙齒','Brush your teeth.','刷刷你的牙齒。'],['whale','🐋','鯨魚','The whale is very big.','鯨魚非常大。'],['wheel','🛞','輪子','The car has a flat wheel.','車子的輪子沒氣了。'],['whip','🪢','鞭子','The rider has a whip.','騎士拿著一條鞭子。'],['whisk','🥣','打蛋器','Use a whisk to mix the eggs.','用打蛋器打蛋。'],['whisper','🤫','說悄悄話','Whisper in my ear.','在我耳邊說悄悄話。'],['white','⚪','白色','Snow is white.','雪是白色的。']]}
 ];
-const ALL=[];U.forEach((u,i)=>u.w.forEach(a=>ALL.push({w:a[0],e:a[1],zh:a[2],s:a[3],sz:a[4],u:i,bl:u.b.find(b=>a[0].includes(b))})));
-const ALLB=U.flatMap(u=>u.b);
-const SETS=[...U.map((u,i)=>({n:u.n,sub:u.b.join(' · '),units:[i]})),{n:'Review 1',sub:'Unit 1–4',units:[0,1,2,3]},{n:'Review 2',sub:'Unit 5–8',units:[4,5,6,7]},{n:'全部',sub:'96 個字',units:[0,1,2,3,4,5,6,7]}];
+/* ---- Our World (Second Edition): unit titles per level; words are filled in from the book's pages ---- */
+const OW={
+ 1:{t:['My Classroom','My World','My Family','My House','Cool Clothes','My Toys','My Body','Good Food','Animal Friends'],w:[]},
+ 2:{t:['Fun in Class','Boots and Bathing Suits','Fun in the Sun','Inside Our House','Day by Day','How Are You?','Awesome Animals','The World of Work',"Let's Eat!"],w:[[["reading","📖","閱讀","I like reading books.","我喜歡讀書。"],["counting","🔢","數數","We are counting to ten.","我們正在數到十。"],["coloring","🖍️","上色","She is coloring a picture.","她正在幫圖畫上色。"],["listening","👂","聽","I am listening to the teacher.","我正在聽老師說話。"],["cutting","✂️📄","剪","He is cutting paper.","他正在剪紙。"],["drawing","🎨","畫畫","I am drawing a cat.","我正在畫一隻貓。"],["talking","🗣️","說話","They are talking in class.","他們在課堂上說話。"],["writing","✍️","書寫","She is writing her name.","她正在寫她的名字。"],["gluing","🖇️","黏貼","We are gluing the pictures.","我們正在黏貼圖片。"],["erasing","🧽","擦","He is erasing the board.","他正在擦白板。"],["glue","🧴","膠水","Can I use your glue?","我可以用你的膠水嗎？"],["marker","🖊️","馬克筆","I have a blue marker.","我有一枝藍色馬克筆。"],["notebook","📓","筆記本","Open your notebook.","打開你的筆記本。"],["scissors","✂️","剪刀","Be careful with the scissors.","用剪刀要小心。"],["paintbrush","🖌️","畫筆","I paint with a paintbrush.","我用畫筆畫畫。"]],[["hat","👒","帽子","I wear a hat in the sun.","我在太陽下戴帽子。"],["skirt","👗","裙子","She has a red skirt.","她有一件紅裙子。"],["gloves","🧤","手套","My gloves are warm.","我的手套很暖和。"],["boots","🥾","靴子","Put on your boots.","穿上你的靴子。"],["raincoat","🧥🌧️","雨衣","Wear your raincoat. It is rainy.","穿上雨衣，下雨了。"],["bathing suit","🩱","泳衣","I wear a bathing suit to swim.","我穿泳衣去游泳。"],["sweater","🧶","毛衣","This sweater is warm.","這件毛衣很暖和。"],["jacket","🧥","夾克","Where is my jacket?","我的夾克在哪裡？"],["pants","👖","長褲","My pants are blue.","我的長褲是藍色的。"],["cloudy","☁️","陰天","It is cloudy today.","今天是陰天。"],["rainy","🌧️","下雨的","It is rainy today.","今天下雨。"],["hot","🥵","炎熱","It is hot today.","今天很熱。"],["sunny","☀️","晴朗的","It is sunny today.","今天天氣晴朗。"],["windy","💨","起風的","It is windy today.","今天風很大。"],["cold","🥶","冷","It is cold today.","今天很冷。"],["snowy","❄️","下雪的","It is snowy today.","今天下雪。"],["shorts","🩳","短褲","I wear shorts in summer.","我夏天穿短褲。"],["sneakers","👟","球鞋","My sneakers are new.","我的球鞋是新的。"],["umbrella","☂️","雨傘","Take your umbrella.","帶著你的雨傘。"],["coat","🧥❄️","外套","Put on your coat.","穿上你的外套。"],["jeans","🔵👖","牛仔褲","He likes his jeans.","他喜歡他的牛仔褲。"],["Monday","1️⃣","星期一","Today is Monday.","今天星期一。"],["Tuesday","2️⃣","星期二","Today is Tuesday.","今天星期二。"],["Wednesday","3️⃣","星期三","Today is Wednesday.","今天星期三。"],["Thursday","4️⃣","星期四","Today is Thursday.","今天星期四。"],["Friday","5️⃣","星期五","Today is Friday.","今天星期五。"]],[["swimming","🏊","游泳","I like swimming.","我喜歡游泳。"],["running","🏃","跑步","He is running fast.","他跑得很快。"],["jumping","🤸","跳躍","The kids are jumping.","孩子們在跳。"],["play basketball","🏀","打籃球","Let's play basketball.","我們來打籃球吧。"],["play a game","🎲","玩遊戲","Let's play a game.","我們來玩遊戲吧。"],["ride a bike","🚲","騎腳踏車","I can ride a bike.","我會騎腳踏車。"],["rollerblade","🛼","溜直排輪","I can rollerblade.","我會溜直排輪。"],["play soccer","⚽","踢足球","We play soccer after school.","我們放學後踢足球。"],["play baseball","⚾","打棒球","They play baseball on Sunday.","他們星期天打棒球。"],["skateboard","🛹","玩滑板","I skateboard in the park.","我在公園玩滑板。"],["play hide and seek","🙈","玩躲迷藏","Let's play hide and seek.","我們來玩躲迷藏吧。"],["fly a kite","🪁","放風箏","I fly a kite on windy days.","我在起風的日子放風箏。"],["bounce a ball","🏐","拍球","Can you bounce a ball?","你會拍球嗎？"],["throw a ball","🤾","丟球","Throw a ball to me.","把球丟給我。"],["watch a game","📺","看比賽","We watch a game on TV.","我們看電視上的比賽。"],["catch a ball","🥎","接球","Can you catch a ball?","你會接球嗎？"],["play tag","👉🏃","玩鬼抓人","Let's play tag!","我們來玩鬼抓人！"]],[["fireplace","🔥🧱","壁爐","The fireplace is warm.","壁爐很溫暖。"],["bookcase","📚","書架","The books are in the bookcase.","書在書架上。"],["armchair","🛋️","扶手椅","Grandpa sits in the armchair.","爺爺坐在扶手椅上。"],["shower","🚿","蓮蓬頭；淋浴","I take a shower.","我淋浴。"],["stairs","🪜","樓梯","Go up the stairs.","走上樓梯。"],["tub","🛁","浴缸","The tub is full of water.","浴缸裝滿了水。"],["shelves","🗃️","架子","The toys are on the shelves.","玩具在架子上。"],["microwave","♨️","微波爐","Heat the milk in the microwave.","用微波爐熱牛奶。"],["stove","🍳","爐子","Mom cooks on the stove.","媽媽在爐子上煮飯。"],["rug","🟫","地毯","The cat is on the rug.","貓在地毯上。"],["above","⬆️","在上面","The lamp is above the table.","燈在桌子上方。"],["behind","🔙","在後面","The cat is behind the door.","貓在門後面。"],["in front of","🔜","在前面","The dog is in front of the house.","狗在房子前面。"],["between","⬜🔴⬜","在中間","The ball is between the chairs.","球在兩張椅子中間。"],["next to","↔️","在旁邊","The cat is next to the dog.","貓在狗旁邊。"],["under","⬇️","在下面","The ball is under the bed.","球在床底下。"],["refrigerator","🧊🥛","冰箱","The milk is in the refrigerator.","牛奶在冰箱裡。"],["window","🪟","窗戶","Open the window, please.","請打開窗戶。"],["phone","📞","電話","The phone is ringing.","電話在響。"],["sink","🚰","水槽","Wash your hands in the sink.","在水槽洗手。"],["door","🚪","門","Close the door, please.","請關門。"]],[["get up","⏰","起床","I get up at seven.","我七點起床。"],["wash my face","🧼","洗臉","I wash my face every morning.","我每天早上洗臉。"],["brush my teeth","🪥","刷牙","I brush my teeth at night.","我晚上刷牙。"],["get dressed","👕","穿衣服","I get dressed for school.","我穿好衣服去上學。"],["eat breakfast","🥞","吃早餐","I eat breakfast with my family.","我和家人一起吃早餐。"],["go to school","🏫","去上學","I go to school by bus.","我搭公車去上學。"],["eat lunch","🍱","吃午餐","We eat lunch at noon.","我們中午吃午餐。"],["play with friends","👫","跟朋友玩","I play with friends after school.","我放學後跟朋友玩。"],["play video games","🎮","打電動","He likes to play video games.","他喜歡打電動。"],["eat dinner","🍽️","吃晚餐","We eat dinner at six.","我們六點吃晚餐。"],["go to bed","🛏️","上床睡覺","I go to bed at nine.","我九點上床睡覺。"],["in the morning","🌅","在早上","I get up in the morning.","我早上起床。"],["late","🏃⏰","遲到","Hurry! You are late!","快點！你遲到了！"],["in the afternoon","🌤️","在下午","I play in the afternoon.","我下午玩耍。"],["in the evening","🌆","在傍晚","I read in the evening.","我傍晚看書。"],["at night","🌙","在晚上","I sleep at night.","我晚上睡覺。"],["every day","📆","每天","I read every day.","我每天閱讀。"],["always","💯","總是","I always brush my teeth.","我總是會刷牙。"],["never","🚫","從不","I am never late.","我從不遲到。"]],[["tired","😫","疲倦的","I am tired.","我好累。"],["scared","😱","害怕的","The boy is scared.","男孩很害怕。"],["angry","😠","生氣的","Dad is angry.","爸爸生氣了。"],["hungry","🤤","飢餓的","I am hungry.","我肚子餓了。"],["thirsty","🥤","口渴的","I am thirsty.","我口渴了。"],["bored","😑","無聊的","I am bored.","我好無聊。"],["worried","😟","擔心的","She is worried.","她很擔心。"],["surprised","😲","驚訝的","He is surprised!","他很驚訝！"],["silly","🤪","傻傻的","My brother is silly.","我弟弟傻傻的。"],["laughing","😂","笑","They are laughing.","他們在笑。"],["frowning","☹️","皺眉","Why are you frowning?","你為什麼皺眉？"],["crying","😭","哭","The baby is crying.","寶寶在哭。"],["smiling","😊","微笑","She is smiling.","她在微笑。"],["yawning","🥱","打哈欠","He is yawning.","他在打哈欠。"]],[["fish","🐟","魚","A fish can swim.","魚會游泳。"],["hippo","🦛","河馬","The hippo is big.","河馬很大。"],["elephant","🐘","大象","The elephant is very big.","大象非常大。"],["swim","🏊‍♀️","游泳","Ducks can swim.","鴨子會游泳。"],["climb","🧗","爬","Monkeys climb trees.","猴子會爬樹。"],["fly","🕊️","飛","Birds can fly.","鳥會飛。"],["parrot","🦜","鸚鵡","The parrot can talk.","鸚鵡會說話。"],["giraffe","🦒","長頸鹿","The giraffe is tall.","長頸鹿很高。"],["tiger","🐯","老虎","The tiger is strong.","老虎很強壯。"],["camel","🐫","駱駝","A camel lives in the desert.","駱駝住在沙漠。"],["lion","🦁","獅子","The lion is sleeping.","獅子在睡覺。"],["zebra","🦓","斑馬","A zebra has stripes.","斑馬有條紋。"],["monkey","🐒","猴子","The monkey likes bananas.","猴子喜歡香蕉。"],["panda","🐼","熊貓","The panda eats bamboo.","熊貓吃竹子。"],["swing","🌿🐒","搖晃；盪","Monkeys swing in the trees.","猴子在樹上盪來盪去。"],["crocodile","🐊","鱷魚","The crocodile is in the water.","鱷魚在水裡。"],["penguin","🐧","企鵝","A penguin can swim.","企鵝會游泳。"],["kangaroo","🦘","袋鼠","The kangaroo has a baby.","袋鼠有一隻寶寶。"],["hop","🐇","單腳跳；跳","Rabbits hop.","兔子用跳的。"],["jump","🤾‍♂️","跳躍","I can jump high.","我可以跳很高。"],["run","🏃‍♂️","跑步","Horses run fast.","馬跑得很快。"],["walk","🚶","走路","I walk to school.","我走路去上學。"],["colorful feathers","🪶","彩色羽毛","The parrot has colorful feathers.","鸚鵡有彩色的羽毛。"],["sharp claws","🐾","尖銳的爪子","The tiger has sharp claws.","老虎有尖銳的爪子。"],["short tail","🐰","短尾巴","A rabbit has a short tail.","兔子有短尾巴。"],["long trunk","🐘👃","長鼻子","An elephant has a long trunk.","大象有長長的鼻子。"],["big teeth","🦷","大牙齒","The hippo has big teeth.","河馬有大牙齒。"]],[["farmer","👨‍🌾","農夫","The farmer has a cow.","農夫有一頭牛。"],["bus driver","🚌","公車司機","The bus driver drives a bus.","公車司機開公車。"],["office worker","👩‍💼","辦公室職員","My mom is an office worker.","我媽媽是辦公室職員。"],["doctor","👨‍⚕️","醫生","The doctor helps sick people.","醫生幫助生病的人。"],["firefighter","👩‍🚒","消防員","The firefighter puts out fires.","消防員撲滅火災。"],["vet","🐶🩺","獸醫","The vet helps animals.","獸醫幫助動物。"],["police officer","👮","警察","The police officer helps us.","警察幫助我們。"],["dentist","🦷","牙醫","The dentist checks my teeth.","牙醫檢查我的牙齒。"],["nurse","💉","護士","The nurse is kind.","護士很親切。"],["singer","🎤","歌手","The singer sings a song.","歌手唱一首歌。"],["scientist","🧑‍🔬","科學家","The scientist works in a lab.","科學家在實驗室工作。"],["inventor","💡","發明家","The inventor has a new idea.","發明家有新點子。"],["rock star","🎸","搖滾巨星","The rock star plays the guitar.","搖滾巨星彈吉他。"],["artist","🧑‍🎨","藝術家","The artist paints a picture.","藝術家畫一幅畫。"],["movie star","🎬","電影明星","She is a movie star.","她是電影明星。"],["soccer player","🥅","足球員","He is a soccer player.","他是足球員。"]],[["hamburger","🍔","漢堡","I want a hamburger.","我想要一個漢堡。"],["ice cream","🍦","冰淇淋","I like ice cream.","我喜歡冰淇淋。"],["carrots","🥕","紅蘿蔔","Rabbits like carrots.","兔子喜歡紅蘿蔔。"],["bread","🍞","麵包","I eat bread for breakfast.","我早餐吃麵包。"],["pasta","🍝","義大利麵","We have pasta for dinner.","我們晚餐吃義大利麵。"],["noodle","🍜","麵條","I like noodles.","我喜歡吃麵。"],["beans","🫘","豆子","I do not like beans.","我不喜歡豆子。"],["potatoes","🥔","馬鈴薯","We eat potatoes.","我們吃馬鈴薯。"],["corn","🌽","玉米","The corn is yellow.","玉米是黃色的。"],["meat","🥩","肉","Do you eat meat?","你吃肉嗎？"],["mangoes","🥭","芒果","Mangoes are sweet.","芒果很甜。"],["tomatoes","🍅","番茄","Tomatoes are red.","番茄是紅色的。"],["peppers","🫑","青椒","Peppers are green.","青椒是綠色的。"],["snacks","🍪","零食","I eat snacks after school.","我放學後吃零食。"],["grapes","🍇","葡萄","I like grapes.","我喜歡葡萄。"],["chips","🍟","洋芋片","Chips are salty.","洋芋片鹹鹹的。"],["yogurt","🥣","優格","I eat yogurt.","我吃優格。"],["nuts","🥜","堅果","Squirrels eat nuts.","松鼠吃堅果。"],["cheese","🧀","起司","Mice like cheese.","老鼠喜歡起司。"]]]},
+ 3:{t:['A Helping Hand','My Place in the World','On the Move!','Our Senses','Animal Habitats',"What's for Dinner?",'Feeling Fit',"Let's Celebrate",'My Weekend'],w:[]},
+ 4:{t:['All in Our Family','Fresh Food','Long Ago and Today','Get Well Soon','My Favorites','Wonders of the Sea','Good Idea!',"That's Really Interesting!",'The Science of Fun'],w:[]},
+ 5:{t:['Extreme Weather','Copycat Animals','Music in Our World','Life Out There','Arts Lost and Found','Amazing Plants!','Volcanoes','Reduce, Reuse, Recycle','Cool Vacations!'],w:[]},
+ 6:{t:['Exciting Sports',"History's a Mystery",'Chocolate!','Water, Water Everywhere',"It's a Small World",'Smart Choices','Wonders of the Natural World','Robots Rule','Amazing Adventures at Sea'],w:[]}
+};
+const MATS=['ph','ow1','ow2','ow3','ow4','ow5','ow6'];
+const owReady=n=>OW[n].w.some(u=>u&&u.length);
+let MAT='ph',UNITS=[],ALL=[],ALLB=[],SETS=[];
+function useMat(k){
+ if(!MATS.includes(k))k='ph';MAT=k;
+ UNITS=k==='ph'?U.map(u=>({n:u.n,sub:u.b.join(' · '),b:u.b,w:u.w})):OW[k.slice(2)].t.map((t,i)=>({n:'Unit '+(i+1),sub:t,b:[],w:OW[k.slice(2)].w[i]||[]}));
+ ALL=[];UNITS.forEach((u,i)=>u.w.forEach(a=>ALL.push({w:a[0],e:a[1],zh:a[2],s:a[3],sz:a[4],u:i,bl:u.b.find(b=>a[0].includes(b)),k:k==='ph'?a[0]:k+':'+a[0]})));
+ ALLB=UNITS.flatMap(u=>u.b);
+ const grp=k==='ph'?[[0,1,2,3],[4,5,6,7]]:[[0,1,2],[3,4,5],[6,7,8]];
+ SETS=[...UNITS.map((u,i)=>({n:u.n,sub:u.sub,units:[i]})),...grp.map((g,j)=>({n:'Review '+(j+1),sub:`Unit ${g[0]+1}–${g[g.length-1]+1}`,units:g})),{n:'全部',sub:ALL.length+' 個字',units:UNITS.map((u,i)=>i)}];
+ SETS.forEach(s=>s.cnt=ALL.filter(x=>s.units.includes(x.u)).length);
+}
+const matName=k=>k==='ph'?'Phonics':'Our World '+k.slice(2);
 const AGES={
  6:{name:'小小探險家',hero:'🐣',games:['bubble','blend','memory','learn','book'],n:6,pairs:4},
  8:{name:'單字勇士',hero:'🦖',games:['rocket','sent','speed','memory','learn','book'],n:8,pairs:6}};
@@ -311,9 +344,18 @@ const GOOD=['太棒了！','答對了！','好厲害！','你是天才！','完�
 let D={6:{coins:0,st:[]},8:{coins:0,st:[]},set:0};
 try{Object.assign(D,JSON.parse(localStorage.getItem('phx2')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('phx2',JSON.stringify(D))}catch(e){}};
-let S={age:null,set:D.set||0,i:0};
+useMat(D.mat||'ph');
+let S={age:null,set:Math.min((D.sets&&D.sets[MAT])??(MAT==='ph'?D.set||0:0),SETS.length-1),i:0};
+function switchMat(k){useMat(k);D.mat=MAT;D.sets=D.sets||{};S.set=Math.min(D.sets[MAT]||0,SETS.length-1);S.i=0;save()}
 const me=()=>D[S.age];
 const pool=()=>ALL.filter(x=>SETS[S.set].units.includes(x.u));
+/* rocket needs single words; sentence detective needs the word inside its sentence */
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const inSent=x=>new RegExp('\\b'+reEsc(x.w),'i').test(x.s);
+const poolFor=k=>pool().filter(x=>k==='rocket'?/^[a-z]+$/i.test(x.w):k==='sent'?inSent(x):true);
+function gamesFor(){return AGES[S.age].games.filter(g=>g!=='blend'||ALLB.length)}
+function alertMsg(t){const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="sheet" role="alertdialog"><p style="font-size:18px;font-weight:700;margin:4px 0 12px">${esc(t)}</p><div class="acts"><button class="btn">好</button></div></div>`;document.body.appendChild(d);d.onclick=e=>{if(e.target===d||e.target.closest('button'))d.remove()}}
+const haveCnt=()=>{const h=new Set(me().st);return ALL.filter(x=>h.has(x.k)).length};
 
 /* ---- speech + sounds ---- */
 let voice=null;
@@ -342,7 +384,7 @@ function mood(m){const el=document.querySelector('.mascot');if(!el)return;el.cla
 
 function hud(){
  const on=!!S.age;['hWho','hCoin','hBook'].forEach(id=>$(id).hidden=!on);
- if(on){$('hWho').textContent=AGES[S.age].hero+' '+S.age+' 歲';$('hCoin').textContent='🪙 '+me().coins;$('hBook').textContent='📒 '+me().st.length+'/96'}
+ if(on){$('hWho').textContent=AGES[S.age].hero+' '+S.age+' 歲';$('hCoin').textContent='🪙 '+me().coins;$('hBook').textContent='📒 '+haveCnt()+'/'+ALL.length}
 }
 $('hHome').onclick=()=>{stopTimer();stopRead();home()};
 $('hBook').onclick=()=>{stopTimer();stopRead();book()};
@@ -375,7 +417,7 @@ function home(){S.age=null;view(`
  <div class="brand">Phonics 單字樂園</div>
  <div class="welcome">${MASCOT}<p>嗨！我是 <b>Phoni</b>。<br>你幾歲呢？選一個開始玩吧！</p></div>
  <div class="hero">
-  ${[6,8].map(a=>`<button class="age a${a}" data-a="${a}"><span class="big">${AGES[a].hero}</span><b>${a} 歲</b><span>${AGES[a].name}</span><span>🪙 ${D[a].coins}　📒 ${D[a].st.length}/96</span></button>`).join('')}
+  ${[6,8].map(a=>`<button class="age a${a}" data-a="${a}"><span class="big">${AGES[a].hero}</span><b>${a} 歲</b><span>${AGES[a].name}</span><span>🪙 ${D[a].coins}　📒 ${D[a].st.length}</span></button>`).join('')}
  </div>
  <div id="inst"></div>
  <p class="note">兩個年齡的金幣和貼紙分開記錄，兄弟姊妹可以各玩各的。發音使用裝置內建的英文語音；沒聲音時請確認不是靜音模式。</p>`);
@@ -383,20 +425,26 @@ function home(){S.age=null;view(`
  $('stage').querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.age=+b.dataset.a;speak('Hello!');menu()});
 }
 /* ---- menu ---- */
-function menu(){stopRead();if(R){clearTimeout(R.auto);R.gone=true}const A=AGES[S.age];view(`
- <div class="welcome">${MASCOT}<p><b>${A.hero} ${A.name}</b>，選一課，再選一個遊戲！</p></div>
- <div class="units" id="units">${SETS.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===S.set}">${esc(s.n)}<small>${esc(s.sub)}</small></button>`).join('')}</div>
- <div class="games">${A.games.map(g=>`<button class="game${g==='book'||g==='learn'?' star':''}" data-g="${g}"><span class="ge">${G[g].e}</span><b>${G[g].t}</b><span>${g==='memory'?(S.age==6?'翻牌找出一樣的兩張':'把圖和英文字配成一對'):G[g].d}</span></button>`).join('')}</div>
+function menu(){stopRead();if(R){clearTimeout(R.auto);R.gone=true}const A=AGES[S.age],ow=MAT!=='ph',empty=!SETS[S.set].cnt;view(`
+ <div class="welcome">${MASCOT}<p><b>${A.hero} ${A.name}</b>，選教材和課次，再選一個遊戲！</p></div>
+ <div class="matbar"><span class="seg mats" role="group" aria-label="教材"><button data-m="ph" aria-pressed="${!ow}">🔤 Phonics</button><button data-m="ow" aria-pressed="${ow}">🌍 Our World</button></span>
+  ${ow?`<span class="seg lvls" role="group" aria-label="Our World 第幾冊">${[1,2,3,4,5,6].map(n=>`<button data-l="${n}" aria-pressed="${MAT==='ow'+n}">${n}${owReady(n)?'':'<small>準備中</small>'}</button>`).join('')}</span>`:''}</div>
+ <div class="units" id="units">${SETS.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===S.set}"${s.cnt?'':' class="soon"'}>${esc(s.n)}<small>${esc(s.cnt?s.sub:'準備中')}</small></button>`).join('')}</div>
+ ${empty?`<p class="soonmsg">📷 ${esc(matName(MAT))} ${esc(SETS[S.set].n)} 的單字還在準備中，先選其他課或 Phonics 玩玩看！</p>`:''}
+ <div class="games${empty?' off':''}">${gamesFor().map(g=>`<button class="game${g==='book'||g==='learn'?' star':''}" data-g="${g}"><span class="ge">${G[g].e}</span><b>${G[g].t}</b><span>${g==='memory'?(S.age==6?'翻牌找出一樣的兩張':'把圖和英文字配成一對'):G[g].d}</span></button>`).join('')}</div>
  <p class="keys">⌨️ 電腦鍵盤：1–4 選答案、空白鍵再聽一次、H 看答案、Enter 下一題</p>`);
- $('units').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set=+b.dataset.s;S.i=0;D.set=S.set;save();$('units').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+ $('units').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set=+b.dataset.s;S.i=0;D.sets=D.sets||{};D.sets[MAT]=S.set;if(MAT==='ph')D.set=S.set;save();menu()};
+ $('stage').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='ph'&&MAT!=='ph')switchMat('ph');else if(m==='ow'&&MAT==='ph')switchMat(D.owLv?'ow'+D.owLv:'ow1');menu()});
+ $('stage').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{D.owLv=+b.dataset.l;switchMat('ow'+b.dataset.l);menu()});
  const cur=$('units').querySelector('[aria-pressed=true]');if(cur)cur.scrollIntoView({inline:'center',block:'nearest'});
  $('stage').querySelector('.games').onclick=e=>{const b=e.target.closest('.game');if(!b)return;const g=b.dataset.g;
+  if(empty&&g!=='book')return;if(g==='rocket'&&!poolFor('rocket').length){alertMsg('這一課沒有適合拼字的單字（都是片語），換個遊戲玩吧！');return}
   if(g==='learn')learn();else if(g==='book')book();else if(g==='memory')memory();else if(g==='speed')speed();else start(g)};
 }
 
 /* ---- learn ---- */
 function wordHTML(x){const p=x.bl?x.w.indexOf(x.bl):-1;return x.w.split('').map((c,k)=>`<span class="lt${p>-1&&k>=p&&k<p+x.bl.length?' bl':''}">${esc(c)}</span>`).join('')}
-const markS=(s,w)=>esc(s).replace(new RegExp('\\b('+w+'\\w*)','i'),'<b>$1</b>');
+const markS=(s,w)=>esc(s).replace(new RegExp('\\b('+reEsc(esc(w))+'\\w*)','i'),'<b>$1</b>');
 let RD={on:false,tok:0,sent:true,times:1};
 function stopRead(){if(!RD.on)return;RD.on=false;RD.tok++;try{speechSynthesis.cancel()}catch(e){}}
 function learn(){const P=pool();S.i=Math.min(S.i,P.length-1);const x=P[S.i];view(`<div class="lrn"><div class="lrnL">
@@ -446,9 +494,9 @@ function readAll(from){
 }
 /* ---- sticker book ---- */
 function book(){const have=new Set(me().st);view(`
- <h2>📒 我的貼紙簿 ${me().st.length} / 96</h2>
+ <h2>📒 ${esc(matName(MAT))} 貼紙簿 ${haveCnt()} / ${ALL.length}</h2>
  <p style="margin:0;color:var(--soft)">沒有看答案、一次就答對，就能得到那個字的貼紙。點貼紙聽發音！</p>
- <div class="book">${U.map((u,i)=>`<h3>${u.n}　${u.b.join(' · ')}</h3><div class="stk">${ALL.filter(x=>x.u===i).map(x=>`<button class="st${have.has(x.w)?' have':''}" data-w="${have.has(x.w)?esc(x.w):''}" aria-label="${have.has(x.w)?esc(x.w):'還沒收集'}">${have.has(x.w)?`<span>${x.e}<small>${esc(x.w)}</small></span>`:''}</button>`).join('')}</div>`).join('')}</div>
+ <div class="book">${UNITS.map((u,i)=>!u.w.length?'':`<h3>${esc(u.n)}　${esc(u.sub)}</h3><div class="stk">${ALL.filter(x=>x.u===i).map(x=>`<button class="st${have.has(x.k)?' have':''}" data-w="${have.has(x.k)?esc(x.w):''}" aria-label="${have.has(x.k)?esc(x.w):'還沒收集'}">${have.has(x.k)?`<span>${x.e}<small>${esc(x.w)}</small></span>`:''}</button>`).join('')}</div>`).join('')}</div>
  <div class="acts"><button class="btn b" id="back">↩ 回遊戲選單</button></div>`);
  $('stage').querySelector('.book').onclick=e=>{const b=e.target.closest('.st');if(b&&b.dataset.w)speak(b.dataset.w)};
  $('back').onclick=menu;
@@ -457,7 +505,7 @@ function book(){const have=new Set(me().st);view(`
 /* ---- question games ---- */
 let R=null;
 function opts(x,n){const same=shuf(ALL.filter(y=>y.u===x.u&&y.w!==x.w)),other=shuf(pool().filter(y=>y.u!==x.u));return shuf([x,...[...same,...other].slice(0,n-1)])}
-function start(kind){const A=AGES[S.age];R={kind,seq:0,bseq:0,list:shuf(pool()).slice(0,A.n),k:0,right:0,coins:0,newSt:[],miss:[]};ask()}
+function start(kind){const A=AGES[S.age];R={kind,seq:0,bseq:0,list:shuf(poolFor(kind)).slice(0,A.n),k:0,right:0,coins:0,newSt:[],miss:[]};if(!R.list.length){alertMsg('這一課沒有適合這個遊戲的單字，換個遊戲玩吧！');return}ask()}
 function top(k,n){const pct=n?k/n:0;return `<div class="qtop"><button class="btn w" id="quit" aria-label="離開">✕</button>
  <div class="track"><div class="dots"></div><span class="hero" style="left:calc(14px + (100% - 58px) * ${pct})">${AGES[S.age].hero}</span><span class="chest">🎁</span></div>
  <span class="coin">🪙 ${me().coins}</span></div>`}
@@ -470,12 +518,12 @@ function ask(){
  const x=R.list[R.k];R.locked=false;R.hinted=false;R.tries=0;R.x=x;
  const k=R.kind;
  if(k==='bubble'){
-  shell('聽一聽，戳破對的泡泡！',`<div class="bubbles">${opts(x,4).map(o=>`<button class="bub" data-a="${esc(o.w)}" aria-label="${esc(o.zh)}">${o.e}</button>`).join('')}</div>`,x,true);
+  shell('聽一聽，戳破對的泡泡！',`<div class="bubbles">${opts(x,4).map(o=>`<button class="bub" data-a="${esc(o.w)}" aria-label="${esc(o.zh)}">${o.e}${MAT!=='ph'?`<span class="bz">${esc(o.zh)}</span>`:''}</button>`).join('')}</div>`,x,true);
   R.ans=x.w;R.hint=()=>{const b=q(`[data-a="${x.w}"]`);b.classList.add('glow');b.insertAdjacentHTML('beforeend',`<span class="hintword">${esc(x.w)}</span>`)};
   speak(x.w);$('rep').onclick=()=>speak(x.w);
   bindPick('.bubbles','.bub');
  }else if(k==='blend'){
-  const bs=[...new Set([x.bl,...shuf(SETS[S.set].units.flatMap(i=>U[i].b)),...shuf(ALLB)])].slice(0,3);
+  const bs=[...new Set([x.bl,...shuf(SETS[S.set].units.flatMap(i=>UNITS[i].b)),...shuf(ALLB)])].slice(0,3);
   const p=x.w.indexOf(x.bl);
   shell('哪一個積木可以放進空格？',`<div class="pic" style="font-size:90px">${x.e}</div><div class="zh">${esc(x.zh)}</div>
    <div class="bword en">${esc(x.w.slice(0,p))}<span class="gap" id="gap">?</span>${esc(x.w.slice(p+x.bl.length))}</div>
@@ -485,7 +533,7 @@ function ask(){
   speak(x.w);$('rep').onclick=()=>speak(x.w);
   bindPick('.blocks','.blk');
  }else if(k==='sent'){
-  shell('句子少了一個字，是哪一個呢？',`<div class="sent" style="margin-top:4px"><div class="s" id="ss">${esc(x.s).replace(new RegExp('\\b'+x.w+'\\w*','i'),'<i id="blank">_____</i>')}</div><div class="tw">${esc(x.sz)}</div></div>
+  shell('句子少了一個字，是哪一個呢？',`<div class="sent" style="margin-top:4px"><div class="s" id="ss">${esc(x.s).replace(new RegExp('\\b'+reEsc(esc(x.w))+'\\w*','i'),'<i id="blank">_____</i>')}</div><div class="tw">${esc(x.sz)}</div></div>
    <div class="choices">${opts(x,4).map(o=>`<button class="ch" data-a="${esc(o.w)}">${esc(o.w)}</button>`).join('')}</div>`,x,true);
   R.ans=x.w;const rb=()=>speakBlank(x);rb();$('rep').onclick=rb;R.hint=()=>{q(`[data-a="${x.w}"]`).classList.add('glow');$('blank').textContent=x.w};
   R.onOk=()=>{$('ss').innerHTML=markS(x.s,x.w)};R.after=()=>speak(x.s);
@@ -494,7 +542,7 @@ function ask(){
 }
 const q=s=>$('stage').querySelector(s);
 function speakBlank(x){
- const m=new RegExp('\\b'+x.w+'\\w*','i').exec(x.s);if(!m){speak(x.s);return}
+ const m=new RegExp('\\b'+reEsc(x.w)+'\\w*','i').exec(x.s);if(!m){speak(x.s);return}
  const a=x.s.slice(0,m.index).trim(),b=x.s.slice(m.index+m[0].length).trim(),id=++R.bseq;
  const ding=()=>{if(id!==R.bseq||R.locked)return;tone([1046]);if(/[a-z]/i.test(b))setTimeout(()=>{if(id===R.bseq&&!R.locked)say(b)},450)};
  try{speechSynthesis.cancel()}catch(e){}
@@ -511,8 +559,8 @@ function resolve(ok){
  const x=R.x;R.locked=true;mood(ok);const fb=$('fb');
  const perfect=ok&&!R.hinted&&!R.tries;
  if(ok){R.right++;const c=perfect?2:1;R.coins+=c;me().coins+=c;sfx.ok();
-  fb.className='fb ok';fb.textContent=rnd(GOOD)+` +${c} 🪙`+(perfect&&!me().st.includes(x.w)?'　得到新貼紙！':'');
-  if(perfect&&!me().st.includes(x.w)){me().st.push(x.w);R.newSt.push(x)}
+  fb.className='fb ok';fb.textContent=rnd(GOOD)+` +${c} 🪙`+(perfect&&!me().st.includes(x.k)?'　得到新貼紙！':'');
+  if(perfect&&!me().st.includes(x.k)){me().st.push(x.k);R.newSt.push(x)}
   R.onOk&&R.onOk();
  }else{sfx.no();R.miss.push(x);fb.className='fb no';fb.innerHTML=`沒關係！答案是 <b class="en">${esc(x.w)}</b>`;R.onOk&&R.onOk()}
  save();hud();q('.coin').textContent='🪙 '+me().coins;
@@ -531,13 +579,13 @@ function resolve(ok){
  $('next').focus({preventScroll:true});
  const h=q('.track .hero');if(h)h.style.left=`calc(14px + (100% - 58px) * ${(R.k+1)/R.list.length})`;
 }
-function rocket(x){
+function rocket(x0){const x=Object.assign({},x0,{w:x0.w.toLowerCase()});
  const extra=shuf('abcdefghiklmnoprstuwy'.split('').filter(c=>!x.w.includes(c))).slice(0,2);
  shell('聽發音，把字拼出來，讓火箭起飛！',`<div><span class="rocket" id="rk">🚀</span><span class="pic" style="font-size:70px;display:inline-block">${x.e}</span></div>
   <div class="zh">${esc(x.zh)}</div>
   <div class="acts" style="margin-top:6px"><button class="btn" id="rep">🔊 再聽</button><button class="btn w" id="del">⌫ 刪除</button></div>
-  <div class="slots en" id="slots">${x.w.split('').map(()=>'<span></span>').join('')}</div>
-  <div class="tiles en" id="tiles">${shuf([...x.w,...extra]).map(c=>`<button class="tile" data-c="${c}">${c}</button>`).join('')}</div>`,x);
+  <div class="slots en" id="slots" style="--n:${x.w.length}">${x.w.split('').map(()=>'<span></span>').join('')}</div>
+  <div class="tiles en" id="tiles" style="--n:${x.w.length+2}">${shuf([...x.w,...extra]).map(c=>`<button class="tile" data-c="${c}">${c}</button>`).join('')}</div>`,x);
  speak(x.w);$('rep').onclick=()=>speak(x.w);
  const typed=[],slots=[...$('slots').children],tiles=$('tiles');
  const draw=()=>slots.forEach((s,k)=>s.textContent=typed[k]?typed[k].c:'');
@@ -598,7 +646,7 @@ function memory(){
   if(open.length<2)return;R.moves++;const[a,c]=open;
   if(a.dataset.w===c.dataset.w){a.classList.replace('open','done');c.classList.replace('open','done');open=[];R.right++;R.k++;
    const x=ALL.find(y=>y.w===a.dataset.w);const cc=R.peeks?1:2;R.coins+=cc;me().coins+=cc;
-   if(!R.peeks&&!me().st.includes(x.w)){me().st.push(x.w);R.newSt.push(x)}save();hud();
+   if(!R.peeks&&!me().st.includes(x.k)){me().st.push(x.k);R.newSt.push(x)}save();hud();
    sfx.ok();mood(true);$('fb').className='fb ok';$('fb').textContent=`${rnd(GOOD)} ${x.w} +${cc} 🪙`;
    q('.coin').textContent='🪙 '+me().coins;q('.track .hero').style.left=`calc(14px + (100% - 58px) * ${R.k/words.length})`;
    if(R.k===words.length)setTimeout(()=>finish({n:words.length,r:R.moves<=words.length+2?words.length:R.moves<=words.length*2?Math.ceil(words.length*.7):Math.ceil(words.length*.4),label:`${R.moves} 步完成`}),900);
@@ -620,7 +668,7 @@ function speed(){
  $('hint').onclick=()=>{if(R.locked)return;R.hinted=true;q(`.ch[data-a="${R.x.w}"]`).classList.add('glow')};
  $('sq').onclick=e=>{const b=e.target.closest('.ch');if(!b||R.locked)return;R.locked=true;R.tot++;const x=R.x;
   if(b.dataset.a===x.w){b.classList.add('ok');R.right++;combo++;const c=(R.hinted?0:1)+(combo>=3&&!R.hinted?1:0);R.coins+=c;me().coins+=c;
-   if(!R.hinted&&!me().st.includes(x.w)){me().st.push(x.w);R.newSt.push(x)}
+   if(!R.hinted&&!me().st.includes(x.k)){me().st.push(x.k);R.newSt.push(x)}
    sfx.ok();mood(true);$('cb').textContent=combo>=3?`🔥 ${combo} 連擊！`:'';$('fb').className='fb ok';$('fb').textContent=c?`+${c} 🪙`:'答對了！';speak(x.w,{r:1.1})}
   else{b.classList.add('no');q(`.ch[data-a="${x.w}"]`).classList.add('ok');combo=0;R.miss.push(x);sfx.no();mood(false);$('cb').textContent='';$('fb').className='fb no';$('fb').textContent='答案是 '+x.w;speak(x.w,{r:1.1})}
   save();hud();q('.coin').textContent='🪙 '+me().coins;setTimeout(()=>{if(timer)next()},b.dataset.a===x.w?550:1100)};
