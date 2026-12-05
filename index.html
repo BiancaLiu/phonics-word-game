@@ -210,6 +210,40 @@ main.play{padding-top:10px;padding-bottom:10px}
 .play .sent{margin-top:4px}
 .play .slots{margin:6px 0}
 .play .rocket{font-size:clamp(36px,calc(var(--avail) / 5),60px)}
+.gl{font-weight:700;margin:12px 0 0}
+.play .endc .stars{font-size:clamp(34px,calc(var(--avail) / 6),62px);letter-spacing:4px;line-height:1.2}
+.play .endc .pic{font-size:clamp(44px,calc(var(--avail) / 4.5),110px)}
+.play .endc .score{font-size:clamp(30px,calc(var(--avail) / 9),48px);margin:0}
+.play .endc .zh{font-size:clamp(16px,calc(var(--avail) / 22),22px)}
+.play .endc .gl{margin-top:8px;font-size:16px}
+.play .endc .got{margin-top:4px;gap:6px}
+.play .endc .got button{min-height:36px;font-size:17px;padding:2px 10px}
+@media(min-aspect-ratio:5/4){.play .endc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}.play .endc .pic{font-size:clamp(60px,calc(var(--avail) / 3),150px)}.play .endc .stars{font-size:clamp(40px,calc(var(--avail) / 5),70px)}}
+.play .lrn{display:grid;gap:10px}
+.play .lrn .card{padding:10px 16px 12px}
+.play .lrn .pic{font-size:clamp(44px,calc(var(--avail) / 3.6),120px)}
+.play .lrn .word{font-size:clamp(38px,calc(var(--avail) / 6),80px);margin:0}
+.play .lrn .zh{font-size:clamp(16px,calc(var(--avail) / 20),22px)}
+.play .lrn .card .acts{margin-top:8px}
+.play .lrn .card .acts{gap:8px;flex-wrap:nowrap}.play .lrn .card .acts .btn{padding:6px 12px;white-space:nowrap}
+@media(max-width:420px){.play .lrn .card .acts .btn{padding:6px 10px;font-size:15px}.play .lrn .nav .btn{padding:6px 12px}.play .lrnR .playopts{gap:4px}.play .lrnR .seg button{padding:2px 8px}}
+@media(max-height:700px){.play .lrn .pic{font-size:clamp(40px,calc(var(--avail) / 5),120px)}.play .lrn .word{font-size:clamp(34px,calc(var(--avail) / 7),80px)}.play .lrn .nav{margin-top:6px}.play .lrn .nav .btn{min-height:40px;padding-block:4px}.play .lrnR>.acts:last-child .btn{min-height:40px;padding-block:4px}}
+.play .lrn .sent{margin-top:8px;padding:8px 12px}
+.play .lrn .sent .s{font-size:clamp(17px,calc(var(--avail) / 22),22px)}
+.play .lrn .nav{margin-top:8px}
+.play .lrn .playbar{margin-bottom:8px;padding:8px 12px}
+.play .lrnR .acts{margin-top:0}
+.play .lrnR .playopts{margin-top:8px;gap:6px}
+.play .lrnR .seg button{min-height:34px;padding:2px 10px;font-size:14px}
+.play .lrnR .wl{margin-top:8px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:6px 2px 8px;scroll-snap-type:x proximity}
+.play .lrnR .wl button{flex:none}
+.play .lrnR>.acts:last-child{margin-top:8px}
+@media(min-aspect-ratio:5/4){
+ .play .lrn{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+ .play .lrnR{display:flex;flex-direction:column;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px)}
+ .play .lrnR .wl{flex-wrap:wrap;overflow-x:visible;overflow-y:auto;min-height:0;flex:0 1 auto;align-content:flex-start;justify-content:center;background:#fff;border:3px solid var(--line);border-radius:20px;padding:10px}
+ .play .lrn .pic{font-size:clamp(50px,calc(var(--avail) / 2.6),140px)}
+}
 .play .answered .tiles,.play .answered #del{display:none}
 .play .mem{max-width:min(100%,calc((var(--avail) + 110px) * var(--k,1)));margin-inline:auto;margin-top:6px}
 @media(min-aspect-ratio:5/4){.play .bubbles{grid-template-columns:repeat(4,minmax(0,1fr))}.play .bub{width:clamp(90px,calc(var(--avail) + 20px),230px);font-size:clamp(40px,calc((var(--avail) + 20px) / 2.3),100px)}.play .pic{font-size:clamp(48px,calc(var(--avail) / 3),140px)}.play .choices{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -333,7 +367,7 @@ function wordHTML(x){const p=x.bl?x.w.indexOf(x.bl):-1;return x.w.split('').map(
 const markS=(s,w)=>esc(s).replace(new RegExp('\\b('+w+'\\w*)','i'),'<b>$1</b>');
 let RD={on:false,tok:0,sent:true,times:1};
 function stopRead(){if(!RD.on)return;RD.on=false;RD.tok++;try{speechSynthesis.cancel()}catch(e){}}
-function learn(){const P=pool();S.i=Math.min(S.i,P.length-1);const x=P[S.i];view(`
+function learn(){const P=pool();S.i=Math.min(S.i,P.length-1);const x=P[S.i];view(`<div class="lrn"><div class="lrnL">
  ${RD.on?`<div class="playbar" role="status" aria-live="polite"><span class="pt">🔊 唸到第 <b>${S.i+1}</b> / ${P.length} 個：<b class="en">${esc(x.w)}</b><span class="phase" id="phase">單字</span></span><button class="btn r" id="stop">⏹ 停止</button><div class="pg"><i style="width:${(S.i+1)/P.length*100}%"></i></div></div>`:''}
  <div class="card${RD.on?' reading':''}">
   <button class="pic" id="lp" aria-label="聽發音">${x.e}</button>
@@ -342,7 +376,7 @@ function learn(){const P=pool();S.i=Math.min(S.i,P.length-1);const x=P[S.i];view
   <div class="acts"><button class="btn" id="b1">🔊 發音</button><button class="btn y" id="b2">🔤 拼字</button><button class="btn r" id="b3">💬 例句</button></div>
   <div class="sent"><div class="s">${markS(x.s,x.w)}</div><div class="tw">${esc(x.sz)}</div></div>
   <div class="nav"><button class="btn w" id="pv">◀ 上一個</button><span class="count">${S.i+1} / ${P.length}</span><button class="btn w" id="nx">下一個 ▶</button></div>
- </div>
+ </div></div><div class="lrnR">
  ${RD.on?'':`<div class="acts"><button class="btn b" id="all">▶ 全部唸一遍（${P.length} 個字）</button></div>
  <div class="playopts">
   <span class="seg" role="group" aria-label="要唸什麼"><button data-o="sent" data-v="0" aria-pressed="${!RD.sent}">只唸單字</button><button data-o="sent" data-v="1" aria-pressed="${RD.sent}">單字＋例句</button></span>
@@ -350,8 +384,8 @@ function learn(){const P=pool();S.i=Math.min(S.i,P.length-1);const x=P[S.i];view
   <span class="seg" role="group" aria-label="每個字唸幾次"><button data-o="times" data-v="1" aria-pressed="${RD.times==1}">唸 1 次</button><button data-o="times" data-v="2" aria-pressed="${RD.times==2}">唸 2 次</button></span>
  </div>`}
  <div class="wl" id="wl">${P.map((p,k)=>`<button data-k="${k}" class="${RD.on&&k===S.i?'now':RD.on&&k<S.i?'done':''}" aria-current="${!RD.on&&k===S.i}">${esc(p.w)}</button>`).join('')}</div>
- <div class="acts"><button class="btn b" id="back">↩ 回遊戲選單</button></div>`);
- const cur=q(`#wl [data-k="${S.i}"]`);if(cur&&RD.on)cur.scrollIntoView({block:'nearest',behavior:'smooth'});
+ <div class="acts"><button class="btn b" id="back">↩ 回遊戲選單</button></div></div></div>`,true);
+ const cur=q(`#wl [data-k="${S.i}"]`),wl=$('wl');if(cur){const t=cur.offsetTop-wl.offsetTop-wl.clientHeight/2+cur.offsetHeight/2,l=cur.offsetLeft-wl.offsetLeft-wl.clientWidth/2+cur.offsetWidth/2;wl.scrollTo({top:t,left:l,behavior:RD.on?'smooth':'auto'})}
  const go=f=>()=>{stopRead();f()};
  $('b1').onclick=$('lp').onclick=$('lw').onclick=go(()=>{learn();speak(x.w)});
  $('b2').onclick=go(()=>{learn();spell(x.w,$('lw'))});$('b3').onclick=go(()=>{learn();speak(x.s)});
@@ -493,16 +527,16 @@ document.addEventListener('keydown',e=>{
 function finish(extra){
  const n=extra?extra.n:R.list.length,r=extra?extra.r:R.right,ratio=n?r/n:0,s=ratio>=.9?3:ratio>=.6?2:ratio>0?1:0;
  const newSt=R?R.newSt:[],miss=R?R.miss:[],coins=R?R.coins:0;
- view(`<div class="card">
+ view(`<div class="card endc"><div class="endL">
   <div class="talk">${MASCOT}<p>${s===3?'哇！你是單字小達人！':s===2?'好棒！再多練習會更厲害！':'沒關係，多玩幾次就會囉！'}</p></div>
   <div class="pic">🎁</div>
-  <div class="stars">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</div>
-  <div class="word en" style="font-size:44px">${extra&&extra.label?extra.label:`${r} / ${n}`}</div>
+  <div class="stars">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</div></div><div class="endR">
+  <div class="word en score">${extra&&extra.label?extra.label:`${r} / ${n}`}</div>
   <div class="zh">這一關得到 🪙 ${coins} 枚金幣</div>
-  ${newSt.length?`<p style="font-weight:700;margin:14px 0 0">🎉 新貼紙</p><div class="got">${newSt.map(x=>`<button data-w="${esc(x.w)}">${x.e} ${esc(x.w)}</button>`).join('')}</div>`:''}
-  ${miss.length?`<p style="font-weight:700;margin:14px 0 0">🔁 再複習一下</p><div class="got">${miss.map(x=>`<button data-w="${esc(x.w)}">${x.e} ${esc(x.w)}</button>`).join('')}</div>`:''}
+  ${newSt.length?`<p class="gl">🎉 新貼紙</p><div class="got">${newSt.map(x=>`<button data-w="${esc(x.w)}">${x.e} ${esc(x.w)}</button>`).join('')}</div>`:''}
+  ${miss.length?`<p class="gl">🔁 再複習一下</p><div class="got">${miss.map(x=>`<button data-w="${esc(x.w)}">${x.e} ${esc(x.w)}</button>`).join('')}</div>`:''}
   <div class="acts"><button class="btn r" id="redo">🔁 再玩一次</button><button class="btn b" id="back">🎮 換個遊戲</button></div>
- </div>`);
+ </div></div>`,true);
  mood(s>=2);sfx.win();if(s>=2)confetti();
  $('stage').querySelectorAll('.got').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(b)speak(b.dataset.w)});
  const kind=R&&R.kind;$('redo').onclick=()=>kind==='memory'?memory():kind==='speed'?speed():start(kind);$('back').onclick=menu;
