@@ -103,6 +103,9 @@ h2{font:700 clamp(26px,5vw,36px)/1.1 "Fredoka","Noto Sans TC";margin:6px 0 12px;
 .wl button.now{background:var(--r);border-color:var(--r2);color:#fff;animation:now 1s infinite}
 @keyframes now{50%{transform:scale(1.12)}}
 .card.reading .word{color:var(--b2)}
+.sent.speaking{background:#dff0ff;box-shadow:0 0 0 4px var(--b);transition:box-shadow .2s}
+.card.saysent .word{color:var(--ink)}
+.phase{display:inline-block;background:var(--y);color:#3a2a00;border-radius:999px;padding:0 10px;font-size:14px;margin-left:6px;vertical-align:middle}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
 .count{font:600 18px "Fredoka";color:var(--soft)}
 /* play */
@@ -290,10 +293,10 @@ function menu(){stopRead();const A=AGES[S.age];view(`
 /* ---- learn ---- */
 function wordHTML(x){const p=x.bl?x.w.indexOf(x.bl):-1;return x.w.split('').map((c,k)=>`<span class="lt${p>-1&&k>=p&&k<p+x.bl.length?' bl':''}">${esc(c)}</span>`).join('')}
 const markS=(s,w)=>esc(s).replace(new RegExp('\\b('+w+'\\w*)','i'),'<b>$1</b>');
-let RD={on:false,tok:0,sent:false,times:1};
+let RD={on:false,tok:0,sent:true,times:1};
 function stopRead(){if(!RD.on)return;RD.on=false;RD.tok++;try{speechSynthesis.cancel()}catch(e){}}
 function learn(){const P=pool();S.i=Math.min(S.i,P.length-1);const x=P[S.i];view(`
- ${RD.on?`<div class="playbar" role="status" aria-live="polite"><span class="pt">🔊 唸到第 <b>${S.i+1}</b> / ${P.length} 個：<b class="en">${esc(x.w)}</b></span><button class="btn r" id="stop">⏹ 停止</button><div class="pg"><i style="width:${(S.i+1)/P.length*100}%"></i></div></div>`:''}
+ ${RD.on?`<div class="playbar" role="status" aria-live="polite"><span class="pt">🔊 唸到第 <b>${S.i+1}</b> / ${P.length} 個：<b class="en">${esc(x.w)}</b><span class="phase" id="phase">單字</span></span><button class="btn r" id="stop">⏹ 停止</button><div class="pg"><i style="width:${(S.i+1)/P.length*100}%"></i></div></div>`:''}
  <div class="card${RD.on?' reading':''}">
   <button class="pic" id="lp" aria-label="聽發音">${x.e}</button>
   <div class="word en" id="lw">${wordHTML(x)}</div>
@@ -328,7 +331,8 @@ function readAll(from){
   let fired=false;const next=()=>{if(fired||tok!==RD.tok)return;fired=true;clearTimeout(guard);
    setTimeout(()=>{if(tok!==RD.tok)return;if(S.i+1>=P.length){RD.on=false;RD.tok++;learn();sfx.win();const f=$('lw');return}S.i++;step()},700)};
   try{speechSynthesis.cancel()}catch(e){}
-  parts.forEach((t,k)=>say(t,k===parts.length-1?{end:next}:{}));
+  const mark=s=>{if(tok!==RD.tok)return;const b=q('.sent'),c=q('.card'),ph=$('phase');if(b)b.classList.toggle('speaking',s);if(c)c.classList.toggle('saysent',s);if(ph)ph.textContent=s?'例句':'單字'};
+  parts.forEach((t,k)=>{const isS=RD.sent&&k===parts.length-1;const o={start:()=>mark(isS)};if(k===parts.length-1)o.end=next;say(t,o)});
   const est=parts.join(' ').length*(slow?160:100)+1500*parts.length+2500;
   const guard=setTimeout(next,est);
   if(!('speechSynthesis' in window))next();
