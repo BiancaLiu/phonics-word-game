@@ -1,0 +1,17 @@
+{
+  "name": "Phonics 單字樂園",
+  "short_name": "單字樂園",
+  "description": "給 6 歲與 8 歲小朋友的英文自然發音單字遊戲",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2fae6",
+  "theme_color": "#2f9a3c",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

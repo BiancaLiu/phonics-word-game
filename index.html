@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="給 6 歲與 8 歲小朋友的英文自然發音單字遊戲：聽發音、拼字、例句，手機電腦都能玩。">
+<meta name="theme-color" content="#2f9a3c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="單字樂園">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Phonics 單字樂園</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, loud colour, big friendly buttons — a kid's game box
+   IDEA: the green phonics workbook turned into a sticker-collecting adventure
+   PICTURE: Phoni, a round green monster who hops when you're right, plus the game stage itself
+   COLOUR and TYPE: book green, sunny yellow, tomato red, sky blue; Fredoka + Noto Sans TC
+   LAYOUT: top bar (home, player, coins, stickers, slow), then one screen at a time */
+:root{color-scheme:light;--bg:#f2fae6;--card:#fff;--ink:#1d2a1a;--soft:#5c6e57;--g:#2f9a3c;--g2:#1f7a2c;--y:#ffd23f;--y2:#c9a10e;--yl:#fff3c4;--r:#ef4b3c;--r2:#b3301f;--b:#3aa8f0;--b2:#1f7fc0;--line:#d7e8cd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;touch-action:manipulation;background:var(--bg);color:var(--ink);font:17px/1.5 "Noto Sans TC","Fredoka",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{-webkit-user-select:none;user-select:none;font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.en{font-family:"Fredoka",sans-serif}
+header{background:var(--g);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(3vw,12px,env(safe-area-inset-right)) 10px max(3vw,12px,env(safe-area-inset-left));display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{font:700 22px "Fredoka","Noto Sans TC";margin:0 auto 0 4px}
+.pill{background:var(--g2);border-radius:999px;padding:6px 12px;font:700 16px "Fredoka","Noto Sans TC";white-space:nowrap}
+.pill[aria-pressed=true]{background:var(--y);color:#3a2a00}
+main{max-width:900px;margin:0 auto;padding:16px max(3vw,12px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(3vw,12px,env(safe-area-inset-left))}
+.brand{font:700 clamp(30px,7vw,44px)/1.05 "Fredoka","Noto Sans TC";margin:4px 0 14px;color:var(--g2)}
+.inst{background:var(--yl);border:2px dashed var(--y2);border-radius:18px;padding:10px 14px;margin-top:16px;font-size:15px;text-align:center}
+.keys{display:none;font-size:14px;color:var(--soft);text-align:center;margin-top:14px}
+@media(hover:hover) and (pointer:fine){.keys{display:block}}
+@media(min-width:900px){.bubbles{grid-template-columns:repeat(4,minmax(0,1fr))}.bub{max-width:170px}main{max-width:980px}}
+@media(max-height:520px) and (orientation:landscape){.pic{font-size:60px}.bub{max-width:110px;font-size:48px}.word{font-size:44px}.mascot{width:60px;height:56px}}
+h2{font:700 clamp(26px,5vw,36px)/1.1 "Fredoka","Noto Sans TC";margin:6px 0 12px;text-wrap:balance}
+.card{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:clamp(14px,3.5vw,28px);box-shadow:0 8px 0 var(--line);text-align:center}
+.btn{background:var(--g);color:#fff;border-radius:18px;padding:8px 20px;font-weight:700;box-shadow:0 5px 0 var(--g2);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--g2)}
+.btn.y{background:var(--y);color:#3a2a00;box-shadow:0 5px 0 var(--y2)}
+.btn.r{background:var(--r);box-shadow:0 5px 0 var(--r2)}
+.btn.b{background:var(--b);box-shadow:0 5px 0 var(--b2)}
+.btn.w{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.age{border-radius:30px;padding:20px 16px;color:#fff;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.18);transition:transform .1s}
+.age:active{transform:translateY(4px)}
+.age.a6{background:linear-gradient(160deg,#ffb238,#ff7a3c)}
+.age.a8{background:linear-gradient(160deg,#4cb8f5,#2f6fd6)}
+.age .big{font-size:76px;line-height:1.1;display:block}
+.age b{display:block;font:900 30px "Noto Sans TC"}
+.age span{display:block;font-size:16px;opacity:.95}
+.welcome{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.welcome p{margin:0;font-size:18px}
+/* mascot */
+.mascot{width:92px;height:84px;flex:none}
+.mascot.hop{animation:hop .5s}.mascot.shake{animation:shake .45s}
+@keyframes hop{30%{transform:translateY(-18px) scale(1.05)}60%{transform:translateY(0) scale(.97,1.03)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+/* menu */
+.units{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
+.units button{flex:none;background:#fff;border:3px solid var(--line);border-radius:18px;padding:6px 14px;font:700 17px "Fredoka","Noto Sans TC";scroll-snap-align:start}
+.units button small{display:block;font-size:13px;color:var(--soft);font-weight:500}
+.units button[aria-pressed=true]{background:var(--y);border-color:var(--y2)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:14px;margin-top:6px}
+.game{background:#fff;border:3px solid var(--line);border-radius:24px;padding:16px 12px;box-shadow:0 6px 0 var(--line);text-align:center}
+.game:active{transform:translateY(3px)}
+.game .ge{font-size:54px;line-height:1.15;display:block}
+.game b{display:block;font:900 21px "Noto Sans TC"}
+.game span{display:block;font-size:15px;color:var(--soft)}
+.game.star{border-color:var(--y2);background:var(--yl)}
+/* learn */
+.pic{font-size:clamp(84px,20vw,130px);line-height:1.1;display:block;margin:0 auto}
+.word{font:700 clamp(46px,12vw,80px)/1.05 "Fredoka",sans-serif;margin:4px 0}
+.word .bl{color:var(--r)}
+.word .lt{display:inline-block;transition:transform .15s}
+.word .on{transform:translateY(-10px) scale(1.25);color:var(--b)}
+.zh{font-size:22px;font-weight:700;color:var(--soft)}
+.sent{background:var(--yl);border-radius:18px;padding:12px 16px;margin:14px auto 0;max-width:580px}
+.sent .s{font:600 22px/1.4 "Fredoka",sans-serif}
+.sent .s b{color:var(--r)}
+.sent .s i{font-style:normal;color:#b9a04a;border-bottom:3px dashed var(--y2);padding:0 4px}
+.sent .tw{font-size:15px;color:var(--soft)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.count{font:600 18px "Fredoka";color:var(--soft)}
+/* play */
+.qtop{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.track{flex:1;height:46px;background:#fff;border:3px solid var(--line);border-radius:999px;position:relative}
+.track .dots{position:absolute;inset:0 44px 0 14px;background:radial-gradient(circle,var(--line) 4px,transparent 5px) 0 50%/26px 26px repeat-x}
+.track .hero{position:absolute;top:50%;font-size:30px;transform:translate(-50%,-55%);transition:left .5s cubic-bezier(.3,1.6,.5,1)}
+.track .chest{position:absolute;right:6px;top:50%;transform:translateY(-52%);font-size:30px}
+.coin{font:700 18px "Fredoka";white-space:nowrap}
+.talk{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:6px}
+.talk p{margin:0;background:var(--yl);border-radius:18px;padding:8px 14px;font-weight:700;font-size:19px;position:relative;text-align:left}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.ch{background:#fff;border:3px solid var(--line);border-radius:22px;padding:10px;font:700 28px "Fredoka","Noto Sans TC";box-shadow:0 5px 0 var(--line)}
+.ch .e{display:block;font-size:54px;line-height:1.15}
+.ch.ok{border-color:var(--g);background:#dff5d8}
+.ch.no{border-color:var(--r);background:#ffe1dc;opacity:.6}
+.glow{animation:glow 1s infinite;border-color:var(--y2)!important;background:var(--yl)!important}
+@keyframes glow{50%{box-shadow:0 0 0 8px rgba(255,210,63,.55)}}
+.hintword{display:block;font:700 18px "Fredoka";color:var(--r)}
+/* bubbles */
+.bubbles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.bub{aspect-ratio:1;max-width:190px;width:100%;justify-self:center;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0 12%,rgba(255,255,255,.4) 13%,rgba(120,200,255,.35) 55%,rgba(58,168,240,.55));border:3px solid rgba(58,168,240,.6);font-size:clamp(56px,13vw,84px);animation:bob 2.4s ease-in-out infinite;position:relative}
+.bub:nth-child(2){animation-delay:-.6s}.bub:nth-child(3){animation-delay:-1.2s}.bub:nth-child(4){animation-delay:-1.8s}
+.bub.ok{border-color:var(--g);box-shadow:0 0 0 8px rgba(47,154,60,.3)}
+.bub.pop{animation:pop .35s forwards}.bub.no{opacity:.3;filter:grayscale(1);animation:none}
+.bub .hintword{position:absolute;left:0;right:0;bottom:8%}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes pop{60%{transform:scale(1.25)}100%{transform:scale(1.1);box-shadow:0 0 0 14px rgba(47,154,60,.3);border-color:var(--g)}}
+/* blend */
+.bword{font:700 clamp(50px,13vw,84px)/1.1 "Fredoka";margin:6px 0}
+.gap{display:inline-block;min-width:1.6em;border:4px dashed var(--r);border-radius:14px;color:var(--r);line-height:1}
+.gap.fill{border-style:solid;border-color:var(--g);color:var(--g);background:#dff5d8}
+.blocks{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.blk{min-width:96px;padding:10px 16px;border-radius:18px;font:700 40px "Fredoka";color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.blk:nth-child(1){background:var(--r)}.blk:nth-child(2){background:var(--b)}.blk:nth-child(3){background:#9b59d0}.blk:nth-child(4){background:#f08a24}
+.blk.glow{color:#3a2a00}.blk.no{opacity:.3}.blk.ok{background:var(--g)!important}
+/* spelling */
+.slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.slots span{width:48px;height:58px;border-bottom:5px solid var(--g);font:700 40px/58px "Fredoka";text-align:center;position:relative}
+.slots span[data-g]::before{content:attr(data-g);position:absolute;inset:0;color:#cfd8c9}
+.slots.bad span{border-color:var(--r);color:var(--r)}
+.slots.good span{color:var(--g)}
+.tiles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tile{width:54px;height:58px;background:var(--y);color:#3a2a00;border-radius:14px;font:700 32px "Fredoka";box-shadow:0 5px 0 var(--y2)}
+.tile:disabled{opacity:.2;box-shadow:none}
+.rocket{font-size:60px;display:inline-block;transition:transform 1s ease-in}
+.rocket.fly{transform:translateY(-60vh) rotate(-10deg)}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.mc{aspect-ratio:3/4;border-radius:18px;background:linear-gradient(150deg,var(--b),#6c5ce7);color:#fff;font:700 clamp(15px,4vw,22px) "Fredoka";box-shadow:0 5px 0 rgba(0,0,0,.2);padding:4px;overflow-wrap:anywhere}
+.mc::before{content:"?";font-size:clamp(30px,8vw,46px)}
+.mc.open,.mc.done{background:#fff;color:var(--ink);border:3px solid var(--line)}
+.mc.open::before,.mc.done::before{content:none}
+.mc.done{border-color:var(--g);background:#dff5d8}
+.mc .e{display:block;font-size:clamp(34px,9vw,52px);line-height:1.1}
+.mc:not(.open):not(.done) *{display:none}
+/* speed */
+.timer{height:16px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 10px}
+.timer i{display:block;height:100%;background:linear-gradient(90deg,var(--r),var(--y));transition:width .1s linear}
+.combo{font:700 24px "Fredoka";color:var(--r);min-height:34px}
+.fb{min-height:34px;font-weight:900;font-size:21px;margin-top:10px}
+.fb.ok{color:var(--g)}.fb.no{color:var(--r)}
+/* end + book */
+.stars{font-size:62px;letter-spacing:6px}
+.got{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.got button{background:var(--yl);border-radius:14px;padding:4px 12px;font:600 19px "Fredoka"}
+.book h3{font:700 20px "Fredoka";margin:18px 0 8px;text-align:left}
+.stk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.st{aspect-ratio:1;border-radius:16px;background:#fff;border:3px dashed var(--line);font-size:clamp(24px,6vw,40px);display:grid;place-items:center;line-height:1}
+.st.have{border:3px solid var(--y2);background:var(--yl)}
+.st small{display:block;font:600 12px "Fredoka";color:var(--soft)}
+.st:not(.have){color:transparent}
+.st:not(.have)::after{content:"?";color:#c5d3be;font:700 26px "Fredoka"}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:18px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.age .big{font-size:60px}header h1{display:none}header{gap:6px}.pill{padding:6px 10px;font-size:15px}.stk{grid-template-columns:repeat(4,minmax(0,1fr))}.slots span{width:36px;font-size:32px}.tile{width:48px}.ch{font-size:23px}.blk{min-width:80px;font-size:34px}}
+</style>
+</head>
+<body>
+<header>
+  <button class="pill" id="hHome" aria-label="回首頁">🏠</button>
+  <h1>Phonics 單字樂園</h1>
+  <span class="pill" id="hWho" hidden></span>
+  <span class="pill" id="hCoin" hidden></span>
+  <button class="pill" id="hBook" hidden></button>
+  <button class="pill" id="hSlow" aria-pressed="false">🐢 慢速</button>
+</header>
+<main id="stage"></main>
+<script>
+{
+const U=[
+{n:'Unit 1',b:['bl','cl','fl'],w:[['black','🖤','黑色','My cat is black.','我的貓是黑色的。'],['blade','🔪','刀刃','Be careful, the blade is sharp.','小心，刀刃很利。'],['blimp','🎈','飛艇','A big blimp flies in the sky.','一艘大飛艇在天上飛。'],['blue','🔵','藍色','The sky is blue.','天空是藍色的。'],['clam','🐚','蛤蜊','I found a clam on the beach.','我在海邊找到一個蛤蜊。'],['clap','👏','拍手','Clap your hands!','拍拍你的手！'],['cliff','🏔️','懸崖','Do not stand near the cliff.','不要站在懸崖旁邊。'],['clock','⏰','時鐘','The clock is on the wall.','時鐘在牆上。'],['flag','🚩','旗子','I wave a flag.','我揮動一面旗子。'],['flame','🔥','火焰','The candle has a small flame.','蠟燭有小小的火焰。'],['flap','🦅','拍動（翅膀）','Birds flap their wings.','鳥兒拍動翅膀。'],['flute','🎶','長笛','She plays the flute.','她吹長笛。']]},
+{n:'Unit 2',b:['br','cr','fr'],w:[['brake','🚲','煞車','Use the brake on your bike.','騎腳踏車要用煞車。'],['brave','🦁','勇敢的','The lion is brave.','獅子很勇敢。'],['brick','🧱','磚塊','I have a red brick.','我有一塊紅磚。'],['bride','👰','新娘','The bride wears a white dress.','新娘穿著白色禮服。'],['crab','🦀','螃蟹','A crab walks sideways.','螃蟹橫著走。'],['crane','🏗️','起重機','The crane lifts the box.','起重機把箱子吊起來。'],['crib','🛏️','嬰兒床','The baby sleeps in a crib.','寶寶睡在嬰兒床裡。'],['cross','🚸','穿越','Look both ways before you cross.','過馬路前要左右看。'],['frame','🖼️','相框','The photo is in a frame.','照片在相框裡。'],['frog','🐸','青蛙','The frog can jump.','青蛙會跳。'],['front','⬆️','前面','Sit in the front, please.','請坐在前面。'],['frost','❄️','霜','There is frost on the window.','窗戶上有霜。']]},
+{n:'Unit 3',b:['gl','pl','sl'],w:[['glass','🥛','玻璃杯','I drink a glass of milk.','我喝一杯牛奶。'],['globe','🌍','地球儀','Find Taiwan on the globe.','在地球儀上找到台灣。'],['glove','🧤','手套','Put on your glove.','戴上你的手套。'],['glue','🧴','膠水','I use glue to make a card.','我用膠水做卡片。'],['plane','✈️','飛機','The plane flies high.','飛機飛得很高。'],['plant','🪴','植物','Water the plant every day.','每天幫植物澆水。'],['plate','🍽️','盤子','Put the cake on the plate.','把蛋糕放在盤子上。'],['plum','🟣','李子','The plum is sweet.','李子很甜。'],['sled','🛷','雪橇','We ride a sled in the snow.','我們在雪地裡坐雪橇。'],['slice','🍕','一片','I want a slice of pizza.','我想要一片披薩。'],['slide','🛝','溜滑梯','Let us go down the slide.','我們去溜滑梯吧。'],['slim','🦒','細長的','The giraffe has a slim neck.','長頸鹿有細長的脖子。']]},
+{n:'Unit 4',b:['dr','pr','tr'],w:[['dragon','🐉','龍','The dragon can fly.','龍會飛。'],['dress','👗','洋裝','She has a pink dress.','她有一件粉紅色洋裝。'],['drive','🚗','開車','My mom can drive a car.','我媽媽會開車。'],['drum','🥁','鼓','I play the drum.','我打鼓。'],['press','👆','按','Press the red button.','按下紅色按鈕。'],['price','🏷️','價錢','What is the price?','價錢是多少？'],['print','🖨️','列印','Print the picture, please.','請把圖片印出來。'],['prize','🏆','獎品','I won a prize!','我得到獎品了！'],['trace','✏️','描寫','Trace the letters.','描寫這些字母。'],['track','🛤️','軌道','The train runs on the track.','火車在軌道上跑。'],['truck','🚚','卡車','The truck is big.','卡車很大。'],['trumpet','🎺','小喇叭','He plays the trumpet.','他吹小喇叭。']]},
+{n:'Unit 5',b:['sm','sn','st','sw'],w:[['smell','👃','聞','I smell the flowers.','我聞聞花香。'],['smile','😊','微笑','Smile for the camera!','對著相機笑一個！'],['smoke','💨','煙','I see smoke from the fire.','我看到火冒出的煙。'],['snack','🍪','點心','I eat a snack after school.','我放學後吃點心。'],['snake','🐍','蛇','The snake is long.','這條蛇很長。'],['snore','😴','打鼾','I hear Dad snore at night.','我晚上聽到爸爸打鼾。'],['stone','🪨','石頭','I throw a stone into the river.','我把石頭丟進河裡。'],['stop','🛑','停止','Stop at the red light.','紅燈要停下來。'],['stove','🍳','爐子','Do not touch the hot stove.','不要碰熱的爐子。'],['sweet','🍬','甜的','Candy is sweet.','糖果是甜的。'],['swim','🏊','游泳','I can swim.','我會游泳。'],['swing','🌳','鞦韆','Let us play on the swing.','我們來盪鞦韆吧。']]},
+{n:'Unit 6',b:['ng','nk'],w:[['bang','💥','砰（巨響）','Bang! The door shut.','砰！門關上了。'],['fang','🐺','尖牙','The wolf has a sharp fang.','野狼有一顆尖牙。'],['king','🤴','國王','The king has a gold crown.','國王有一頂金皇冠。'],['ring','💍','戒指','Mom has a ring.','媽媽有一枚戒指。'],['gong','🔔','鑼','Hit the gong!','敲鑼！'],['song','🎵','歌','Let us sing a song.','我們來唱一首歌。'],['bank','🏦','銀行','I put money in the bank.','我把錢存在銀行。'],['tank','🐠','魚缸','The fish swim in the tank.','魚在魚缸裡游。'],['pink','🌸','粉紅色','I like pink.','我喜歡粉紅色。'],['wink','😉','眨眼','She gives me a wink.','她對我眨眨眼。'],['dunk','🏀','灌籃','He can dunk the ball.','他會灌籃。'],['junk','🗑️','廢物','Throw away the junk.','把廢物丟掉。']]},
+{n:'Unit 7',b:['sh','ch'],w:[['shape','🔷','形狀','A circle is a shape.','圓形是一種形狀。'],['ship','🚢','船','The ship is on the sea.','船在海上。'],['shop','🏪','商店','Let us go to the shop.','我們去商店吧。'],['brush','🖌️','刷子；畫筆','I paint with a brush.','我用畫筆畫畫。'],['fish','🐟','魚','The fish can swim.','魚會游泳。'],['flash','⚡','閃光','I see a flash of light.','我看到一道閃光。'],['cherry','🍒','櫻桃','The cherry is red.','櫻桃是紅色的。'],['chick','🐥','小雞','The chick says peep.','小雞嗶嗶叫。'],['chin','🧔','下巴','Touch your chin.','摸摸你的下巴。'],['bench','🪑','長椅','Sit on the bench.','坐在長椅上。'],['branch','🌿','樹枝','The bird is on the branch.','鳥在樹枝上。'],['catch','⚾','接住','Catch the ball!','接住球！']]},
+{n:'Unit 8',b:['th','wh'],w:[['thick','📚','厚的','This book is thick.','這本書很厚。'],['thin','📄','薄的','The paper is thin.','這張紙很薄。'],['thumb','👍','大拇指','Show me your thumb.','給我看你的大拇指。'],['bath','🛁','洗澡','I take a bath every night.','我每天晚上洗澡。'],['math','➕','數學','I like math class.','我喜歡數學課。'],['teeth','🦷','牙齒','Brush your teeth.','刷刷你的牙齒。'],['whale','🐋','鯨魚','The whale is very big.','鯨魚非常大。'],['wheel','🛞','輪子','The car has a flat wheel.','車子的輪子沒氣了。'],['whip','🪢','鞭子','The rider has a whip.','騎士拿著一條鞭子。'],['whisk','🥣','打蛋器','Use a whisk to mix the eggs.','用打蛋器打蛋。'],['whisper','🤫','說悄悄話','Whisper in my ear.','在我耳邊說悄悄話。'],['white','⚪','白色','Snow is white.','雪是白色的。']]}
+];
+const ALL=[];U.forEach((u,i)=>u.w.forEach(a=>ALL.push({w:a[0],e:a[1],zh:a[2],s:a[3],sz:a[4],u:i,bl:u.b.find(b=>a[0].includes(b))})));
+const ALLB=U.flatMap(u=>u.b);
+const SETS=[...U.map((u,i)=>({n:u.n,sub:u.b.join(' · '),units:[i]})),{n:'Review 1',sub:'Unit 1–4',units:[0,1,2,3]},{n:'Review 2',sub:'Unit 5–8',units:[4,5,6,7]},{n:'全部',sub:'96 個字',units:[0,1,2,3,4,5,6,7]}];
+const AGES={
+ 6:{name:'小小探險家',hero:'🐣',games:['bubble','blend','memory','learn','book'],n:6,pairs:4},
+ 8:{name:'單字勇士',hero:'🦖',games:['rocket','sent','speed','memory','learn','book'],n:8,pairs:6}};
+const G={
+ bubble:{t:'泡泡抓抓樂',e:'🫧',d:'聽發音，戳破對的泡泡'},
+ blend:{t:'拼音積木',e:'🧩',d:'選出缺少的發音組合'},
+ memory:{t:'翻翻樂',e:'🃏',d:'翻牌找出配對'},
+ rocket:{t:'拼字火箭',e:'🚀',d:'聽發音，把整個字拼出來'},
+ sent:{t:'句子偵探',e:'🔍',d:'找出句子缺少的字'},
+ speed:{t:'60 秒挑戰',e:'⏱️',d:'看圖選字，連續答對有加分'},
+ learn:{t:'單字卡',e:'📖',d:'聽發音、看拼字、讀例句'},
+ book:{t:'貼紙簿',e:'📒',d:'答對就能收集單字貼紙'}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=a=>a[Math.random()*a.length|0];
+const GOOD=['太棒了！','答對了！','好厲害！','你是天才！','完全正確！'];
+
+/* ---- saved progress, one per age ---- */
+let D={6:{coins:0,st:[]},8:{coins:0,st:[]},set:0};
+try{Object.assign(D,JSON.parse(localStorage.getItem('phx2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('phx2',JSON.stringify(D))}catch(e){}};
+let S={age:null,set:D.set||0,i:0};
+const me=()=>D[S.age];
+const pool=()=>ALL.filter(x=>SETS[S.set].units.includes(x.u));
+
+/* ---- speech + sounds ---- */
+let voice=null,slow=false;
+const pickVoice=()=>{const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voice=v.find(v=>/en-US/i.test(v.lang)&&/Samantha|Google|Natural/i.test(v.name))||v.find(v=>/en-US/i.test(v.lang))||v[0]||null};
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,o={}){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=(o.r||1)*(slow?.55:(S.age==6?.75:.85));if(o.start)u.onstart=o.start;speechSynthesis.speak(u)}
+const speak=(t,o)=>{try{speechSynthesis.cancel()}catch(e){}say(t,o)};
+function spell(word,box){try{speechSynthesis.cancel()}catch(e){}const els=box?[...box.querySelectorAll('.lt')]:[];
+ word.split('').forEach((c,k)=>say(c.toUpperCase(),{r:.9,start:()=>{els.forEach(e=>e.classList.remove('on'));els[k]&&els[k].classList.add('on')}}));
+ say(word,{start:()=>els.forEach(e=>e.classList.remove('on'))})}
+let ac=null;
+function tone(notes){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();notes.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.24)})}catch(e){}}
+const sfx={ok:()=>tone([660,880,1100]),no:()=>tone([300,220]),coin:()=>tone([990,1320]),win:()=>tone([523,659,784,1047,1319])};
+function confetti(){const c=document.createElement('div');c.className='confetti';const col=['#ef4b3c','#ffd23f','#2f9a3c','#3aa8f0','#9b59d0','#f08a24'];
+ c.innerHTML=Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;background:${rnd(col)};animation-delay:${Math.random()*.6}s;animation-duration:${1.4+Math.random()}s"></i>`).join('');
+ document.body.appendChild(c);setTimeout(()=>c.remove(),2800)}
+
+const MASCOT=`<svg class="mascot" viewBox="0 0 100 90" aria-hidden="true"><ellipse cx="50" cy="84" rx="30" ry="5" fill="rgba(0,0,0,.12)"/><path d="M14 60Q14 14 50 14Q86 14 86 60Q86 80 50 80Q14 80 14 60Z" fill="#2f9a3c"/><path d="M26 22l6 9M74 22l-6 9" stroke="#2f9a3c" stroke-width="7" stroke-linecap="round"/><path d="M28 32Q50 20 72 32" stroke="#7ed06f" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="37" cy="45" r="10" fill="#fff"/><circle cx="63" cy="45" r="10" fill="#fff"/><circle cx="39" cy="47" r="5" fill="#1d2a1a"/><circle cx="65" cy="47" r="5" fill="#1d2a1a"/><circle cx="41" cy="45" r="1.6" fill="#fff"/><circle cx="67" cy="45" r="1.6" fill="#fff"/><path class="mouth" d="M40 62Q50 70 60 62" stroke="#1d2a1a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="26" cy="58" r="5" fill="#ff8a80" opacity=".6"/><circle cx="74" cy="58" r="5" fill="#ff8a80" opacity=".6"/></svg>`;
+function mood(m){const el=document.querySelector('.mascot');if(!el)return;el.classList.remove('hop','shake');void el.getBoundingClientRect();el.classList.add(m?'hop':'shake');el.querySelector('.mouth').setAttribute('d',m?'M37 60Q50 76 63 60':'M40 68Q50 60 60 68')}
+
+function hud(){
+ const on=!!S.age;['hWho','hCoin','hBook'].forEach(id=>$(id).hidden=!on);
+ if(on){$('hWho').textContent=AGES[S.age].hero+' '+S.age+' 歲';$('hCoin').textContent='🪙 '+me().coins;$('hBook').textContent='📒 '+me().st.length+'/96'}
+}
+$('hHome').onclick=()=>{stopTimer();home()};
+$('hBook').onclick=()=>{stopTimer();book()};
+$('hSlow').onclick=()=>{slow=!slow;$('hSlow').setAttribute('aria-pressed',slow)};
+const view=h=>{$('stage').innerHTML=h;hud();window.scrollTo(0,0)};
+
+/* ---- home ---- */
+function home(){S.age=null;view(`
+ <div class="brand">Phonics 單字樂園</div>
+ <div class="welcome">${MASCOT}<p>嗨！我是 <b>Phoni</b>。<br>你幾歲呢？選一個開始玩吧！</p></div>
+ <div class="hero">
+  ${[6,8].map(a=>`<button class="age a${a}" data-a="${a}"><span class="big">${AGES[a].hero}</span><b>${a} 歲</b><span>${AGES[a].name}</span><span>🪙 ${D[a].coins}　📒 ${D[a].st.length}/96</span></button>`).join('')}
+ </div>
+ <div id="inst"></div>
+ <p class="note">兩個年齡的金幣和貼紙分開記錄，兄弟姊妹可以各玩各的。發音使用裝置內建的英文語音；沒聲音時請確認不是靜音模式。</p>`);
+ installTip();
+ $('stage').querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.age=+b.dataset.a;speak('Hello!');menu()});
+}
+/* ---- menu ---- */
+function menu(){const A=AGES[S.age];view(`
+ <div class="welcome">${MASCOT}<p><b>${A.hero} ${A.name}</b>，選一課，再選一個遊戲！</p></div>
+ <div class="units" id="units">${SETS.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===S.set}">${esc(s.n)}<small>${esc(s.sub)}</small></button>`).join('')}</div>
+ <div class="games">${A.games.map(g=>`<button class="game${g==='book'||g==='learn'?' star':''}" data-g="${g}"><span class="ge">${G[g].e}</span><b>${G[g].t}</b><span>${g==='memory'?(S.age==6?'翻牌找出一樣的兩張':'把圖和英文字配成一對'):G[g].d}</span></button>`).join('')}</div>
+ <p class="keys">⌨️ 電腦鍵盤：1–4 選答案、空白鍵再聽一次、H 看答案、Enter 下一題</p>`);
+ $('units').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set=+b.dataset.s;S.i=0;D.set=S.set;save();$('units').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+ const cur=$('units').querySelector('[aria-pressed=true]');if(cur)cur.scrollIntoView({inline:'center',block:'nearest'});
+ $('stage').querySelector('.games').onclick=e=>{const b=e.target.closest('.game');if(!b)return;const g=b.dataset.g;
+  if(g==='learn')learn();else if(g==='book')book();else if(g==='memory')memory();else if(g==='speed')speed();else start(g)};
+}
+
+/* ---- learn ---- */
+function wordHTML(x){const p=x.bl?x.w.indexOf(x.bl):-1;return x.w.split('').map((c,k)=>`<span class="lt${p>-1&&k>=p&&k<p+x.bl.length?' bl':''}">${esc(c)}</span>`).join('')}
+const markS=(s,w)=>esc(s).replace(new RegExp('\\b('+w+'\\w*)','i'),'<b>$1</b>');
+function learn(){const P=pool();S.i=Math.min(S.i,P.length-1);const x=P[S.i];view(`
+ <div class="card">
+  <button class="pic" id="lp" aria-label="聽發音">${x.e}</button>
+  <div class="word en" id="lw">${wordHTML(x)}</div>
+  <div class="zh">${esc(x.zh)}</div>
+  <div class="acts"><button class="btn" id="b1">🔊 發音</button><button class="btn y" id="b2">🔤 拼字</button><button class="btn r" id="b3">💬 例句</button></div>
+  <div class="sent"><div class="s">${markS(x.s,x.w)}</div><div class="tw">${esc(x.sz)}</div></div>
+  <div class="nav"><button class="btn w" id="pv">◀ 上一個</button><span class="count">${S.i+1} / ${P.length}</span><button class="btn w" id="nx">下一個 ▶</button></div>
+ </div><div class="acts"><button class="btn b" id="back">↩ 回遊戲選單</button></div>`);
+ $('b1').onclick=$('lp').onclick=$('lw').onclick=()=>speak(x.w);
+ $('b2').onclick=()=>spell(x.w,$('lw'));$('b3').onclick=()=>speak(x.s);
+ $('pv').onclick=()=>{S.i=(S.i-1+P.length)%P.length;learn();speak(P[S.i].w)};
+ $('nx').onclick=()=>{S.i=(S.i+1)%P.length;learn();speak(P[S.i].w)};
+ $('back').onclick=menu;
+}
+
+/* ---- sticker book ---- */
+function book(){const have=new Set(me().st);view(`
+ <h2>📒 我的貼紙簿 ${me().st.length} / 96</h2>
+ <p style="margin:0;color:var(--soft)">沒有看答案、一次就答對，就能得到那個字的貼紙。點貼紙聽發音！</p>
+ <div class="book">${U.map((u,i)=>`<h3>${u.n}　${u.b.join(' · ')}</h3><div class="stk">${ALL.filter(x=>x.u===i).map(x=>`<button class="st${have.has(x.w)?' have':''}" data-w="${have.has(x.w)?esc(x.w):''}" aria-label="${have.has(x.w)?esc(x.w):'還沒收集'}">${have.has(x.w)?`<span>${x.e}<small>${esc(x.w)}</small></span>`:''}</button>`).join('')}</div>`).join('')}</div>
+ <div class="acts"><button class="btn b" id="back">↩ 回遊戲選單</button></div>`);
+ $('stage').querySelector('.book').onclick=e=>{const b=e.target.closest('.st');if(b&&b.dataset.w)speak(b.dataset.w)};
+ $('back').onclick=menu;
+}
+
+/* ---- question games ---- */
+let R=null;
+function opts(x,n){const same=shuf(ALL.filter(y=>y.u===x.u&&y.w!==x.w)),other=shuf(pool().filter(y=>y.u!==x.u));return shuf([x,...[...same,...other].slice(0,n-1)])}
+function start(kind){const A=AGES[S.age];R={kind,list:shuf(pool()).slice(0,A.n),k:0,right:0,coins:0,newSt:[],miss:[]};ask()}
+function top(k,n){const pct=n?k/n:0;return `<div class="qtop"><button class="btn w" id="quit" aria-label="離開">✕</button>
+ <div class="track"><div class="dots"></div><span class="hero" style="left:calc(14px + (100% - 58px) * ${pct})">${AGES[S.age].hero}</span><span class="chest">🎁</span></div>
+ <span class="coin">🪙 ${me().coins}</span></div>`}
+function shell(talk,body,x){view(`${top(R.k,R.list.length)}<div class="card"><div class="talk">${MASCOT}<p>${talk}</p></div>${body}
+ <div class="fb" id="fb"></div><div class="acts" id="ctl"><button class="btn y" id="hint">💡 看答案</button></div></div>`);
+ $('quit').onclick=()=>{stopTimer();menu()};
+ $('hint').onclick=()=>{if(R.locked)return;R.hinted=true;R.hint();$('fb').className='fb';$('fb').textContent='答案在這裡！照著做做看 👀';speak(x.w)};
+}
+function ask(){
+ const x=R.list[R.k];R.locked=false;R.hinted=false;R.tries=0;R.x=x;
+ const k=R.kind;
+ if(k==='bubble'){
+  shell('聽一聽，戳破對的泡泡！',`<button class="btn" id="rep">🔊 再聽一次</button><div class="bubbles">${opts(x,4).map(o=>`<button class="bub" data-a="${esc(o.w)}" aria-label="${esc(o.zh)}">${o.e}</button>`).join('')}</div>`,x);
+  R.ans=x.w;R.hint=()=>{const b=q(`[data-a="${x.w}"]`);b.classList.add('glow');b.insertAdjacentHTML('beforeend',`<span class="hintword">${esc(x.w)}</span>`)};
+  speak(x.w);$('rep').onclick=()=>speak(x.w);
+  bindPick('.bubbles','.bub');
+ }else if(k==='blend'){
+  const bs=[...new Set([x.bl,...shuf(SETS[S.set].units.flatMap(i=>U[i].b)),...shuf(ALLB)])].slice(0,3);
+  const p=x.w.indexOf(x.bl);
+  shell('哪一個積木可以放進空格？',`<div class="pic" style="font-size:90px">${x.e}</div><div class="zh">${esc(x.zh)}</div>
+   <div class="bword en">${esc(x.w.slice(0,p))}<span class="gap" id="gap">?</span>${esc(x.w.slice(p+x.bl.length))}</div>
+   <button class="btn" id="rep">🔊 再聽一次</button><div class="blocks">${shuf(bs).map(b=>`<button class="blk" data-a="${b}">${b}</button>`).join('')}</div>`,x);
+  R.ans=x.bl;R.hint=()=>q(`[data-a="${x.bl}"]`).classList.add('glow');
+  R.onOk=()=>{const g=$('gap');g.textContent=x.bl;g.classList.add('fill')};
+  speak(x.w);$('rep').onclick=()=>speak(x.w);
+  bindPick('.blocks','.blk');
+ }else if(k==='sent'){
+  shell('句子少了一個字，是哪一個呢？',`<div class="sent" style="margin-top:4px"><div class="s" id="ss">${esc(x.s).replace(new RegExp('\\b'+x.w+'\\w*','i'),'<i id="blank">_____</i>')}</div><div class="tw">${esc(x.sz)}</div></div>
+   <div class="choices">${opts(x,4).map(o=>`<button class="ch" data-a="${esc(o.w)}">${esc(o.w)}</button>`).join('')}</div>`,x);
+  R.ans=x.w;R.hint=()=>{q(`[data-a="${x.w}"]`).classList.add('glow');$('blank').textContent=x.w};
+  R.onOk=()=>{$('ss').innerHTML=markS(x.s,x.w)};R.after=()=>speak(x.s);
+  bindPick('.choices','.ch');
+ }else if(k==='rocket'){rocket(x)}
+}
+const q=s=>$('stage').querySelector(s);
+function bindPick(wrap,sel){
+ q(wrap).onclick=e=>{const b=e.target.closest(sel);if(!b||R.locked||b.disabled)return;
+  if(b.dataset.a===R.ans){b.classList.add(R.kind==='bubble'?'pop':'ok');b.classList.remove('glow');resolve(true)}
+  else{b.classList.add('no');b.disabled=true;R.tries++;
+   if(S.age==6&&R.tries<2){sfx.no();mood(false);$('fb').className='fb no';$('fb').textContent='差一點！再試一次 💪';speak(R.x.w)}
+   else{const c=q(`${sel}[data-a="${R.ans}"]`);c.classList.add('ok');resolve(false)}}};
+}
+function resolve(ok){
+ const x=R.x;R.locked=true;mood(ok);const fb=$('fb');
+ const perfect=ok&&!R.hinted&&!R.tries;
+ if(ok){R.right++;const c=perfect?2:1;R.coins+=c;me().coins+=c;sfx.ok();
+  fb.className='fb ok';fb.textContent=rnd(GOOD)+` +${c} 🪙`+(perfect&&!me().st.includes(x.w)?'　得到新貼紙！':'');
+  if(perfect&&!me().st.includes(x.w)){me().st.push(x.w);R.newSt.push(x)}
+  R.onOk&&R.onOk();
+ }else{sfx.no();R.miss.push(x);fb.className='fb no';fb.innerHTML=`沒關係！答案是 <b class="en">${esc(x.w)}</b>`;R.onOk&&R.onOk()}
+ save();hud();q('.coin').textContent='🪙 '+me().coins;
+ setTimeout(()=>R.after?R.after():speak(x.w),400);
+ const last=R.k+1>=R.list.length;
+ $('ctl').innerHTML=`<button class="btn w" id="again">🔊 再聽</button><button class="btn r" id="next">${last?'打開寶箱 🎁':'下一題 ▶'}</button>`;
+ $('again').onclick=()=>R.after?R.after():speak(x.w);
+ $('next').onclick=()=>{R.onOk=null;R.after=null;R.key=null;R.k++;last?finish():ask()};
+ $('next').focus({preventScroll:true});
+ const h=q('.track .hero');if(h)h.style.left=`calc(14px + (100% - 58px) * ${(R.k+1)/R.list.length})`;
+}
+function rocket(x){
+ const extra=shuf('abcdefghiklmnoprstuwy'.split('').filter(c=>!x.w.includes(c))).slice(0,2);
+ shell('聽發音，把字拼出來，讓火箭起飛！',`<div><span class="rocket" id="rk">🚀</span><span class="pic" style="font-size:70px;display:inline-block">${x.e}</span></div>
+  <div class="zh">${esc(x.zh)}</div>
+  <div class="acts" style="margin-top:6px"><button class="btn" id="rep">🔊 再聽</button><button class="btn w" id="del">⌫ 刪除</button></div>
+  <div class="slots en" id="slots">${x.w.split('').map(()=>'<span></span>').join('')}</div>
+  <div class="tiles en" id="tiles">${shuf([...x.w,...extra]).map(c=>`<button class="tile" data-c="${c}">${c}</button>`).join('')}</div>`,x);
+ speak(x.w);$('rep').onclick=()=>speak(x.w);
+ const typed=[],slots=[...$('slots').children],tiles=$('tiles');
+ const draw=()=>slots.forEach((s,k)=>s.textContent=typed[k]?typed[k].c:'');
+ const glowNext=()=>{tiles.querySelectorAll('.glow').forEach(b=>b.classList.remove('glow'));if(!R.hinted)return;const n=x.w[typed.length];const b=[...tiles.children].find(b=>!b.disabled&&b.dataset.c===n);b&&b.classList.add('glow')};
+ R.hint=()=>{slots.forEach((s,k)=>s.dataset.g=x.w[k]);glowNext()};
+ const add=b=>{if(R.locked||typed.length>=x.w.length)return;b.disabled=true;b.classList.remove('glow');typed.push({c:b.dataset.c,b});say(b.dataset.c.toUpperCase());draw();
+  if(typed.length===x.w.length){const ok=typed.map(t=>t.c).join('')===x.w;$('slots').classList.add(ok?'good':'bad');
+   if(ok)setTimeout(()=>{const r=$('rk');r&&r.classList.add('fly')},150);
+   else{R.onOk=()=>setTimeout(()=>{slots.forEach((s,k)=>s.textContent=x.w[k]);$('slots').classList.replace('bad','good')},600)}
+   resolve(ok)}else glowNext()};
+ tiles.onclick=e=>{const b=e.target.closest('.tile');if(b&&!b.disabled)add(b)};
+ $('del').onclick=()=>{if(R.locked||!typed.length)return;typed.pop().b.disabled=false;draw();glowNext()};
+ R.key=e=>{if(R.locked)return;if(e.key==='Backspace'){$('del').click();return}const b=[...tiles.children].find(b=>!b.disabled&&b.dataset.c===e.key.toLowerCase());if(b)add(b)};
+}
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(R&&R.key&&!R.locked){if(e.key==='Enter'||e.key===' '){if(e.key===' '){e.preventDefault();$('rep')&&$('rep').click()}return}R.key(e);return}
+ const k=e.key;
+ if(/^[1-4]$/.test(k)){const b=[...document.querySelectorAll('#stage [data-a]:not([disabled])')];const all=[...document.querySelectorAll('#stage [data-a]')];const t=all[+k-1];if(t&&b.includes(t))t.click();return}
+ if(k===' '){const b=$('again')||$('rep');if(b){e.preventDefault();b.click()}return}
+ if(k==='h'||k==='H'){$('hint')&&$('hint').click();return}
+ if(k==='Enter'){const n=$('next');if(n&&document.activeElement!==n){e.preventDefault();n.click()}}
+});
+
+/* ---- end of round: treasure chest ---- */
+function finish(extra){
+ const n=extra?extra.n:R.list.length,r=extra?extra.r:R.right,ratio=n?r/n:0,s=ratio>=.9?3:ratio>=.6?2:ratio>0?1:0;
+ const newSt=R?R.newSt:[],miss=R?R.miss:[],coins=R?R.coins:0;
+ view(`<div class="card">
+  <div class="talk">${MASCOT}<p>${s===3?'哇！你是單字小達人！':s===2?'好棒！再多練習會更厲害！':'沒關係，多玩幾次就會囉！'}</p></div>
+  <div class="pic">🎁</div>
+  <div class="stars">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</div>
+  <div class="word en" style="font-size:44px">${extra&&extra.label?extra.label:`${r} / ${n}`}</div>
+  <div class="zh">這一關得到 🪙 ${coins} 枚金幣</div>
+  ${newSt.length?`<p style="font-weight:700;margin:14px 0 0">🎉 新貼紙</p><div class="got">${newSt.map(x=>`<button data-w="${esc(x.w)}">${x.e} ${esc(x.w)}</button>`).join('')}</div>`:''}
+  ${miss.length?`<p style="font-weight:700;margin:14px 0 0">🔁 再複習一下</p><div class="got">${miss.map(x=>`<button data-w="${esc(x.w)}">${x.e} ${esc(x.w)}</button>`).join('')}</div>`:''}
+  <div class="acts"><button class="btn r" id="redo">🔁 再玩一次</button><button class="btn b" id="back">🎮 換個遊戲</button></div>
+ </div>`);
+ mood(s>=2);sfx.win();if(s>=2)confetti();
+ $('stage').querySelectorAll('.got').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(b)speak(b.dataset.w)});
+ const kind=R&&R.kind;$('redo').onclick=()=>kind==='memory'?memory():kind==='speed'?speed():start(kind);$('back').onclick=menu;
+}
+
+/* ---- memory ---- */
+function memory(){
+ const A=AGES[S.age],words=shuf(pool()).slice(0,A.pairs);
+ const cards=shuf(words.flatMap(x=>S.age==6?[{x,f:'both'},{x,f:'both'}]:[{x,f:'pic'},{x,f:'word'}]));
+ R={kind:'memory',list:words,k:0,right:0,coins:0,newSt:[],miss:[],moves:0,peeks:0};
+ view(`${top(0,words.length)}<div class="card"><div class="talk">${MASCOT}<p>${S.age==6?'翻兩張牌，找出一樣的！':'把圖片和英文字配成一對！'}</p></div>
+  <div class="mem" id="mem">${cards.map((c,i)=>`<button class="mc" data-i="${i}" data-w="${esc(c.x.w)}" aria-label="牌 ${i+1}">${c.f!=='word'?`<span class="e">${c.x.e}</span>`:''}${c.f!=='pic'?`<span class="en">${esc(c.x.w)}</span>`:''}</button>`).join('')}</div>
+  <div class="fb" id="fb"></div><div class="acts" id="ctl"><button class="btn y" id="hint">💡 看答案</button></div></div>`);
+ $('quit').onclick=menu;
+ let open=[],busy=false;const all=[...$('mem').children];
+ $('hint').onclick=()=>{if(busy)return;busy=true;R.peeks++;all.forEach(b=>b.classList.add('open'));$('fb').className='fb';$('fb').textContent='偷看 3 秒，記住位置喔！👀';
+  setTimeout(()=>{all.forEach(b=>{if(!b.classList.contains('done')&&!open.includes(b))b.classList.remove('open')});busy=false},3000)};
+ $('mem').onclick=e=>{const b=e.target.closest('.mc');if(!b||busy||b.classList.contains('open')||b.classList.contains('done'))return;
+  b.classList.add('open');speak(b.dataset.w);open.push(b);
+  if(open.length<2)return;R.moves++;const[a,c]=open;
+  if(a.dataset.w===c.dataset.w){a.classList.replace('open','done');c.classList.replace('open','done');open=[];R.right++;R.k++;
+   const x=ALL.find(y=>y.w===a.dataset.w);const cc=R.peeks?1:2;R.coins+=cc;me().coins+=cc;
+   if(!R.peeks&&!me().st.includes(x.w)){me().st.push(x.w);R.newSt.push(x)}save();hud();
+   sfx.ok();mood(true);$('fb').className='fb ok';$('fb').textContent=`${rnd(GOOD)} ${x.w} +${cc} 🪙`;
+   q('.coin').textContent='🪙 '+me().coins;q('.track .hero').style.left=`calc(14px + (100% - 58px) * ${R.k/words.length})`;
+   if(R.k===words.length)setTimeout(()=>finish({n:words.length,r:R.moves<=words.length+2?words.length:R.moves<=words.length*2?Math.ceil(words.length*.7):Math.ceil(words.length*.4),label:`${R.moves} 步完成`}),900);
+  }else{busy=true;setTimeout(()=>{a.classList.remove('open');c.classList.remove('open');open=[];busy=false},1000)}};
+}
+
+/* ---- 60 second challenge ---- */
+let timer=null;const stopTimer=()=>{clearInterval(timer);timer=null};
+function speed(){
+ const P=shuf(pool());let qi=0,left=60,combo=0;
+ R={kind:'speed',list:P,k:0,right:0,coins:0,newSt:[],miss:[],tot:0};
+ const next=()=>{const x=P[qi++%P.length];R.x=x;R.hinted=false;R.locked=false;
+  $('sq').innerHTML=`<div class="pic">${x.e}</div><div class="zh">${esc(x.zh)}</div><div class="choices">${opts(x,4).map(o=>`<button class="ch en" data-a="${esc(o.w)}">${esc(o.w)}</button>`).join('')}</div>`};
+ view(`<div class="qtop"><button class="btn w" id="quit" aria-label="離開">✕</button><div style="flex:1"><div class="timer"><i id="tb" style="width:100%"></i></div></div><span class="coin">🪙 ${me().coins}</span></div>
+  <div class="card"><div class="talk">${MASCOT}<p>看圖選英文字，越快越好！</p></div><div class="combo" id="cb"></div><div id="sq"></div>
+  <div class="fb" id="fb"></div><div class="acts" id="ctl"><button class="btn y" id="hint">💡 看答案</button></div></div>`);
+ $('quit').onclick=()=>{stopTimer();menu()};
+ $('hint').onclick=()=>{if(R.locked)return;R.hinted=true;q(`.ch[data-a="${R.x.w}"]`).classList.add('glow')};
+ $('sq').onclick=e=>{const b=e.target.closest('.ch');if(!b||R.locked)return;R.locked=true;R.tot++;const x=R.x;
+  if(b.dataset.a===x.w){b.classList.add('ok');R.right++;combo++;const c=(R.hinted?0:1)+(combo>=3&&!R.hinted?1:0);R.coins+=c;me().coins+=c;
+   if(!R.hinted&&!me().st.includes(x.w)){me().st.push(x.w);R.newSt.push(x)}
+   sfx.ok();mood(true);$('cb').textContent=combo>=3?`🔥 ${combo} 連擊！`:'';$('fb').className='fb ok';$('fb').textContent=c?`+${c} 🪙`:'答對了！';speak(x.w,{r:1.1})}
+  else{b.classList.add('no');q(`.ch[data-a="${x.w}"]`).classList.add('ok');combo=0;R.miss.push(x);sfx.no();mood(false);$('cb').textContent='';$('fb').className='fb no';$('fb').textContent='答案是 '+x.w;speak(x.w,{r:1.1})}
+  save();hud();q('.coin').textContent='🪙 '+me().coins;setTimeout(()=>{if(timer)next()},b.dataset.a===x.w?550:1100)};
+ next();
+ const t0=Date.now();stopTimer();timer=setInterval(()=>{left=60-(Date.now()-t0)/1000;const tb=$('tb');if(!tb){stopTimer();return}tb.style.width=Math.max(0,left/60*100)+'%';
+  if(left<=0){stopTimer();R.miss=[...new Map(R.miss.map(x=>[x.w,x])).values()];finish({n:Math.max(R.tot,1),r:R.right,label:`答對 ${R.right} 題`})}},100);
+}
+/* ---- install on phone + offline ---- */
+let deferred=null;const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;installTip()});
+function installTip(){const el=$('inst');if(!el||inFrame||standalone())return;
+ if(deferred){el.innerHTML='<div class="inst">📲 把單字樂園放到手機主畫面，像 App 一樣打開！<div class="acts" style="margin-top:8px"><button class="btn y" id="instBtn">加到主畫面</button></div></div>';
+  $('instBtn').onclick=async()=>{deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;el.innerHTML=''}}
+ else if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))
+  el.innerHTML='<div class="inst">📲 iPhone / iPad：點 Safari 下方的「分享」⬆️，再選「加入主畫面」，就能像 App 一樣玩，沒網路也可以！</div>'}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!inFrame){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+home();
+}
+</script>
+</body>
+</html>
