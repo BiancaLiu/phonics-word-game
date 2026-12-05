@@ -1,5 +1,5 @@
 // 離線快取：網頁本身先用快取、背景更新；Google 字型第一次載入後也存起來
-const CACHE = 'phonics-v3';
+const CACHE = 'phonics-v4';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   if (!ok) return;
   // 網頁本身：有網路就拿最新版，沒網路才用快取
   if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
-    e.respondWith(caches.open(CACHE).then(c => fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; })
+    e.respondWith(caches.open(CACHE).then(c => fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok) c.put(req, r.clone()); return r; })
       .catch(() => c.match(req, { ignoreSearch: true }).then(h => h || c.match('index.html')))));
     return;
   }
