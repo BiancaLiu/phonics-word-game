@@ -194,7 +194,7 @@ h2{font:700 clamp(26px,5vw,36px)/1.1 "Fredoka","Noto Sans TC";margin:6px 0 12px;
   <span class="pill" id="hWho" hidden></span>
   <span class="pill" id="hCoin" hidden></span>
   <button class="pill" id="hBook" hidden></button>
-  <button class="pill" id="hSlow" aria-pressed="false">🐢 慢速</button>
+  <button class="pill" id="hSlow" aria-label="切換發音速度">🚶 正常</button>
 </header>
 <main id="stage"></main>
 <script>
@@ -239,10 +239,13 @@ const me=()=>D[S.age];
 const pool=()=>ALL.filter(x=>SETS[S.set].units.includes(x.u));
 
 /* ---- speech + sounds ---- */
-let voice=null,slow=false;
+let voice=null;
+const SPD={slow:{m:.7,t:'🐢 慢'},normal:{m:1,t:'🚶 正常'},fast:{m:1.3,t:'🐇 快'}},SPK=['slow','normal','fast'];
+let spd=SPD[D.spd]?D.spd:'normal';const slow=()=>spd==='slow';
+function setSpd(k){spd=k;D.spd=k;save();$('hSlow').textContent=SPD[k].t;document.querySelectorAll('[data-o=spd]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k))}
 const pickVoice=()=>{const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voice=v.find(v=>/en-US/i.test(v.lang)&&/Samantha|Google|Natural/i.test(v.name))||v.find(v=>/en-US/i.test(v.lang))||v[0]||null};
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(t,o={}){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=(o.r||1)*(slow?.55:(S.age==6?.75:.85));if(o.start)u.onstart=o.start;if(o.end){u.onend=o.end;u.onerror=o.end}speechSynthesis.speak(u)}
+function say(t,o={}){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=Math.min(2,(o.r||1)*(S.age==6?.75:.85)*SPD[spd].m);if(o.start)u.onstart=o.start;if(o.end){u.onend=o.end;u.onerror=o.end}speechSynthesis.speak(u)}
 const speak=(t,o)=>{try{speechSynthesis.cancel()}catch(e){}say(t,o)};
 function spell(word,box){try{speechSynthesis.cancel()}catch(e){}const els=box?[...box.querySelectorAll('.lt')]:[];
  word.split('').forEach((c,k)=>say(c.toUpperCase(),{r:.9,start:()=>{els.forEach(e=>e.classList.remove('on'));els[k]&&els[k].classList.add('on')}}));
@@ -263,7 +266,8 @@ function hud(){
 }
 $('hHome').onclick=()=>{stopTimer();stopRead();home()};
 $('hBook').onclick=()=>{stopTimer();stopRead();book()};
-$('hSlow').onclick=()=>{slow=!slow;$('hSlow').setAttribute('aria-pressed',slow)};
+$('hSlow').onclick=()=>{setSpd(SPK[(SPK.indexOf(spd)+1)%3]);speak('Hello')};
+$('hSlow').textContent=SPD[spd].t;
 const view=h=>{$('stage').innerHTML=h;hud();window.scrollTo(0,0)};
 
 /* ---- home ---- */
@@ -308,6 +312,7 @@ function learn(){const P=pool();S.i=Math.min(S.i,P.length-1);const x=P[S.i];view
  ${RD.on?'':`<div class="acts"><button class="btn b" id="all">▶ 全部唸一遍（${P.length} 個字）</button></div>
  <div class="playopts">
   <span class="seg" role="group" aria-label="要唸什麼"><button data-o="sent" data-v="0" aria-pressed="${!RD.sent}">只唸單字</button><button data-o="sent" data-v="1" aria-pressed="${RD.sent}">單字＋例句</button></span>
+  <span class="seg" role="group" aria-label="速度">${SPK.map(k=>`<button data-o="spd" data-v="${k}" aria-pressed="${k===spd}">${SPD[k].t}</button>`).join('')}</span>
   <span class="seg" role="group" aria-label="每個字唸幾次"><button data-o="times" data-v="1" aria-pressed="${RD.times==1}">唸 1 次</button><button data-o="times" data-v="2" aria-pressed="${RD.times==2}">唸 2 次</button></span>
  </div>`}
  <div class="wl" id="wl">${P.map((p,k)=>`<button data-k="${k}" class="${RD.on&&k===S.i?'now':RD.on&&k<S.i?'done':''}" aria-current="${!RD.on&&k===S.i}">${esc(p.w)}</button>`).join('')}</div>
@@ -322,7 +327,7 @@ function learn(){const P=pool();S.i=Math.min(S.i,P.length-1);const x=P[S.i];view
  $('back').onclick=go(menu);
  if(RD.on)$('stop').onclick=()=>{stopRead();learn()};
  else{$('all').onclick=()=>readAll(S.i>=P.length-1?0:S.i);
-  $('stage').querySelectorAll('.playopts [data-o]').forEach(b=>b.onclick=()=>{const o=b.dataset.o;RD[o]=o==='sent'?b.dataset.v==='1':+b.dataset.v;learn()})}
+  $('stage').querySelectorAll('.playopts [data-o]').forEach(b=>b.onclick=()=>{const o=b.dataset.o;if(o==='spd'){setSpd(b.dataset.v);speak(pool()[S.i].w);return}RD[o]=o==='sent'?b.dataset.v==='1':+b.dataset.v;learn()})}
 }
 function readAll(from){
  const P=pool(),tok=++RD.tok;RD.on=true;S.i=from;
@@ -333,7 +338,7 @@ function readAll(from){
   try{speechSynthesis.cancel()}catch(e){}
   const mark=s=>{if(tok!==RD.tok)return;const b=q('.sent'),c=q('.card'),ph=$('phase');if(b)b.classList.toggle('speaking',s);if(c)c.classList.toggle('saysent',s);if(ph)ph.textContent=s?'例句':'單字'};
   parts.forEach((t,k)=>{const isS=RD.sent&&k===parts.length-1;const o={start:()=>mark(isS)};if(k===parts.length-1)o.end=next;say(t,o)});
-  const est=parts.join(' ').length*(slow?160:100)+1500*parts.length+2500;
+  const est=parts.join(' ').length*(slow()?160:100)+1500*parts.length+2500;
   const guard=setTimeout(next,est);
   if(!('speechSynthesis' in window))next();
  };
