@@ -87,6 +87,22 @@ h2{font:700 clamp(26px,5vw,36px)/1.1 "Fredoka","Noto Sans TC";margin:6px 0 12px;
 .sent .s b{color:var(--r)}
 .sent .s i{font-style:normal;color:#b9a04a;border-bottom:3px dashed var(--y2);padding:0 4px}
 .sent .tw{font-size:15px;color:var(--soft)}
+.playbar{background:var(--b);color:#fff;border-radius:20px;padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 5px 0 var(--b2)}
+.playbar .pt{font-weight:700;font-size:17px;flex:1 1 200px}
+.playbar .pt b{font:700 24px "Fredoka";color:var(--y)}
+.playbar .pg{flex:1 1 100%;height:10px;background:rgba(255,255,255,.3);border-radius:9px;overflow:hidden;order:3}
+.playbar .pg i{display:block;height:100%;background:var(--y);transition:width .3s}
+.playopts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;align-items:center}
+.seg{display:inline-flex;background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--y);color:#3a2a00}
+.wl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}
+.wl button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:2px 10px;min-height:40px;font:600 17px "Fredoka"}
+.wl button.done{color:var(--soft);background:#eef6e8}
+.wl button[aria-current=true]{background:var(--g);border-color:var(--g2);color:#fff}
+.wl button.now{background:var(--r);border-color:var(--r2);color:#fff;animation:now 1s infinite}
+@keyframes now{50%{transform:scale(1.12)}}
+.card.reading .word{color:var(--b2)}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
 .count{font:600 18px "Fredoka";color:var(--soft)}
 /* play */
@@ -223,7 +239,7 @@ const pool=()=>ALL.filter(x=>SETS[S.set].units.includes(x.u));
 let voice=null,slow=false;
 const pickVoice=()=>{const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voice=v.find(v=>/en-US/i.test(v.lang)&&/Samantha|Google|Natural/i.test(v.name))||v.find(v=>/en-US/i.test(v.lang))||v[0]||null};
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(t,o={}){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=(o.r||1)*(slow?.55:(S.age==6?.75:.85));if(o.start)u.onstart=o.start;speechSynthesis.speak(u)}
+function say(t,o={}){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=(o.r||1)*(slow?.55:(S.age==6?.75:.85));if(o.start)u.onstart=o.start;if(o.end){u.onend=o.end;u.onerror=o.end}speechSynthesis.speak(u)}
 const speak=(t,o)=>{try{speechSynthesis.cancel()}catch(e){}say(t,o)};
 function spell(word,box){try{speechSynthesis.cancel()}catch(e){}const els=box?[...box.querySelectorAll('.lt')]:[];
  word.split('').forEach((c,k)=>say(c.toUpperCase(),{r:.9,start:()=>{els.forEach(e=>e.classList.remove('on'));els[k]&&els[k].classList.add('on')}}));
@@ -242,8 +258,8 @@ function hud(){
  const on=!!S.age;['hWho','hCoin','hBook'].forEach(id=>$(id).hidden=!on);
  if(on){$('hWho').textContent=AGES[S.age].hero+' '+S.age+' 歲';$('hCoin').textContent='🪙 '+me().coins;$('hBook').textContent='📒 '+me().st.length+'/96'}
 }
-$('hHome').onclick=()=>{stopTimer();home()};
-$('hBook').onclick=()=>{stopTimer();book()};
+$('hHome').onclick=()=>{stopTimer();stopRead();home()};
+$('hBook').onclick=()=>{stopTimer();stopRead();book()};
 $('hSlow').onclick=()=>{slow=!slow;$('hSlow').setAttribute('aria-pressed',slow)};
 const view=h=>{$('stage').innerHTML=h;hud();window.scrollTo(0,0)};
 
@@ -260,7 +276,7 @@ function home(){S.age=null;view(`
  $('stage').querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.age=+b.dataset.a;speak('Hello!');menu()});
 }
 /* ---- menu ---- */
-function menu(){const A=AGES[S.age];view(`
+function menu(){stopRead();const A=AGES[S.age];view(`
  <div class="welcome">${MASCOT}<p><b>${A.hero} ${A.name}</b>，選一課，再選一個遊戲！</p></div>
  <div class="units" id="units">${SETS.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===S.set}">${esc(s.n)}<small>${esc(s.sub)}</small></button>`).join('')}</div>
  <div class="games">${A.games.map(g=>`<button class="game${g==='book'||g==='learn'?' star':''}" data-g="${g}"><span class="ge">${G[g].e}</span><b>${G[g].t}</b><span>${g==='memory'?(S.age==6?'翻牌找出一樣的兩張':'把圖和英文字配成一對'):G[g].d}</span></button>`).join('')}</div>
@@ -274,22 +290,51 @@ function menu(){const A=AGES[S.age];view(`
 /* ---- learn ---- */
 function wordHTML(x){const p=x.bl?x.w.indexOf(x.bl):-1;return x.w.split('').map((c,k)=>`<span class="lt${p>-1&&k>=p&&k<p+x.bl.length?' bl':''}">${esc(c)}</span>`).join('')}
 const markS=(s,w)=>esc(s).replace(new RegExp('\\b('+w+'\\w*)','i'),'<b>$1</b>');
+let RD={on:false,tok:0,sent:false,times:1};
+function stopRead(){if(!RD.on)return;RD.on=false;RD.tok++;try{speechSynthesis.cancel()}catch(e){}}
 function learn(){const P=pool();S.i=Math.min(S.i,P.length-1);const x=P[S.i];view(`
- <div class="card">
+ ${RD.on?`<div class="playbar" role="status" aria-live="polite"><span class="pt">🔊 唸到第 <b>${S.i+1}</b> / ${P.length} 個：<b class="en">${esc(x.w)}</b></span><button class="btn r" id="stop">⏹ 停止</button><div class="pg"><i style="width:${(S.i+1)/P.length*100}%"></i></div></div>`:''}
+ <div class="card${RD.on?' reading':''}">
   <button class="pic" id="lp" aria-label="聽發音">${x.e}</button>
   <div class="word en" id="lw">${wordHTML(x)}</div>
   <div class="zh">${esc(x.zh)}</div>
   <div class="acts"><button class="btn" id="b1">🔊 發音</button><button class="btn y" id="b2">🔤 拼字</button><button class="btn r" id="b3">💬 例句</button></div>
   <div class="sent"><div class="s">${markS(x.s,x.w)}</div><div class="tw">${esc(x.sz)}</div></div>
   <div class="nav"><button class="btn w" id="pv">◀ 上一個</button><span class="count">${S.i+1} / ${P.length}</span><button class="btn w" id="nx">下一個 ▶</button></div>
- </div><div class="acts"><button class="btn b" id="back">↩ 回遊戲選單</button></div>`);
- $('b1').onclick=$('lp').onclick=$('lw').onclick=()=>speak(x.w);
- $('b2').onclick=()=>spell(x.w,$('lw'));$('b3').onclick=()=>speak(x.s);
- $('pv').onclick=()=>{S.i=(S.i-1+P.length)%P.length;learn();speak(P[S.i].w)};
- $('nx').onclick=()=>{S.i=(S.i+1)%P.length;learn();speak(P[S.i].w)};
- $('back').onclick=menu;
+ </div>
+ ${RD.on?'':`<div class="acts"><button class="btn b" id="all">▶ 全部唸一遍（${P.length} 個字）</button></div>
+ <div class="playopts">
+  <span class="seg" role="group" aria-label="要唸什麼"><button data-o="sent" data-v="0" aria-pressed="${!RD.sent}">只唸單字</button><button data-o="sent" data-v="1" aria-pressed="${RD.sent}">單字＋例句</button></span>
+  <span class="seg" role="group" aria-label="每個字唸幾次"><button data-o="times" data-v="1" aria-pressed="${RD.times==1}">唸 1 次</button><button data-o="times" data-v="2" aria-pressed="${RD.times==2}">唸 2 次</button></span>
+ </div>`}
+ <div class="wl" id="wl">${P.map((p,k)=>`<button data-k="${k}" class="${RD.on&&k===S.i?'now':RD.on&&k<S.i?'done':''}" aria-current="${!RD.on&&k===S.i}">${esc(p.w)}</button>`).join('')}</div>
+ <div class="acts"><button class="btn b" id="back">↩ 回遊戲選單</button></div>`);
+ const cur=q(`#wl [data-k="${S.i}"]`);if(cur&&RD.on)cur.scrollIntoView({block:'nearest',behavior:'smooth'});
+ const go=f=>()=>{stopRead();f()};
+ $('b1').onclick=$('lp').onclick=$('lw').onclick=go(()=>{learn();speak(x.w)});
+ $('b2').onclick=go(()=>{learn();spell(x.w,$('lw'))});$('b3').onclick=go(()=>{learn();speak(x.s)});
+ $('pv').onclick=go(()=>{S.i=(S.i-1+P.length)%P.length;learn();speak(P[S.i].w)});
+ $('nx').onclick=go(()=>{S.i=(S.i+1)%P.length;learn();speak(P[S.i].w)});
+ $('wl').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopRead();S.i=+b.dataset.k;learn();speak(P[S.i].w)};
+ $('back').onclick=go(menu);
+ if(RD.on)$('stop').onclick=()=>{stopRead();learn()};
+ else{$('all').onclick=()=>readAll(S.i>=P.length-1?0:S.i);
+  $('stage').querySelectorAll('.playopts [data-o]').forEach(b=>b.onclick=()=>{const o=b.dataset.o;RD[o]=o==='sent'?b.dataset.v==='1':+b.dataset.v;learn()})}
 }
-
+function readAll(from){
+ const P=pool(),tok=++RD.tok;RD.on=true;S.i=from;
+ const step=()=>{if(tok!==RD.tok)return;learn();const x=P[S.i];
+  const parts=[];for(let t=0;t<RD.times;t++)parts.push(x.w);if(RD.sent)parts.push(x.s);
+  let fired=false;const next=()=>{if(fired||tok!==RD.tok)return;fired=true;clearTimeout(guard);
+   setTimeout(()=>{if(tok!==RD.tok)return;if(S.i+1>=P.length){RD.on=false;RD.tok++;learn();sfx.win();const f=$('lw');return}S.i++;step()},700)};
+  try{speechSynthesis.cancel()}catch(e){}
+  parts.forEach((t,k)=>say(t,k===parts.length-1?{end:next}:{}));
+  const est=parts.join(' ').length*(slow?160:100)+1500*parts.length+2500;
+  const guard=setTimeout(next,est);
+  if(!('speechSynthesis' in window))next();
+ };
+ step();
+}
 /* ---- sticker book ---- */
 function book(){const have=new Set(me().st);view(`
  <h2>📒 我的貼紙簿 ${me().st.length} / 96</h2>
