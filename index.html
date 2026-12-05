@@ -179,6 +179,40 @@ h2{font:700 clamp(26px,5vw,36px)/1.1 "Fredoka","Noto Sans TC";margin:6px 0 12px;
 .st small{display:block;font:600 12px "Fredoka";color:var(--soft)}
 .st:not(.have){color:transparent}
 .st:not(.have)::after{content:"?";color:#c5d3be;font:700 26px "Fredoka"}
+.ansrev{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:4px 16px;border-radius:16px;background:#dff5d8;color:var(--ink)}
+.ansrev.no{background:#fff1c9}
+.ansrev .ae{font-size:34px;line-height:1}.ansrev b{font:700 34px "Fredoka";color:var(--g2)}.ansrev .az{font-size:18px;color:var(--soft)}
+.btn.auto{position:relative;overflow:hidden}
+.btn.auto::after{content:"";position:absolute;left:0;bottom:0;height:5px;background:var(--y);animation:cd var(--cd,2.6s) linear forwards}
+@keyframes cd{from{width:100%}to{width:0}}
+.btn.rep{border-radius:50%;width:52px;height:52px;padding:0;font-size:24px;flex:none}
+/* game screens fit in one window: sizes follow the window height */
+body.playing{--avail:calc(100vh - 440px)}
+@supports(height:100dvh){body.playing{--avail:calc(100dvh - 440px)}}
+main.play{padding-top:10px;padding-bottom:10px}
+.play .qtop{margin-bottom:8px}
+.play .track{height:40px}
+.play .card{padding:10px 16px 12px;box-shadow:0 5px 0 var(--line)}
+.play .mascot{width:56px;height:52px}
+.play .talk{margin-bottom:4px}
+.play .talk p{font-size:17px;padding:6px 12px}
+.play .pic{font-size:clamp(48px,calc(var(--avail) / 3.2),110px)}
+.play .bword{font-size:clamp(40px,calc(var(--avail) / 4.5),80px);margin:0}
+.play .zh{font-size:18px}
+.play .fb{min-height:0;margin-top:6px;font-size:19px}
+.play .acts{margin-top:8px}
+.play .bubbles{gap:10px;margin-top:6px}
+.play .bub{width:clamp(90px,calc(var(--avail) / 2),190px);max-width:100%;font-size:clamp(40px,calc(var(--avail) / 4.4),80px)}
+.play .blocks{margin-top:8px}
+.play .choices{margin-top:8px;gap:10px}
+.play .ch{padding:6px}
+.play .ch .e{font-size:clamp(30px,calc(var(--avail) / 7),54px)}
+.play .sent{margin-top:4px}
+.play .slots{margin:6px 0}
+.play .rocket{font-size:clamp(36px,calc(var(--avail) / 5),60px)}
+.play .answered .tiles,.play .answered #del{display:none}
+.play .mem{max-width:min(100%,calc((var(--avail) + 110px) * var(--k,1)));margin-inline:auto;margin-top:6px}
+@media(min-aspect-ratio:5/4){.play .bubbles{grid-template-columns:repeat(4,minmax(0,1fr))}.play .bub{width:clamp(90px,calc(var(--avail) + 20px),230px);font-size:clamp(40px,calc((var(--avail) + 20px) / 2.3),100px)}.play .pic{font-size:clamp(48px,calc(var(--avail) / 3),140px)}.play .choices{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
@@ -268,7 +302,7 @@ $('hHome').onclick=()=>{stopTimer();stopRead();home()};
 $('hBook').onclick=()=>{stopTimer();stopRead();book()};
 $('hSlow').onclick=()=>{setSpd(SPK[(SPK.indexOf(spd)+1)%3]);speak('Hello')};
 $('hSlow').textContent=SPD[spd].t;
-const view=h=>{$('stage').innerHTML=h;hud();window.scrollTo(0,0)};
+const view=(h,play)=>{$('stage').innerHTML=h;$('stage').classList.toggle('play',!!play);document.body.classList.toggle('playing',!!play);hud();window.scrollTo(0,0)};
 
 /* ---- home ---- */
 function home(){S.age=null;view(`
@@ -283,7 +317,7 @@ function home(){S.age=null;view(`
  $('stage').querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.age=+b.dataset.a;speak('Hello!');menu()});
 }
 /* ---- menu ---- */
-function menu(){stopRead();const A=AGES[S.age];view(`
+function menu(){stopRead();if(R){clearTimeout(R.auto);R.gone=true}const A=AGES[S.age];view(`
  <div class="welcome">${MASCOT}<p><b>${A.hero} ${A.name}</b>，選一課，再選一個遊戲！</p></div>
  <div class="units" id="units">${SETS.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===S.set}">${esc(s.n)}<small>${esc(s.sub)}</small></button>`).join('')}</div>
  <div class="games">${A.games.map(g=>`<button class="game${g==='book'||g==='learn'?' star':''}" data-g="${g}"><span class="ge">${G[g].e}</span><b>${G[g].t}</b><span>${g==='memory'?(S.age==6?'翻牌找出一樣的兩張':'把圖和英文字配成一對'):G[g].d}</span></button>`).join('')}</div>
@@ -357,12 +391,12 @@ function book(){const have=new Set(me().st);view(`
 /* ---- question games ---- */
 let R=null;
 function opts(x,n){const same=shuf(ALL.filter(y=>y.u===x.u&&y.w!==x.w)),other=shuf(pool().filter(y=>y.u!==x.u));return shuf([x,...[...same,...other].slice(0,n-1)])}
-function start(kind){const A=AGES[S.age];R={kind,list:shuf(pool()).slice(0,A.n),k:0,right:0,coins:0,newSt:[],miss:[]};ask()}
+function start(kind){const A=AGES[S.age];R={kind,seq:0,list:shuf(pool()).slice(0,A.n),k:0,right:0,coins:0,newSt:[],miss:[]};ask()}
 function top(k,n){const pct=n?k/n:0;return `<div class="qtop"><button class="btn w" id="quit" aria-label="離開">✕</button>
  <div class="track"><div class="dots"></div><span class="hero" style="left:calc(14px + (100% - 58px) * ${pct})">${AGES[S.age].hero}</span><span class="chest">🎁</span></div>
  <span class="coin">🪙 ${me().coins}</span></div>`}
-function shell(talk,body,x){view(`${top(R.k,R.list.length)}<div class="card"><div class="talk">${MASCOT}<p>${talk}</p></div>${body}
- <div class="fb" id="fb"></div><div class="acts" id="ctl"><button class="btn y" id="hint">💡 看答案</button></div></div>`);
+function shell(talk,body,x,rep){view(`${top(R.k,R.list.length)}<div class="card"><div class="talk">${MASCOT}<p>${talk}</p>${rep?'<button class="btn rep" id="rep" aria-label="再聽一次">🔊</button>':''}</div>${body}
+ <div class="fb" id="fb"></div><div class="acts" id="ctl"><button class="btn y" id="hint">💡 看答案</button></div></div>`,true);
  $('quit').onclick=()=>{stopTimer();menu()};
  $('hint').onclick=()=>{if(R.locked)return;R.hinted=true;R.hint();$('fb').className='fb';$('fb').textContent='答案在這裡！照著做做看 👀';speak(x.w)};
 }
@@ -370,7 +404,7 @@ function ask(){
  const x=R.list[R.k];R.locked=false;R.hinted=false;R.tries=0;R.x=x;
  const k=R.kind;
  if(k==='bubble'){
-  shell('聽一聽，戳破對的泡泡！',`<button class="btn" id="rep">🔊 再聽一次</button><div class="bubbles">${opts(x,4).map(o=>`<button class="bub" data-a="${esc(o.w)}" aria-label="${esc(o.zh)}">${o.e}</button>`).join('')}</div>`,x);
+  shell('聽一聽，戳破對的泡泡！',`<div class="bubbles">${opts(x,4).map(o=>`<button class="bub" data-a="${esc(o.w)}" aria-label="${esc(o.zh)}">${o.e}</button>`).join('')}</div>`,x,true);
   R.ans=x.w;R.hint=()=>{const b=q(`[data-a="${x.w}"]`);b.classList.add('glow');b.insertAdjacentHTML('beforeend',`<span class="hintword">${esc(x.w)}</span>`)};
   speak(x.w);$('rep').onclick=()=>speak(x.w);
   bindPick('.bubbles','.bub');
@@ -379,7 +413,7 @@ function ask(){
   const p=x.w.indexOf(x.bl);
   shell('哪一個積木可以放進空格？',`<div class="pic" style="font-size:90px">${x.e}</div><div class="zh">${esc(x.zh)}</div>
    <div class="bword en">${esc(x.w.slice(0,p))}<span class="gap" id="gap">?</span>${esc(x.w.slice(p+x.bl.length))}</div>
-   <button class="btn" id="rep">🔊 再聽一次</button><div class="blocks">${shuf(bs).map(b=>`<button class="blk" data-a="${b}">${b}</button>`).join('')}</div>`,x);
+   <div class="blocks">${shuf(bs).map(b=>`<button class="blk" data-a="${b}">${b}</button>`).join('')}</div>`,x,true);
   R.ans=x.bl;R.hint=()=>q(`[data-a="${x.bl}"]`).classList.add('glow');
   R.onOk=()=>{const g=$('gap');g.textContent=x.bl;g.classList.add('fill')};
   speak(x.w);$('rep').onclick=()=>speak(x.w);
@@ -409,11 +443,18 @@ function resolve(ok){
   R.onOk&&R.onOk();
  }else{sfx.no();R.miss.push(x);fb.className='fb no';fb.innerHTML=`沒關係！答案是 <b class="en">${esc(x.w)}</b>`;R.onOk&&R.onOk()}
  save();hud();q('.coin').textContent='🪙 '+me().coins;
- setTimeout(()=>R.after?R.after():speak(x.w),400);
- const last=R.k+1>=R.list.length;
- $('ctl').innerHTML=`<button class="btn w" id="again">🔊 再聽</button><button class="btn r" id="next">${last?'打開寶箱 🎁':'下一題 ▶'}</button>`;
- $('again').onclick=()=>R.after?R.after():speak(x.w);
- $('next').onclick=()=>{R.onOk=null;R.after=null;R.key=null;R.k++;last?finish():ask()};
+ q('.card').classList.add('answered');
+ fb.insertAdjacentHTML('beforeend',`<div class="ansrev ${ok?'ok':'no'}"><span class="ae">${x.e}</span><b class="en">${esc(x.w)}</b><span class="az">${esc(x.zh)}</span></div>`);
+ const last=R.k+1>=R.list.length,text=R.kind==='sent'?x.s:x.w;
+ $('ctl').innerHTML=`<button class="btn w" id="again">🔊 再聽</button><button class="btn r auto" id="next" style="--cd:${ok?'2.6s':'4.2s'}">${last?'打開寶箱 🎁':'下一題 ▶'}</button>`;
+ R.gone=false;
+ const goNext=()=>{if(R.gone)return;R.gone=true;clearTimeout(R.auto);R.onOk=null;R.after=null;R.key=null;R.k++;last?finish():ask()};
+ const autoGo=min=>{const id=++R.seq,t0=Date.now();clearTimeout(R.auto);
+  const sched=()=>{if(id!==R.seq||R.gone)return;clearTimeout(R.auto);R.auto=setTimeout(goNext,Math.max(700,min-(Date.now()-t0)))};
+  setTimeout(()=>{if(id===R.seq&&!R.gone)speak(text,{end:sched})},350);R.auto=setTimeout(sched,9000)};
+ const wait=ok?2000:3500;autoGo(wait);
+ $('again').onclick=()=>autoGo(wait);
+ $('next').onclick=goNext;
  $('next').focus({preventScroll:true});
  const h=q('.track .hero');if(h)h.style.left=`calc(14px + (100% - 58px) * ${(R.k+1)/R.list.length})`;
 }
@@ -473,8 +514,8 @@ function memory(){
  const cards=shuf(words.flatMap(x=>S.age==6?[{x,f:'both'},{x,f:'both'}]:[{x,f:'pic'},{x,f:'word'}]));
  R={kind:'memory',list:words,k:0,right:0,coins:0,newSt:[],miss:[],moves:0,peeks:0};
  view(`${top(0,words.length)}<div class="card"><div class="talk">${MASCOT}<p>${S.age==6?'翻兩張牌，找出一樣的！':'把圖片和英文字配成一對！'}</p></div>
-  <div class="mem" id="mem">${cards.map((c,i)=>`<button class="mc" data-i="${i}" data-w="${esc(c.x.w)}" aria-label="牌 ${i+1}">${c.f!=='word'?`<span class="e">${c.x.e}</span>`:''}${c.f!=='pic'?`<span class="en">${esc(c.x.w)}</span>`:''}</button>`).join('')}</div>
-  <div class="fb" id="fb"></div><div class="acts" id="ctl"><button class="btn y" id="hint">💡 看答案</button></div></div>`);
+  <div class="mem" id="mem" style="--k:${S.age==6?1.5:1}">${cards.map((c,i)=>`<button class="mc" data-i="${i}" data-w="${esc(c.x.w)}" aria-label="牌 ${i+1}">${c.f!=='word'?`<span class="e">${c.x.e}</span>`:''}${c.f!=='pic'?`<span class="en">${esc(c.x.w)}</span>`:''}</button>`).join('')}</div>
+  <div class="fb" id="fb"></div><div class="acts" id="ctl"><button class="btn y" id="hint">💡 看答案</button></div></div>`,true);
  $('quit').onclick=menu;
  let open=[],busy=false;const all=[...$('mem').children];
  $('hint').onclick=()=>{if(busy)return;busy=true;R.peeks++;all.forEach(b=>b.classList.add('open'));$('fb').className='fb';$('fb').textContent='偷看 3 秒，記住位置喔！👀';
@@ -492,7 +533,7 @@ function memory(){
 }
 
 /* ---- 60 second challenge ---- */
-let timer=null;const stopTimer=()=>{clearInterval(timer);timer=null};
+let timer=null;const stopTimer=()=>{clearInterval(timer);timer=null;if(R){clearTimeout(R.auto);R.gone=true}};
 function speed(){
  const P=shuf(pool());let qi=0,left=60,combo=0;
  R={kind:'speed',list:P,k:0,right:0,coins:0,newSt:[],miss:[],tot:0};
@@ -500,7 +541,7 @@ function speed(){
   $('sq').innerHTML=`<div class="pic">${x.e}</div><div class="zh">${esc(x.zh)}</div><div class="choices">${opts(x,4).map(o=>`<button class="ch en" data-a="${esc(o.w)}">${esc(o.w)}</button>`).join('')}</div>`};
  view(`<div class="qtop"><button class="btn w" id="quit" aria-label="離開">✕</button><div style="flex:1"><div class="timer"><i id="tb" style="width:100%"></i></div></div><span class="coin">🪙 ${me().coins}</span></div>
   <div class="card"><div class="talk">${MASCOT}<p>看圖選英文字，越快越好！</p></div><div class="combo" id="cb"></div><div id="sq"></div>
-  <div class="fb" id="fb"></div><div class="acts" id="ctl"><button class="btn y" id="hint">💡 看答案</button></div></div>`);
+  <div class="fb" id="fb"></div><div class="acts" id="ctl"><button class="btn y" id="hint">💡 看答案</button></div></div>`,true);
  $('quit').onclick=()=>{stopTimer();menu()};
  $('hint').onclick=()=>{if(R.locked)return;R.hinted=true;q(`.ch[data-a="${R.x.w}"]`).classList.add('glow')};
  $('sq').onclick=e=>{const b=e.target.closest('.ch');if(!b||R.locked)return;R.locked=true;R.tot++;const x=R.x;
