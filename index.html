@@ -80,6 +80,8 @@ h2{font:700 clamp(26px,5vw,36px)/1.1 "Fredoka","Noto Sans TC";margin:6px 0 12px;
 .word{font:700 clamp(46px,12vw,80px)/1.05 "Fredoka",sans-serif;margin:4px 0}
 .word .bl{color:var(--r)}
 .word .lt{display:inline-block;transition:transform .15s}
+.word .wd{white-space:nowrap}
+.word .lt.sp{width:.32em}
 .word .on{transform:translateY(-10px) scale(1.25);color:var(--b)}
 .zh{font-size:22px;font-weight:700;color:var(--soft)}
 .sent{background:var(--yl);border-radius:18px;padding:12px 16px;margin:14px auto 0;max-width:580px}
@@ -222,12 +224,12 @@ main.play{padding-top:10px;padding-bottom:10px}
 .play .lrn{display:grid;gap:10px}
 .play .lrn .card{padding:10px 16px 12px}
 .play .lrn .pic{font-size:clamp(44px,calc(var(--avail) / 3.6),120px)}
-.play .lrn .word{font-size:clamp(38px,calc(var(--avail) / 6),80px);margin:0}
+.play .lrn .word{font-size:clamp(26px,min(calc(var(--avail) / 6),calc((100vw - 64px) / (var(--len,6) * .62))),80px);margin:0}
 .play .lrn .zh{font-size:clamp(16px,calc(var(--avail) / 20),22px)}
 .play .lrn .card .acts{margin-top:8px}
 .play .lrn .card .acts{gap:8px;flex-wrap:nowrap}.play .lrn .card .acts .btn{padding:6px 12px;white-space:nowrap}
 @media(max-width:420px){.play .lrn .card .acts .btn{padding:6px 10px;font-size:15px}.play .lrn .nav .btn{padding:6px 12px}.play .lrnR .playopts{gap:4px}.play .lrnR .seg button{padding:2px 8px}}
-@media(max-height:700px){.play .lrn .pic{font-size:clamp(40px,calc(var(--avail) / 5),120px)}.play .lrn .word{font-size:clamp(34px,calc(var(--avail) / 7),80px)}.play .lrn .nav{margin-top:6px}.play .lrn .nav .btn{min-height:40px;padding-block:4px}.play .lrnR>.acts:last-child .btn{min-height:40px;padding-block:4px}}
+@media(max-height:700px){.play .lrn .pic{font-size:clamp(40px,calc(var(--avail) / 5),120px)}.play .lrn .word{font-size:clamp(24px,min(calc(var(--avail) / 7),calc((100vw - 64px) / (var(--len,6) * .62))),80px)}.play .lrn .nav{margin-top:6px}.play .lrn .nav .btn{min-height:40px;padding-block:4px}.play .lrnR>.acts:last-child .btn{min-height:40px;padding-block:4px}}
 .play .lrn .sent{margin-top:8px;padding:8px 12px}
 .play .lrn .sent .s{font-size:clamp(17px,calc(var(--avail) / 22),22px)}
 .play .lrn .nav{margin-top:8px}
@@ -370,7 +372,7 @@ if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pick
 function say(t,o={}){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(/^[a-z]{2,}$/i.test(t)?t+'.':t);u.lang='en-US';if(voice)u.voice=voice;u.rate=Math.min(2,(o.r||1)*(S.age==6?.75:.85)*SPD[spd].m);if(o.start)u.onstart=o.start;if(o.end){u.onend=o.end;u.onerror=o.end}speechSynthesis.speak(u)}
 const speak=(t,o)=>{try{speechSynthesis.cancel()}catch(e){}say(t,o)};
 function spell(word,box){try{speechSynthesis.cancel()}catch(e){}const els=box?[...box.querySelectorAll('.lt')]:[];
- word.split('').forEach((c,k)=>say(c.toUpperCase(),{r:.9,start:()=>{els.forEach(e=>e.classList.remove('on'));els[k]&&els[k].classList.add('on')}}));
+ word.split('').forEach((c,k)=>c!==' '&&say(c.toUpperCase(),{r:.9,start:()=>{els.forEach(e=>e.classList.remove('on'));els[k]&&els[k].classList.add('on')}}));
  say(word,{start:()=>els.forEach(e=>e.classList.remove('on'))})}
 let ac=null;
 function tone(notes){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();notes.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.24)})}catch(e){}}
@@ -443,7 +445,9 @@ function menu(){stopRead();if(R){clearTimeout(R.auto);R.gone=true}const A=AGES[S
 }
 
 /* ---- learn ---- */
-function wordHTML(x){const p=x.bl?x.w.indexOf(x.bl):-1;return x.w.split('').map((c,k)=>`<span class="lt${p>-1&&k>=p&&k<p+x.bl.length?' bl':''}">${esc(c)}</span>`).join('')}
+function wordHTML(x){const p=x.bl?x.w.indexOf(x.bl):-1;let k=0;
+ /* each word stays together; the space between words keeps its width and is where a long phrase may wrap */
+ return x.w.split(' ').map(wd=>{const s=`<span class="wd">${wd.split('').map(c=>{const i=k++;return `<span class="lt${p>-1&&i>=p&&i<p+x.bl.length?' bl':''}">${esc(c)}</span>`}).join('')}</span>`;k++;return s}).join('<span class="lt sp"> </span>')}
 const markS=(s,w)=>esc(s).replace(new RegExp('\\b('+reEsc(esc(w))+'\\w*)','i'),'<b>$1</b>');
 let RD={on:false,tok:0,sent:true,times:1};
 function stopRead(){if(!RD.on)return;RD.on=false;RD.tok++;try{speechSynthesis.cancel()}catch(e){}}
@@ -451,7 +455,7 @@ function learn(){const P=pool();S.i=Math.min(S.i,P.length-1);const x=P[S.i];view
  ${RD.on?`<div class="playbar" role="status" aria-live="polite"><span class="pt">🔊 唸到第 <b>${S.i+1}</b> / ${P.length} 個：<b class="en">${esc(x.w)}</b><span class="phase" id="phase">單字</span></span><button class="btn r" id="stop">⏹ 停止</button><div class="pg"><i style="width:${(S.i+1)/P.length*100}%"></i></div></div>`:''}
  <div class="card${RD.on?' reading':''}">
   <button class="pic" id="lp" aria-label="聽發音">${x.e}</button>
-  <div class="word en" id="lw">${wordHTML(x)}</div>
+  <div class="word en" id="lw" style="--len:${Math.max(6,x.w.length)}">${wordHTML(x)}</div>
   <div class="zh">${esc(x.zh)}</div>
   <div class="acts"><button class="btn" id="b1">🔊 發音</button><button class="btn y" id="b2">🔤 拼字</button><button class="btn r" id="b3">💬 例句</button></div>
   <div class="sent"><div class="s">${markS(x.s,x.w)}</div><div class="tw">${esc(x.sz)}</div></div>
