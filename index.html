@@ -48,11 +48,14 @@ h2{font:700 clamp(26px,5vw,36px)/1.1 "Fredoka","Noto Sans TC";margin:6px 0 12px;
 .btn.w{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
 .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 /* home */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .age{border-radius:30px;padding:20px 16px;color:#fff;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.18);transition:transform .1s}
 .age:active{transform:translateY(4px)}
 .age.a6{background:linear-gradient(160deg,#ffb238,#ff7a3c)}
 .age.a8{background:linear-gradient(160deg,#4cb8f5,#2f6fd6)}
+.age.a11{background:linear-gradient(160deg,#b07cf5,#6a3fd0)}
+.age .mt{font-size:14px;opacity:.9}
+.mtag{font:700 16px "Fredoka","Noto Sans TC";background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px}
 .age .big{font-size:76px;line-height:1.1;display:block}
 .age b{display:block;font:900 30px "Noto Sans TC"}
 .age span{display:block;font-size:16px;opacity:.95}
@@ -114,8 +117,8 @@ h2{font:700 clamp(26px,5vw,36px)/1.1 "Fredoka","Noto Sans TC";margin:6px 0 12px;
 .qtop{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .track{flex:1;height:46px;background:#fff;border:3px solid var(--line);border-radius:999px;position:relative}
 .track .dots{position:absolute;inset:0 44px 0 14px;background:radial-gradient(circle,var(--line) 4px,transparent 5px) 0 50%/26px 26px repeat-x}
-.track .hero{position:absolute;top:50%;font-size:30px;transform:translate(-50%,-55%);transition:left .5s cubic-bezier(.3,1.6,.5,1)}
-.track .chest{position:absolute;right:6px;top:50%;transform:translateY(-52%);font-size:30px}
+.track .hero{pointer-events:none;position:absolute;top:50%;font-size:30px;transform:translate(-50%,-55%);transition:left .5s cubic-bezier(.3,1.6,.5,1)}
+.track .chest{pointer-events:none;position:absolute;right:6px;top:50%;transform:translateY(-52%);font-size:30px}
 .coin{font:700 18px "Fredoka";white-space:nowrap}
 .talk{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:6px}
 .talk p{margin:0;background:var(--yl);border-radius:18px;padding:8px 14px;font-weight:700;font-size:19px;position:relative;text-align:left}
@@ -277,7 +280,7 @@ main.play{padding-top:10px;padding-bottom:10px}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 .note{font-size:13px;color:var(--soft);text-align:center;margin-top:18px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.age .big{font-size:60px}header h1{display:none}header{gap:6px}.pill{padding:6px 10px;font-size:15px}.stk{grid-template-columns:repeat(4,minmax(0,1fr))}.slots span{width:36px;font-size:32px}.tile{width:48px}.ch{font-size:23px}.blk{min-width:80px;font-size:34px}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);gap:12px}.age{display:grid;grid-template-columns:70px minmax(0,1fr);column-gap:12px;align-items:center;text-align:left;padding:12px 16px}.age .big{grid-row:1/span 4;font-size:56px}.age b{font-size:26px}header h1{display:none}header{gap:6px}.pill{padding:6px 10px;font-size:15px}.stk{grid-template-columns:repeat(4,minmax(0,1fr))}.slots span{width:36px;font-size:32px}.tile{width:48px}.ch{font-size:23px}.blk{min-width:80px;font-size:34px}}
 </style>
 </head>
 <body>
@@ -325,8 +328,16 @@ function useMat(k){
 }
 const matName=k=>k==='ph'?'Phonics':'Our World '+k.slice(2);
 const AGES={
- 6:{name:'小小探險家',hero:'🐣',games:['bubble','blend','memory','learn','book'],n:6,pairs:4},
- 8:{name:'單字勇士',hero:'🦖',games:['rocket','sent','speed','memory','learn','book'],n:8,pairs:6}};
+ 6:{name:'小小探險家',hero:'🐣',games:['bubble','blend','memory','learn','book'],n:6,pairs:4,ph:true,lv:[1,2,3,4]},
+ 8:{name:'單字勇士',hero:'🦖',games:['rocket','sent','speed','memory','learn','book'],n:8,pairs:6,ph:true,lv:[1,2,3,4]},
+ 11:{name:'英文達人',hero:'🦅',games:['rocket','sent','speed','memory','learn','book'],n:10,pairs:6,ph:false,lv:[5,6]}};
+const AGE_KEYS=[6,8,11];
+/* each age keeps its own material: 6 and 8 use Phonics and Our World 1–4, 11 uses Our World 5–6 */
+function enterAge(a){S.age=a;const A=AGES[a];D.matBy=D.matBy||{};D.lvBy=D.lvBy||{};
+ let m=D.matBy[a]||(A.ph?'ph':'ow'+A.lv[0]);
+ const ok=k=>k==='ph'?A.ph:A.lv.includes(+k.slice(2));
+ if(!ok(m))m=A.ph?'ph':'ow'+A.lv[0];
+ if(m!==MAT)switchMat(m);else{D.matBy[a]=m;save()}}
 const G={
  bubble:{t:'泡泡抓抓樂',e:'🫧',d:'聽發音，戳破對的泡泡'},
  blend:{t:'拼音積木',e:'🧩',d:'選出缺少的發音組合'},
@@ -343,12 +354,12 @@ const rnd=a=>a[Math.random()*a.length|0];
 const GOOD=['太棒了！','答對了！','好厲害！','你是天才！','完全正確！'];
 
 /* ---- saved progress, one per age ---- */
-let D={6:{coins:0,st:[]},8:{coins:0,st:[]},set:0};
+let D={6:{coins:0,st:[]},8:{coins:0,st:[]},11:{coins:0,st:[]},set:0};
 try{Object.assign(D,JSON.parse(localStorage.getItem('phx2')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('phx2',JSON.stringify(D))}catch(e){}};
 useMat(D.mat||'ph');
 let S={age:null,set:Math.min((D.sets&&D.sets[MAT])??(MAT==='ph'?D.set||0:0),SETS.length-1),i:0};
-function switchMat(k){useMat(k);D.mat=MAT;D.sets=D.sets||{};S.set=Math.min(D.sets[MAT]||0,SETS.length-1);S.i=0;save()}
+function switchMat(k){useMat(k);D.mat=MAT;if(S.age){D.matBy=D.matBy||{};D.matBy[S.age]=MAT;if(MAT!=='ph'){D.lvBy=D.lvBy||{};D.lvBy[S.age]=+MAT.slice(2)}}D.sets=D.sets||{};S.set=Math.min(D.sets[MAT]||0,SETS.length-1);S.i=0;save()}
 const me=()=>D[S.age];
 const pool=()=>ALL.filter(x=>SETS[S.set].units.includes(x.u));
 /* rocket needs single words; sentence detective needs the word inside its sentence */
@@ -419,25 +430,25 @@ function home(){S.age=null;view(`
  <div class="brand">Phonics 單字樂園</div>
  <div class="welcome">${MASCOT}<p>嗨！我是 <b>Phoni</b>。<br>你幾歲呢？選一個開始玩吧！</p></div>
  <div class="hero">
-  ${[6,8].map(a=>`<button class="age a${a}" data-a="${a}"><span class="big">${AGES[a].hero}</span><b>${a} 歲</b><span>${AGES[a].name}</span><span>🪙 ${D[a].coins}　📒 ${D[a].st.length}</span></button>`).join('')}
+  ${AGE_KEYS.map(a=>`<button class="age a${a}" data-a="${a}"><span class="big">${AGES[a].hero}</span><b>${a} 歲</b><span>${AGES[a].name}</span><span class="mt">${AGES[a].ph?'Phonics · Our World 1–4':'Our World 5–6'}</span><span>🪙 ${D[a].coins}　📒 ${D[a].st.length}</span></button>`).join('')}
  </div>
  <div id="inst"></div>
- <p class="note">兩個年齡的金幣和貼紙分開記錄，兄弟姊妹可以各玩各的。發音使用裝置內建的英文語音；沒聲音時請確認不是靜音模式。</p>`);
+ <p class="note">每個年齡的金幣和貼紙分開記錄，兄弟姊妹可以各玩各的。發音使用裝置內建的英文語音；沒聲音時請確認不是靜音模式。</p>`);
  installTip();
- $('stage').querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.age=+b.dataset.a;speak('Hello!');menu()});
+ $('stage').querySelectorAll('.age').forEach(b=>b.onclick=()=>{enterAge(+b.dataset.a);speak('Hello!');menu()});
 }
 /* ---- menu ---- */
 function menu(){stopRead();if(R){clearTimeout(R.auto);R.gone=true}const A=AGES[S.age],ow=MAT!=='ph',empty=!SETS[S.set].cnt;view(`
  <div class="welcome">${MASCOT}<p><b>${A.hero} ${A.name}</b>，選教材和課次，再選一個遊戲！</p></div>
- <div class="matbar"><span class="seg mats" role="group" aria-label="教材"><button data-m="ph" aria-pressed="${!ow}">🔤 Phonics</button><button data-m="ow" aria-pressed="${ow}">🌍 Our World</button></span>
-  ${ow?`<span class="seg lvls" role="group" aria-label="Our World 第幾冊">${[1,2,3,4,5,6].map(n=>`<button data-l="${n}" aria-pressed="${MAT==='ow'+n}">${n}${owReady(n)?'':'<small>準備中</small>'}</button>`).join('')}</span>`:''}</div>
+ <div class="matbar">${A.ph?`<span class="seg mats" role="group" aria-label="教材"><button data-m="ph" aria-pressed="${!ow}">🔤 Phonics</button><button data-m="ow" aria-pressed="${ow}">🌍 Our World</button></span>`:'<span class="mtag">🌍 Our World</span>'}
+  ${ow?`<span class="seg lvls" role="group" aria-label="Our World 第幾冊">${A.lv.map(n=>`<button data-l="${n}" aria-pressed="${MAT==='ow'+n}">${n}${owReady(n)?'':'<small>準備中</small>'}</button>`).join('')}</span>`:''}</div>
  <div class="units" id="units">${SETS.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===S.set}"${s.cnt?'':' class="soon"'}>${esc(s.n)}<small>${esc(s.cnt?s.sub:'準備中')}</small></button>`).join('')}</div>
  ${empty?`<p class="soonmsg">📷 ${esc(matName(MAT))} ${esc(SETS[S.set].n)} 的單字還在準備中，先選其他課或 Phonics 玩玩看！</p>`:''}
  <div class="games${empty?' off':''}">${gamesFor().map(g=>`<button class="game${g==='book'||g==='learn'?' star':''}" data-g="${g}"><span class="ge">${G[g].e}</span><b>${G[g].t}</b><span>${g==='memory'?(S.age==6?'翻牌找出一樣的兩張':'把圖和英文字配成一對'):G[g].d}</span></button>`).join('')}</div>
  <p class="keys">⌨️ 電腦鍵盤：1–4 選答案、空白鍵再聽一次、H 看答案、Enter 下一題</p>`);
  $('units').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set=+b.dataset.s;S.i=0;D.sets=D.sets||{};D.sets[MAT]=S.set;if(MAT==='ph')D.set=S.set;save();menu()};
- $('stage').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='ph'&&MAT!=='ph')switchMat('ph');else if(m==='ow'&&MAT==='ph')switchMat(D.owLv?'ow'+D.owLv:'ow1');menu()});
- $('stage').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{D.owLv=+b.dataset.l;switchMat('ow'+b.dataset.l);menu()});
+ $('stage').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='ph'&&MAT!=='ph')switchMat('ph');else if(m==='ow'&&MAT==='ph'){const l=(D.lvBy||{})[S.age];switchMat('ow'+(A.lv.includes(l)?l:A.lv[0]))}menu()});
+ $('stage').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{switchMat('ow'+b.dataset.l);menu()});
  const cur=$('units').querySelector('[aria-pressed=true]');if(cur)cur.scrollIntoView({inline:'center',block:'nearest'});
  $('stage').querySelector('.games').onclick=e=>{const b=e.target.closest('.game');if(!b)return;const g=b.dataset.g;
   if(empty&&g!=='book')return;if(g==='rocket'&&!poolFor('rocket').length){alertMsg('這一課沒有適合拼字的單字（都是片語），換個遊戲玩吧！');return}
