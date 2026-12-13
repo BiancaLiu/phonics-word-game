@@ -29,6 +29,7 @@ button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
 .en{font-family:"Fredoka",sans-serif}
 header{background:var(--g);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(3vw,12px,env(safe-area-inset-right)) 10px max(3vw,12px,env(safe-area-inset-left));display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
 header h1{font:700 22px "Fredoka","Noto Sans TC";margin:0 auto 0 4px}
+@media(max-width:600px){.pill .hl{display:none}}
 .pill{background:var(--g2);border-radius:999px;padding:6px 12px;font:700 16px "Fredoka","Noto Sans TC";white-space:nowrap}
 .pill[aria-pressed=true]{background:var(--y);color:#3a2a00}
 main{max-width:900px;margin:0 auto;padding:16px max(3vw,12px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(3vw,12px,env(safe-area-inset-left))}
@@ -291,6 +292,7 @@ main.play{padding-top:10px;padding-bottom:10px}
 </head>
 <body>
 <header>
+  <button class="pill" id="hHub" hidden aria-label="回學習遊戲樂園">🎮<span class="hl"> 樂園</span></button>
   <button class="pill" id="hHome" aria-label="回首頁">🏠</button>
   <h1>Phonics 單字樂園</h1>
   <span class="pill" id="hWho" hidden></span>
@@ -717,7 +719,12 @@ function installTip(){const el=$('inst');if(!el||inFrame||standalone())return;
   $('instBtn').onclick=async()=>{deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;el.innerHTML=''}}
  else if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))
   el.innerHTML='<div class="inst">📲 iPhone / iPad：點 Safari 下方的「分享」⬆️，再選「加入主畫面」，就能像 App 一樣玩，沒網路也可以！</div>'}
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!inFrame){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+/* 學習遊戲樂園：在樂園裡打開時，按「🎮」回去；直接打開這個網址時，樂園存在才顯示按鈕 */
+const HUB='/kids-games/';
+const inHub=(()=>{try{return inFrame&&window.top.location.origin===location.origin&&window.top.location.pathname.startsWith(HUB)}catch(e){return false}})();
+if(inHub){$('hHub').hidden=false;$('hHub').onclick=()=>{stopTimer();stopRead();window.top.postMessage({type:'kg-home'},location.origin)}}
+else if(!inFrame&&/^https?:$/.test(location.protocol)){fetch(HUB,{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok){$('hHub').hidden=false;$('hHub').onclick=()=>{location.href=HUB}}}).catch(()=>{})}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&(!inFrame||inHub)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 home();
 }
 </script>
