@@ -57,6 +57,7 @@ h2{font:700 clamp(26px,5vw,36px)/1.1 "Fredoka","Noto Sans TC";margin:6px 0 12px;
 .age.a12{background:linear-gradient(160deg,#2fb39a,#1b6f8a)}
 .age.a11{background:linear-gradient(160deg,#b07cf5,#6a3fd0)}
 .age .mt{font-size:14px;opacity:.9}
+.bookbtn{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;margin:18px auto 0;max-width:640px;padding:14px 20px;border-radius:26px;background:linear-gradient(160deg,#ff8fa3,#e0507a);color:#fff;text-decoration:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}.bookbtn>span:first-child{font-size:40px}.bookbtn b{font:900 24px "Noto Sans TC"}.bookbtn span{font-size:16px}.bookbtn:active{transform:translateY(3px)}
 .mtag{font:700 16px "Fredoka","Noto Sans TC";background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px}
 .age .big{font-size:76px;line-height:1.1;display:block}
 .age b{display:block;font:900 30px "Noto Sans TC"}
@@ -578,6 +579,7 @@ function home(){S.age=null;view(`
  <div class="hero">
   ${AGE_KEYS.map(a=>`<button class="age a${a}" data-a="${a}"><span class="big">${AGES[a].hero}</span><b>${a} 歲</b><span>${AGES[a].name}</span><span class="mt">${AGES[a].ph?'Phonics · Our World 1–4':a==12?'Our World 5 完整・文法':'Our World 5–6'}</span><span>🪙 ${D[a].coins}　📒 ${D[a].st.length}</span></button>`).join('')}
  </div>
+ <a class="bookbtn" href="books/"><span aria-hidden="true">📚</span><b>英文繪本小故事</b><span>看圖聽故事，用學過的單字</span></a>
  <div id="inst"></div>
  <p class="note">每個年齡的金幣和貼紙分開記錄，兄弟姊妹可以各玩各的。發音使用裝置內建的英文語音；沒聲音時請確認不是靜音模式。</p>`);
  installTip();
