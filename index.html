@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Phonics 單字樂園</title>
+<title>Phonics 單字樂園（新遊戲原型）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -288,6 +288,73 @@ main.play{padding-top:10px;padding-bottom:10px}
 .note{font-size:13px;color:var(--soft);text-align:center;margin-top:18px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px){.hero{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.age{padding:10px 8px;border-radius:22px}.age .big{font-size:46px}.age b{font-size:24px}.age span{font-size:13px}.age .mt{font-size:11px}.brand{font-size:28px;margin-bottom:8px}.welcome{margin-bottom:10px}header h1{display:none}header{gap:6px}.pill{padding:6px 10px;font-size:15px}.stk{grid-template-columns:repeat(4,minmax(0,1fr))}.slots span{width:36px;font-size:32px}.tile{width:48px}.ch{font-size:23px}.blk{min-width:80px;font-size:34px}}
+.phon{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;align-items:baseline;margin:2px 0 4px}
+.phon .kk{font:500 22px/1.3 "Doulos SIL","Charis SIL","Lucida Sans Unicode","Segoe UI",system-ui,sans-serif;color:var(--b2)}
+.phon .zy{font:700 20px/1.3 "Noto Sans TC",sans-serif;color:#8a4fc4;letter-spacing:.04em}
+.phon .zy small{font-size:.68em;opacity:.75;font-weight:500}.phon .zy sup{color:var(--r);font-size:.55em;margin-left:1px}
+.phon .zy i{font-style:normal;color:#c9b6dd;margin:0 2px}.phon .sep{color:#c9b6dd;margin:0 6px}
+.phon.mini{gap:2px 8px}.phon.mini .kk{font-size:16px}.phon.mini .zy{font-size:15px}
+.phon.inline{display:inline-flex;vertical-align:middle;margin:0 4px}.phon.inline .kk,.phon.inline .zy{font-size:15px}
+.ansrev .phon{flex-basis:100%;margin:0}
+.stip{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--soft);margin:4px auto;max-width:34em;text-align:left}
+.bigphon .phon .kk{font-size:34px}.bigphon .phon .zy{font-size:30px}.bigphon{margin:10px 0}
+.phc .ch{display:flex;flex-direction:column;align-items:center;gap:0}.phc .pe{font-size:38px;line-height:1.1}
+.qspd{padding:4px 10px;min-height:40px;font-size:20px}
+.piggy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#fff8e1;border:3px solid var(--line);border-radius:18px;padding:10px 14px;margin:0 0 14px;font-weight:700}
+.pbar{flex:1 1 140px;height:14px;background:#eee;border-radius:999px;overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#ffca28,#ff9800)}
+.game.lock{position:relative;border-style:dashed}.game.lock .ge{filter:grayscale(1);opacity:.55}.game.lock::after{content:none}
+.game .lk{position:absolute;top:-8px;right:-6px;background:#555;color:#fff;font:900 13px "Noto Sans TC";border-radius:999px;padding:2px 9px}
+.game.lock.can{animation:lkp 1.4s ease-in-out infinite}.game.lock.can .lk{background:var(--r)}
+@keyframes lkp{50%{transform:translateY(-4px)}}@media (prefers-reduced-motion:reduce){.game.lock.can{animation:none}}
+.game.new{position:relative}.game.new::after{content:'新';position:absolute;top:-8px;right:-6px;background:var(--r);color:#fff;font:900 14px "Noto Sans TC";border-radius:999px;padding:2px 9px;box-shadow:0 3px 0 var(--r2)}
+.drumrow{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px 0}
+.drum{font-size:84px;line-height:1;border-radius:50%;width:130px;height:130px;background:var(--yl);box-shadow:0 7px 0 var(--y2)}
+.drum.hit{animation:hit .18s}@keyframes hit{50%{transform:scale(.9) translateY(4px)}}
+.beats{min-width:120px;display:flex;gap:6px;flex-wrap:wrap;font-size:30px;color:var(--r)}.beats span{font-size:16px;color:var(--soft)}
+.beats i{font-style:normal}.beats i.g{font:700 22px "Noto Sans TC";color:#8a4fc4;background:#f1e8fb;border-radius:12px;padding:2px 10px}
+.oline{min-height:56px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border-bottom:4px dashed var(--line);padding:8px;margin:8px 0;font:600 26px "Fredoka"}
+.oline span{background:#dff5d8;border-radius:12px;padding:2px 10px}
+.otiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.otile{background:var(--y);color:#3a2a00;border-radius:14px;padding:4px 14px;font:600 24px "Fredoka";box-shadow:0 5px 0 var(--y2)}
+.otile.used{visibility:hidden}
+.shake{animation:shk .4s}@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.btn.on{animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.6}}
+.pb{margin:6px 0 0;font-weight:700;color:var(--g2)}
+@media(max-width:600px){.drum{width:100px;height:100px;font-size:64px}.oline{font-size:21px}.otile{font-size:20px;padding:3px 10px}.bigphon .phon .kk{font-size:26px}.bigphon .phon .zy{font-size:23px}}
+
+.keyw{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;background:#eef8ff;border-radius:18px;padding:6px 14px;margin:4px auto;font-size:44px}.keyw b{font:600 34px "Fredoka"}
+.snd{flex-basis:100%;text-align:center;font:700 18px "Noto Sans TC";color:#8a4fc4}.snd b{font-size:22px}
+.kkchips{display:flex;gap:6px;justify-content:center;margin:6px 0}.kkchips i{font:600 24px "Fredoka","Noto Sans";font-style:normal;background:#f1e8fb;color:#6b3fa0;border-radius:12px;padding:2px 12px}
+.train{display:flex;justify-content:center;align-items:flex-end;gap:6px;font-size:56px;margin:10px 0}.car{font:600 38px "Fredoka";background:var(--b);color:#fff;border-radius:12px 12px 6px 6px;padding:4px 14px;box-shadow:0 6px 0 #1f6fae;animation:carin .5s both;animation-delay:var(--d)}
+@keyframes carin{from{transform:translateX(60px);opacity:0}}
+.picsonly .pe{font-size:64px}
+.nums{grid-template-columns:repeat(4,minmax(0,1fr))}.nums .ch{font-size:40px}
+.kkc{grid-template-columns:1fr}.kkc .kk{font:600 30px "Fredoka","Noto Sans"}
+.balloons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.balloons .ch{border-radius:50% 50% 46% 46%;min-width:96px;min-height:110px;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#ff8fa3 9%,#ef4b6c);color:#fff;border:0;box-shadow:0 6px 0 #b8304d;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.balloons .ch small{font:700 14px "Noto Sans TC";opacity:.9}.balloons .ch.ok{background:var(--g);box-shadow:0 6px 0 var(--g2)}
+.mtip{background:#fff3e0;border-radius:16px;padding:10px 14px;font-weight:700;margin:6px 0;line-height:1.5}
+.mpx{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:6px 0;font-size:28px}.mpx b{font-size:26px}
+.ynbig .ch{font-size:30px;min-height:70px}
+.bubc .ch{border-radius:50%;aspect-ratio:1;max-width:140px;justify-self:center;width:100%;background:radial-gradient(circle at 30% 28%,#fff 0 12%,rgba(120,200,255,.35) 55%,rgba(58,168,240,.55));font-size:36px}
+.magicw{text-align:center;font:600 52px "Fredoka";margin:6px 0}.wand{font-size:30px;color:#8a4fc4;margin-left:8px}
+.branches .ch,.houses .ch{font-size:28px}.houses .ch{display:flex;flex-direction:column;align-items:center}
+.blocks2{grid-template-columns:repeat(3,minmax(0,1fr))}.blocks2 .ch{font-size:34px}
+.rainbox{position:relative;height:clamp(200px,38vh,320px);overflow:hidden;background:linear-gradient(#dff1ff,#fff);border-radius:18px;margin-top:8px}
+.drop{position:absolute;top:-60px;width:52px;height:52px;border-radius:50%;background:var(--b);color:#fff;font:600 30px "Fredoka";box-shadow:0 4px 0 #1f6fae;animation:fall linear infinite}
+.drop.got{visibility:hidden}@keyframes fall{to{transform:translateY(calc(clamp(200px,38vh,320px) + 70px))}}
+@media (prefers-reduced-motion:reduce){.drop{animation-duration:16s!important}}
+.typerow{display:flex;gap:8px;justify-content:center;margin:10px 0}.typerow input{font:600 30px "Fredoka";border:3px solid var(--line);border-radius:16px;padding:6px 12px;width:min(320px,62vw)}.typehint{text-align:center;font-size:26px;letter-spacing:2px;min-height:32px;color:#8a4fc4}
+.tapgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.tapgrid .ch{font-size:54px;line-height:1.1}
+.boxes{grid-template-columns:repeat(3,minmax(0,1fr))}.boxes .ch{display:flex;flex-direction:column;align-items:center;font-size:20px}.boxes small{font:700 14px "Noto Sans TC";color:var(--soft)}
+.linebox{position:relative;display:flex;justify-content:space-between;gap:40px;margin-top:10px}#lsv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lcol{display:flex;flex-direction:column;gap:10px;flex:1;max-width:220px}.lnode{background:#fff;border:3px solid var(--line);border-radius:16px;padding:6px;font-size:40px;box-shadow:0 4px 0 var(--line);position:relative;z-index:1}.lnode.en{font:600 24px "Fredoka"}
+.lnode.sel{border-color:var(--b);background:#e3f2fd}.lnode.ok{opacity:.85}.ln{stroke-width:5;stroke-linecap:round}.ln.c0{stroke:#ef4b3c}.ln.c1{stroke:#2f9a3c}.ln.c2{stroke:#3aa8f0}.ln.c3{stroke:#8a4fc4}.ln.c4{stroke:#ff9800}
+.sttl{flex:1;text-align:center;font:900 20px "Noto Sans TC"}
+.story p{font:500 24px/1.6 "Fredoka";margin:8px 0;padding:4px 8px;border-radius:12px}.story p.on{background:#fff3c4}.story .sw{font-weight:500;cursor:pointer}.story .sw:hover{color:var(--b)}.story small{display:block;font:500 16px "Noto Sans TC";color:var(--soft)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}.bdg{border:3px dashed var(--line);border-radius:18px;padding:10px;text-align:center;opacity:.75}.bdg.ok{border-style:solid;border-color:var(--y2);background:var(--yl);opacity:1}
+.bdg .be{display:block;font-size:44px}.bdg.ok .be{animation:hit .6s}.bdg:not(.ok) .be{filter:grayscale(1)}.bdg b{display:block;font:900 18px "Noto Sans TC"}.bdg span{font-size:14px;color:var(--soft)}.bdg .pbar{margin:6px 0 2px}
+.kkcard{display:block;font:600 34px "Fredoka","Noto Sans"}.mc small{display:block;font-size:16px}
+@media(max-width:600px){.keyw{font-size:34px}.keyw b{font-size:26px}.train{font-size:40px}.car{font-size:28px;padding:2px 10px}.magicw{font-size:40px}.tapgrid .ch{font-size:42px}.story p{font-size:20px}.linebox{gap:24px}.lnode{font-size:32px}.lnode.en{font-size:19px}}
 </style>
 </head>
 <body>
@@ -310,8 +377,8 @@ const U=[
 {n:'Unit 4',b:['dr','pr','tr'],w:[['dragon','🐉','龍','The dragon can fly.','龍會飛。'],['dress','👗','洋裝','She has a pink dress.','她有一件粉紅色洋裝。'],['drive','🚗','開車','My mom can drive a car.','我媽媽會開車。'],['drum','🥁','鼓','I play the drum.','我打鼓。'],['press','👆','按','Press the red button.','按下紅色按鈕。'],['price','🏷️','價錢','What is the price?','價錢是多少？'],['print','🖨️','列印','Print the picture, please.','請把圖片印出來。'],['prize','🏆','獎品','I won a prize!','我得到獎品了！'],['trace','✏️','描寫','Trace the letters.','描寫這些字母。'],['track','🛤️','軌道','The train runs on the track.','火車在軌道上跑。'],['truck','🚚','卡車','The truck is big.','卡車很大。'],['trumpet','🎺','小喇叭','He plays the trumpet.','他吹小喇叭。']]},
 {n:'Unit 5',b:['sm','sn','st','sw'],w:[['smell','👃','聞','I smell the flowers.','我聞聞花香。'],['smile','😊','微笑','Smile for the camera!','對著相機笑一個！'],['smoke','💨','煙','I see smoke from the fire.','我看到火冒出的煙。'],['snack','🍪','點心','I eat a snack after school.','我放學後吃點心。'],['snake','🐍','蛇','The snake is long.','這條蛇很長。'],['snore','😴','打鼾','I hear Dad snore at night.','我晚上聽到爸爸打鼾。'],['stone','🪨','石頭','I throw a stone into the river.','我把石頭丟進河裡。'],['stop','🛑','停止','Stop at the red light.','紅燈要停下來。'],['stove','🍳','爐子','Do not touch the hot stove.','不要碰熱的爐子。'],['sweet','🍬','甜的','Candy is sweet.','糖果是甜的。'],['swim','🏊','游泳','I can swim.','我會游泳。'],['swing','🌳','鞦韆','Let us play on the swing.','我們來盪鞦韆吧。']]},
 {n:'Unit 6',b:['ng','nk'],w:[['bang','💥','砰（巨響）','Bang! The door shut.','砰！門關上了。'],['fang','🐺','尖牙','The wolf has a sharp fang.','野狼有一顆尖牙。'],['king','🤴','國王','The king has a gold crown.','國王有一頂金皇冠。'],['ring','💍','戒指','Mom has a ring.','媽媽有一枚戒指。'],['gong','🔔','鑼','Hit the gong!','敲鑼！'],['song','🎵','歌','Let us sing a song.','我們來唱一首歌。'],['bank','🏦','銀行','I put money in the bank.','我把錢存在銀行。'],['tank','🐠','魚缸','The fish swim in the tank.','魚在魚缸裡游。'],['pink','🌸','粉紅色','I like pink.','我喜歡粉紅色。'],['wink','😉','眨眼','She gives me a wink.','她對我眨眨眼。'],['dunk','🏀','灌籃','He can dunk the ball.','他會灌籃。'],['junk','🗑️','廢物','Throw away the junk.','把廢物丟掉。']]},
-{n:'Unit 7',b:['sh','ch'],w:[['shape','🔷','形狀','A circle is a shape.','圓形是一種形狀。'],['ship','🚢','船','The ship is on the sea.','船在海上。'],['shop','🏪','商店','Let us go to the shop.','我們去商店吧。'],['brush','🖌️','刷子；畫筆','I paint with a brush.','我用畫筆畫畫。'],['fish','🐟','魚','The fish can swim.','魚會游泳。'],['flash','⚡','閃光','I see a flash of light.','我看到一道閃光。'],['cherry','🍒','櫻桃','The cherry is red.','櫻桃是紅色的。'],['chick','🐥','小雞','The chick says peep.','小雞嗶嗶叫。'],['chin','🧔','下巴','Touch your chin.','摸摸你的下巴。'],['bench','🪑','長椅','Sit on the bench.','坐在長椅上。'],['branch','🌿','樹枝','The bird is on the branch.','鳥在樹枝上。'],['catch','⚾','接住','Catch the ball!','接住球！']]},
-{n:'Unit 8',b:['th','wh'],w:[['thick','📚','厚的','This book is thick.','這本書很厚。'],['thin','📄','薄的','The paper is thin.','這張紙很薄。'],['thumb','👍','大拇指','Show me your thumb.','給我看你的大拇指。'],['bath','🛁','洗澡','I take a bath every night.','我每天晚上洗澡。'],['math','➕','數學','I like math class.','我喜歡數學課。'],['teeth','🦷','牙齒','Brush your teeth.','刷刷你的牙齒。'],['whale','🐋','鯨魚','The whale is very big.','鯨魚非常大。'],['wheel','🛞','輪子','The car has a flat wheel.','車子的輪子沒氣了。'],['whip','🪢','鞭子','The rider has a whip.','騎士拿著一條鞭子。'],['whisk','🥣','打蛋器','Use a whisk to mix the eggs.','用打蛋器打蛋。'],['whisper','🤫','說悄悄話','Whisper in my ear.','在我耳邊說悄悄話。'],['white','⚪','白色','Snow is white.','雪是白色的。']]}
+{n:'Unit 7',b:['sh','ch'],w:[['shape','🔷','形狀','A circle is a shape.','圓形是一種形狀。'],['ship','🚢','船','The ship is on the sea.','船在海上。'],['shop','🏪','商店','There is a toy shop on my street.','我家那條街上有一間玩具店。'],['brush','🖌️','刷子；畫筆','I paint with a brush.','我用畫筆畫畫。'],['fish','🐟','魚','The fish can swim.','魚會游泳。'],['flash','⚡','閃光','I see a flash of light.','我看到一道閃光。'],['cherry','🍒','櫻桃','The cherry is red.','櫻桃是紅色的。'],['chick','🐥','小雞','The chick says peep.','小雞嗶嗶叫。'],['chin','🧔','下巴','Touch your chin.','摸摸你的下巴。'],['bench','🪑','長椅','Sit on the bench.','坐在長椅上。'],['branch','🌿','樹枝','The bird is on the branch.','鳥在樹枝上。'],['catch','⚾','接住','Catch the ball!','接住球！']]},
+{n:'Unit 8',b:['th','wh'],w:[['thick','📚','厚的','This book is thick.','這本書很厚。'],['thin','📄','薄的','The paper is thin.','這張紙很薄。'],['thumb','👍','大拇指','Show me your thumb.','給我看你的大拇指。'],['bath','🛁','洗澡','I take a bath every night.','我每天晚上洗澡。'],['math','➕','數學','I like math class.','我喜歡數學課。'],['teeth','🦷','牙齒','Brush your teeth.','刷刷你的牙齒。'],['whale','🐋','鯨魚','The whale is very big.','鯨魚非常大。'],['wheel','🛞','輪子','A bike has two wheels.','腳踏車有兩個輪子。'],['whip','🪢','鞭子','The rider has a whip.','騎士拿著一條鞭子。'],['whisk','🥣','打蛋器','Use a whisk to mix the eggs.','用打蛋器打蛋。'],['whisper','🤫','說悄悄話','Whisper in my ear.','在我耳邊說悄悄話。'],['white','⚪','白色','Snow is white.','雪是白色的。']]}
 ];
 /* ---- Our World (Second Edition): unit titles per level; words are filled in from the book's pages ---- */
 const OW={
@@ -323,6 +390,8 @@ const OW={
  5:{t:['Extreme Weather','Copycat Animals','Music in Our World','Life Out There','Arts Lost and Found','Amazing Plants!','Volcanoes','Reduce, Reuse, Recycle','Cool Vacations!'],w:[[["predict","🔮","預測","Scientists predict the weather.","科學家預測天氣。"],["lightning","⚡","閃電","I saw lightning in the sky.","我看到天空中有閃電。"],["flood","🌊🏠","淹水、水災","The flood covered the road.","水災淹沒了道路。"],["drought","🏜️","乾旱","There is no rain in a drought.","乾旱時都不下雨。"],["blizzard","🌨️","暴風雪","We stayed home during the blizzard.","暴風雪時我們待在家裡。"],["tropical storm","🌀","熱帶暴風雨","A tropical storm brings strong wind and rain.","熱帶暴風雨帶來強風和大雨。"],["range","📏","範圍","The storm covers a large range.","這個暴風雨影響範圍很大。"],["evacuate","🚨🏃","撤離","People must evacuate before the flood.","人們必須在水災前撤離。"],["emergency","🚑","緊急（事件）","Call 119 in an emergency.","緊急時打 119。"],["supplies","🎒🥫","生活必需品","We packed water and food supplies.","我們打包了水和食物等必需品。"]],[["predator","🦈","掠食者；食肉動物","The shark is a predator.","鯊魚是掠食者。"],["camouflage","🦎","偽裝、掩護","The lizard uses camouflage to hide.","蜥蜴用偽裝來躲藏。"],["frighten","😱","嚇（某人）","Loud noises frighten my dog.","很大的聲音會嚇到我的狗。"],["poisonous","☠️","有毒的","Some frogs are poisonous.","有些青蛙是有毒的。"],["species","🧬","物種","There are many species of birds.","鳥類有很多物種。"],["resemble","👯","與…相像","This moth resembles a leaf.","這隻蛾看起來像一片葉子。"],["imitate","🦜","模仿","Parrots can imitate people.","鸚鵡會模仿人說話。"],["characteristics","📋","特點、特徵","Stripes are one of the zebra's characteristics.","條紋是斑馬的特徵之一。"],["otter","🦦","水獺","The otter swims in the river.","水獺在河裡游泳。"],["confuse","😵‍💫","（使）困惑","The zebra's stripes confuse lions.","斑馬的條紋會讓獅子困惑。"],["defend","🛡️","保護、防衛","Animals defend their babies.","動物會保護牠們的寶寶。"],["avoid","🚫","避開、避免","Small fish avoid big fish.","小魚會避開大魚。"]],[["rhythm","🥁","節奏、韻律","Clap to the rhythm.","跟著節奏拍手。"],["flute","🪈","長笛","She plays the flute.","她吹長笛。"],["saxophone","🎷","薩克斯風","He plays the saxophone in a band.","他在樂團裡吹薩克斯風。"],["guitar","🎸","吉他","I am learning the guitar.","我正在學吉他。"],["practice","🎼","練習","I practice the piano every day.","我每天練習鋼琴。"],["jazz","🎺","爵士樂","My dad likes jazz music.","我爸爸喜歡爵士樂。"]]]},
  6:{t:['Exciting Sports',"History's a Mystery",'Chocolate!','Water, Water Everywhere',"It's a Small World",'Smart Choices','Wonders of the Natural World','Robots Rule','Amazing Adventures at Sea'],w:[]}
 };
+/* 雙語音標：美式 KK ＋ 注音近似音（★＝中文沒有的音）。由 CMU 美式發音詞典轉成，正式版要逐字人工檢查 */
+const PHON={"black":["[blæk]","ㄅㄌㄝ*(ㄎ)",1],"blade":["[bled]","ㄅㄌㄟ(ㄉ)",1],"blimp":["[blɪmp]","ㄅㄌㄧ*(ㄇ)(ㄆ)",1],"blue":["[blu]","ㄅㄌㄨ",1],"clam":["[klæm]","ㄎㄌㄝ*(ㄇ)",1],"clap":["[klæp]","ㄎㄌㄝ*(ㄆ)",1],"cliff":["[klɪf]","ㄎㄌㄧ*(ㄈ)",1],"clock":["[klɑk]","ㄎㄌㄚ(ㄎ)",1],"flag":["[flæg]","ㄈㄌㄝ*(ㄍ)",1],"flame":["[flem]","ㄈㄌㄟ(ㄇ)",1],"flap":["[flæp]","ㄈㄌㄝ*(ㄆ)",1],"flute":["[flut]","ㄈㄌㄨ(ㄊ)",1],"brake":["[brek]","ㄅㄖㄟ(ㄎ)",1],"brave":["[brev]","ㄅㄖㄟ(ㄈ*)",1],"brick":["[brɪk]","ㄅㄖㄧ*(ㄎ)",1],"bride":["[braɪd]","ㄅㄖㄞ(ㄉ)",1],"crab":["[kræb]","ㄎㄖㄝ*(ㄅ)",1],"crane":["[kren]","ㄎㄖㄟ(ㄣ)",1],"crib":["[krɪb]","ㄎㄖㄧ*(ㄅ)",1],"cross":["[krɔs]","ㄎㄖㄛ(ㄙ)",1],"frame":["[frem]","ㄈㄖㄟ(ㄇ)",1],"frog":["[frɑg]","ㄈㄖㄚ(ㄍ)",1],"front":["[frʌnt]","ㄈㄖㄜ(ㄣ)(ㄊ)",1],"frost":["[frɔst]","ㄈㄖㄛ(ㄙ)(ㄊ)",1],"glass":["[glæs]","ㄍㄌㄝ*(ㄙ)",1],"globe":["[glob]","ㄍㄌㄡ(ㄅ)",1],"glove":["[glʌv]","ㄍㄌㄜ(ㄈ*)",1],"glue":["[glu]","ㄍㄌㄨ",1],"plane":["[plen]","ㄆㄌㄟ(ㄣ)",1],"plant":["[plænt]","ㄆㄌㄝ*(ㄣ)(ㄊ)",1],"plate":["[plet]","ㄆㄌㄟ(ㄊ)",1],"plum":["[plʌm]","ㄆㄌㄜ(ㄇ)",1],"sled":["[slɛd]","ㄙㄌㄝ(ㄉ)",1],"slice":["[slaɪs]","ㄙㄌㄞ(ㄙ)",1],"slide":["[slaɪd]","ㄙㄌㄞ(ㄉ)",1],"slim":["[slɪm]","ㄙㄌㄧ*(ㄇ)",1],"dragon":["[ˋdrægən]","ㄉㄖㄝ* ㄍㄜ(ㄣ)",2],"dress":["[drɛs]","ㄉㄖㄝ(ㄙ)",1],"drive":["[draɪv]","ㄉㄖㄞ(ㄈ*)",1],"drum":["[drʌm]","ㄉㄖㄜ(ㄇ)",1],"press":["[prɛs]","ㄆㄖㄝ(ㄙ)",1],"price":["[praɪs]","ㄆㄖㄞ(ㄙ)",1],"print":["[prɪnt]","ㄆㄖㄧ*(ㄣ)(ㄊ)",1],"prize":["[praɪz]","ㄆㄖㄞ(ㄗ*)",1],"trace":["[tres]","ㄊㄖㄟ(ㄙ)",1],"track":["[træk]","ㄊㄖㄝ*(ㄎ)",1],"truck":["[trʌk]","ㄊㄖㄜ(ㄎ)",1],"trumpet":["[ˋtrʌmpət]","ㄊㄖㄜ(ㄇ) ㄆㄜ(ㄊ)",2],"smell":["[smɛl]","ㄙㄇㄝ(ㄌ)",1],"smile":["[smaɪl]","ㄙㄇㄞ(ㄌ)",1],"smoke":["[smok]","ㄙㄇㄡ(ㄎ)",1],"snack":["[snæk]","ㄙㄋㄝ*(ㄎ)",1],"snake":["[snek]","ㄙㄋㄟ(ㄎ)",1],"snore":["[snɔr]","ㄙㄋㄛㄦ",1],"stone":["[ston]","ㄙㄊㄡ(ㄣ)",1],"stop":["[stɑp]","ㄙㄊㄚ(ㄆ)",1],"stove":["[stov]","ㄙㄊㄡ(ㄈ*)",1],"sweet":["[swit]","ㄙㄨㄧ(ㄊ)",1],"swim":["[swɪm]","ㄙㄨㄧ*(ㄇ)",1],"swing":["[swɪŋ]","ㄙㄨㄧ*(ㄥ)",1],"bang":["[bæŋ]","ㄅㄝ*(ㄥ)",1],"fang":["[fæŋ]","ㄈㄝ*(ㄥ)",1],"king":["[kɪŋ]","ㄎㄧ*(ㄥ)",1],"ring":["[rɪŋ]","ㄖㄧ*(ㄥ)",1],"gong":["[gɔŋ]","ㄍㄛ(ㄥ)",1],"song":["[sɔŋ]","ㄙㄛ(ㄥ)",1],"bank":["[bæŋk]","ㄅㄝ*(ㄥ)(ㄎ)",1],"tank":["[tæŋk]","ㄊㄝ*(ㄥ)(ㄎ)",1],"pink":["[pɪŋk]","ㄆㄧ*(ㄥ)(ㄎ)",1],"wink":["[wɪŋk]","ㄨㄧ*(ㄥ)(ㄎ)",1],"dunk":["[dʌŋk]","ㄉㄜ(ㄥ)(ㄎ)",1],"junk":["[dʒʌŋk]","ㄓ*ㄜ(ㄥ)(ㄎ)",1],"shape":["[ʃep]","ㄕ*ㄟ(ㄆ)",1],"ship":["[ʃɪp]","ㄕ*ㄧ*(ㄆ)",1],"shop":["[ʃɑp]","ㄕ*ㄚ(ㄆ)",1],"brush":["[brʌʃ]","ㄅㄖㄜ(ㄕ*)",1],"fish":["[fɪʃ]","ㄈㄧ*(ㄕ*)",1],"flash":["[flæʃ]","ㄈㄌㄝ*(ㄕ*)",1],"cherry":["[ˋtʃɛrɪ]","ㄔ*ㄝ ㄖㄧ*",2],"chick":["[tʃɪk]","ㄔ*ㄧ*(ㄎ)",1],"chin":["[tʃɪn]","ㄔ*ㄧ*(ㄣ)",1],"bench":["[bɛntʃ]","ㄅㄝ(ㄣ)(ㄔ*)",1],"branch":["[bræntʃ]","ㄅㄖㄝ*(ㄣ)(ㄔ*)",1],"catch":["[kætʃ]","ㄎㄝ*(ㄔ*)",1],"thick":["[θɪk]","ㄙ*ㄧ*(ㄎ)",1],"thin":["[θɪn]","ㄙ*ㄧ*(ㄣ)",1],"thumb":["[θʌm]","ㄙ*ㄜ(ㄇ)",1],"bath":["[bæθ]","ㄅㄝ*(ㄙ*)",1],"math":["[mæθ]","ㄇㄝ*(ㄙ*)",1],"teeth":["[tiθ]","ㄊㄧ(ㄙ*)",1],"whale":["[wel]","ㄨㄟ(ㄌ)",1],"wheel":["[wil]","ㄨㄧ(ㄌ)",1],"whip":["[wɪp]","ㄨㄧ*(ㄆ)",1],"whisk":["[wɪsk]","ㄨㄧ*(ㄙ)(ㄎ)",1],"whisper":["[ˋwɪspɚ]","ㄨㄧ* ㄙㄆㄦ",2],"white":["[waɪt]","ㄨㄞ(ㄊ)",1],"reading":["[ˋridɪŋ]","ㄖㄧ ㄉㄧ*(ㄥ)",2],"counting":["[ˋkaʊntɪŋ]","ㄎㄠ(ㄣ) ㄊㄧ*(ㄥ)",2],"coloring":["[ˋkʌlərɪŋ]","ㄎㄜ ㄌㄜ ㄖㄧ*(ㄥ)",3,1],"listening":["[ˋlɪsənɪŋ]","ㄌㄧ* ㄙㄜ ㄋㄧ*(ㄥ)",3],"cutting":["[ˋkʌtɪŋ]","ㄎㄜ ㄊㄧ*(ㄥ)",2],"drawing":["[ˋdrɔɪŋ]","ㄉㄖㄛ ㄧ*(ㄥ)",2,1],"talking":["[ˋtɔkɪŋ]","ㄊㄛ ㄎㄧ*(ㄥ)",2],"writing":["[ˋraɪtɪŋ]","ㄖㄞ ㄊㄧ*(ㄥ)",2],"gluing":["[ˋgluɪŋ]","ㄍㄌㄨ ㄧ*(ㄥ)",2,1],"erasing":["[ɪˋresɪŋ]","ㄧ* ㄖㄟ ㄙㄧ*(ㄥ)",3],"marker":["[ˋmɑrkɚ]","ㄇㄚㄦ ㄎㄦ",2],"notebook":["[ˋnotˏbʊk]","ㄋㄡ(ㄊ) ㄅㄨ*(ㄎ)",2],"scissors":["[ˋsɪzɚz]","ㄙㄧ* ㄗ*ㄦ(ㄗ*)",2],"paintbrush":["[ˋpentˏbrʌʃ]","ㄆㄟ(ㄣ)(ㄊ) ㄅㄖㄜ(ㄕ*)",2],"hat":["[hæt]","ㄏㄝ*(ㄊ)",1],"skirt":["[skɝt]","ㄙㄎㄦ(ㄊ)",1],"gloves":["[glʌvz]","ㄍㄌㄜ(ㄈ*)(ㄗ*)",1],"boots":["[buts]","ㄅㄨ(ㄊ)(ㄙ)",1],"raincoat":["[ˋrenˏkot]","ㄖㄟ(ㄣ) ㄎㄡ(ㄊ)",2],"bathing suit":["[ˋbeðɪŋ sut]","ㄅㄟ ㄗ*ㄧ*(ㄥ) ／ ㄙㄨ(ㄊ)",3],"sweater":["[ˋswɛtɚ]","ㄙㄨㄝ ㄊㄦ",2],"jacket":["[ˋdʒækət]","ㄓ*ㄝ* ㄎㄜ(ㄊ)",2],"pants":["[pænts]","ㄆㄝ*(ㄣ)(ㄊ)(ㄙ)",1],"cloudy":["[ˋklaʊdɪ]","ㄎㄌㄠ ㄉㄧ*",2],"rainy":["[ˋrenɪ]","ㄖㄟ ㄋㄧ*",2],"hot":["[hɑt]","ㄏㄚ(ㄊ)",1],"sunny":["[ˋsʌnɪ]","ㄙㄜ ㄋㄧ*",2],"windy":["[ˋwɪndɪ]","ㄨㄧ*(ㄣ) ㄉㄧ*",2],"cold":["[kold]","ㄎㄡ(ㄌ)(ㄉ)",1],"snowy":["[ˋsnoɪ]","ㄙㄋㄡ ㄧ*",2,1],"shorts":["[ʃɔrts]","ㄕ*ㄛㄦ(ㄊ)(ㄙ)",1],"sneakers":["[ˋsnikɚz]","ㄙㄋㄧ ㄎㄦ(ㄗ*)",2],"umbrella":["[əmˋbrɛlə]","ㄜ(ㄇ) ㄅㄖㄝ ㄌㄜ",3],"coat":["[kot]","ㄎㄡ(ㄊ)",1],"jeans":["[dʒinz]","ㄓ*ㄧ(ㄣ)(ㄗ*)",1],"Monday":["[ˋmʌndɪ]","ㄇㄜ(ㄣ) ㄉㄧ*",2],"Tuesday":["[ˋtuzdɪ]","ㄊㄨ(ㄗ*) ㄉㄧ*",2],"Wednesday":["[ˋwɛnzdɪ]","ㄨㄝ(ㄣ)(ㄗ*) ㄉㄧ*",2],"Thursday":["[ˋθɝzˏde]","ㄙ*ㄦ(ㄗ*) ㄉㄟ",2],"Friday":["[ˋfraɪdɪ]","ㄈㄖㄞ ㄉㄧ*",2],"swimming":["[ˋswɪmɪŋ]","ㄙㄨㄧ* ㄇㄧ*(ㄥ)",2],"running":["[ˋrʌnɪŋ]","ㄖㄜ ㄋㄧ*(ㄥ)",2],"jumping":["[ˋdʒʌmpɪŋ]","ㄓ*ㄜ(ㄇ) ㄆㄧ*(ㄥ)",2],"play basketball":["[ple ˋbæskətˏbɔl]","ㄆㄌㄟ ／ ㄅㄝ* ㄙㄎㄜ(ㄊ) ㄅㄛ(ㄌ)",4],"play a game":["[ple ə gem]","ㄆㄌㄟ ／ ㄜ ／ ㄍㄟ(ㄇ)",3],"ride a bike":["[raɪd ə baɪk]","ㄖㄞ(ㄉ) ／ ㄜ ／ ㄅㄞ(ㄎ)",3],"rollerblade":["[ˋrolɚˏbled]","ㄖㄡ ㄌㄦ ㄅㄌㄟ(ㄉ)",3],"play soccer":["[ple ˋsɑkɚ]","ㄆㄌㄟ ／ ㄙㄚ ㄎㄦ",3],"play baseball":["[ple ˋbesˋbɔl]","ㄆㄌㄟ ／ ㄅㄟ(ㄙ) ㄅㄛ(ㄌ)",3],"skateboard":["[ˋsketˏbɔrd]","ㄙㄎㄟ(ㄊ) ㄅㄛㄦ(ㄉ)",2],"play hide and seek":["[ple haɪd ənd sik]","ㄆㄌㄟ ／ ㄏㄞ(ㄉ) ／ ㄜ(ㄣ)(ㄉ) ／ ㄙㄧ(ㄎ)",4],"fly a kite":["[flaɪ ə kaɪt]","ㄈㄌㄞ ／ ㄜ ／ ㄎㄞ(ㄊ)",3],"bounce a ball":["[baʊns ə bɔl]","ㄅㄠ(ㄣ)(ㄙ) ／ ㄜ ／ ㄅㄛ(ㄌ)",3],"throw a ball":["[θro ə bɔl]","ㄙ*ㄖㄡ ／ ㄜ ／ ㄅㄛ(ㄌ)",3],"watch a game":["[wɑtʃ ə gem]","ㄨㄚ(ㄔ*) ／ ㄜ ／ ㄍㄟ(ㄇ)",3],"catch a ball":["[kætʃ ə bɔl]","ㄎㄝ*(ㄔ*) ／ ㄜ ／ ㄅㄛ(ㄌ)",3],"play tag":["[ple tæg]","ㄆㄌㄟ ／ ㄊㄝ*(ㄍ)",2],"fireplace":["[ˋfaɪɚˏples]","ㄈㄞ ㄦ ㄆㄌㄟ(ㄙ)",3,1],"bookcase":["[ˋbʊkˏkes]","ㄅㄨ*(ㄎ) ㄎㄟ(ㄙ)",2],"armchair":["[ˋɑrmˏtʃɛr]","ㄚㄦ(ㄇ) ㄔ*ㄝㄦ",2],"shower":["[ˋʃaʊɚ]","ㄕ*ㄠ ㄦ",2,1],"stairs":["[stɛrz]","ㄙㄊㄝㄦ(ㄗ*)",1],"tub":["[tʌb]","ㄊㄜ(ㄅ)",1],"shelves":["[ʃɛlvz]","ㄕ*ㄝ(ㄌ)(ㄈ*)(ㄗ*)",1],"microwave":["[ˋmaɪkrəˏwev]","ㄇㄞ ㄎㄖㄜ ㄨㄟ(ㄈ*)",3],"rug":["[rʌg]","ㄖㄜ(ㄍ)",1],"above":["[əˋbʌv]","ㄜ ㄅㄜ(ㄈ*)",2],"behind":["[bɪˋhaɪnd]","ㄅㄧ* ㄏㄞ(ㄣ)(ㄉ)",2],"in front of":["[ɪn frʌnt əv]","ㄧ*(ㄣ) ／ ㄈㄖㄜ(ㄣ)(ㄊ) ／ ㄜ(ㄈ*)",3],"between":["[bɪˋtwin]","ㄅㄧ* ㄊㄨㄧ(ㄣ)",2],"next to":["[nɛkst tə]","ㄋㄝ(ㄎ)(ㄙ)(ㄊ) ／ ㄊㄜ",2],"under":["[ˋʌndɚ]","ㄜ(ㄣ) ㄉㄦ",2],"refrigerator":["[rəˋfrɪdʒəˏretɚ]","ㄖㄜ ㄈㄖㄧ* ㄓ*ㄜ ㄖㄟ ㄊㄦ",5,1],"window":["[ˋwɪndo]","ㄨㄧ*(ㄣ) ㄉㄡ",2],"phone":["[fon]","ㄈㄡ(ㄣ)",1],"sink":["[sɪŋk]","ㄙㄧ*(ㄥ)(ㄎ)",1],"door":["[dɔr]","ㄉㄛㄦ",1],"get up":["[gɛt ʌp]","ㄍㄝ(ㄊ) ／ ㄜ(ㄆ)",2],"wash my face":["[wɑʃ maɪ fes]","ㄨㄚ(ㄕ*) ／ ㄇㄞ ／ ㄈㄟ(ㄙ)",3],"brush my teeth":["[brʌʃ maɪ tiθ]","ㄅㄖㄜ(ㄕ*) ／ ㄇㄞ ／ ㄊㄧ(ㄙ*)",3],"get dressed":["[gɛt drɛst]","ㄍㄝ(ㄊ) ／ ㄉㄖㄝ(ㄙ)(ㄊ)",2],"eat breakfast":["[it ˋbrɛkfəst]","ㄧ(ㄊ) ／ ㄅㄖㄝ(ㄎ) ㄈㄜ(ㄙ)(ㄊ)",3],"go to school":["[go tə skul]","ㄍㄡ ／ ㄊㄜ ／ ㄙㄎㄨ(ㄌ)",3],"eat lunch":["[it lʌntʃ]","ㄧ(ㄊ) ／ ㄌㄜ(ㄣ)(ㄔ*)",2],"play with friends":["[ple wɪð frɛndz]","ㄆㄌㄟ ／ ㄨㄧ*(ㄗ*) ／ ㄈㄖㄝ(ㄣ)(ㄉ)(ㄗ*)",3],"play video games":["[ple ˋvɪdɪo gemz]","ㄆㄌㄟ ／ ㄈ*ㄧ* ㄉㄧ* ㄡ ／ ㄍㄟ(ㄇ)(ㄗ*)",5,1],"eat dinner":["[it ˋdɪnɚ]","ㄧ(ㄊ) ／ ㄉㄧ* ㄋㄦ",3],"go to bed":["[go tə bɛd]","ㄍㄡ ／ ㄊㄜ ／ ㄅㄝ(ㄉ)",3],"in the morning":["[ɪn ðə ˋmɔrnɪŋ]","ㄧ*(ㄣ) ／ ㄗ*ㄜ ／ ㄇㄛㄦ ㄋㄧ*(ㄥ)",4],"late":["[let]","ㄌㄟ(ㄊ)",1],"in the afternoon":["[ɪn ðə ˏæftɚˋnun]","ㄧ*(ㄣ) ／ ㄗ*ㄜ ／ ㄝ*(ㄈ) ㄊㄦ ㄋㄨ(ㄣ)",5],"in the evening":["[ɪn ðə ˋivnɪŋ]","ㄧ*(ㄣ) ／ ㄗ*ㄜ ／ ㄧ(ㄈ*) ㄋㄧ*(ㄥ)",4],"at night":["[ət naɪt]","ㄜ(ㄊ) ／ ㄋㄞ(ㄊ)",2],"every day":["[ˋɛvrɪ de]","ㄝ(ㄈ*) ㄖㄧ* ／ ㄉㄟ",3],"always":["[ˋɔlˏwez]","ㄛ(ㄌ) ㄨㄟ(ㄗ*)",2],"never":["[ˋnɛvɚ]","ㄋㄝ ㄈ*ㄦ",2],"tired":["[ˋtaɪɚd]","ㄊㄞ ㄦ(ㄉ)",2,1],"scared":["[skɛrd]","ㄙㄎㄝㄦ(ㄉ)",1],"angry":["[ˋæŋgrɪ]","ㄝ*(ㄥ) ㄍㄖㄧ*",2],"hungry":["[ˋhʌŋgrɪ]","ㄏㄜ(ㄥ) ㄍㄖㄧ*",2],"thirsty":["[ˋθɝstɪ]","ㄙ*ㄦ ㄙㄊㄧ*",2],"bored":["[bɔrd]","ㄅㄛㄦ(ㄉ)",1],"worried":["[ˋwɝɪd]","ㄨㄦ ㄧ*(ㄉ)",2,1],"surprised":["[sɚˋpraɪzd]","ㄙㄦ ㄆㄖㄞ(ㄗ*)(ㄉ)",2],"silly":["[ˋsɪlɪ]","ㄙㄧ* ㄌㄧ*",2],"laughing":["[ˋlæfɪŋ]","ㄌㄝ* ㄈㄧ*(ㄥ)",2],"frowning":["[ˋfraʊnɪŋ]","ㄈㄖㄠ ㄋㄧ*(ㄥ)",2],"crying":["[ˋkraɪɪŋ]","ㄎㄖㄞ ㄧ*(ㄥ)",2,1],"smiling":["[ˋsmaɪlɪŋ]","ㄙㄇㄞ ㄌㄧ*(ㄥ)",2],"yawning":["[ˋjɔnɪŋ]","ㄧㄛ ㄋㄧ*(ㄥ)",2],"hippo":["[ˋhɪpo]","ㄏㄧ* ㄆㄡ",2],"elephant":["[ˋɛləfənt]","ㄝ ㄌㄜ ㄈㄜ(ㄣ)(ㄊ)",3],"climb":["[klaɪm]","ㄎㄌㄞ(ㄇ)",1],"fly":["[flaɪ]","ㄈㄌㄞ",1],"parrot":["[ˋpɛrət]","ㄆㄝ ㄖㄜ(ㄊ)",2],"giraffe":["[dʒəˋræf]","ㄓ*ㄜ ㄖㄝ*(ㄈ)",2,1],"tiger":["[ˋtaɪgɚ]","ㄊㄞ ㄍㄦ",2],"camel":["[ˋkæmḷ]","ㄎㄝ* ㄇㄜ(ㄌ)",2],"lion":["[ˋlaɪən]","ㄌㄞ ㄜ(ㄣ)",2,1],"zebra":["[ˋzibrə]","ㄗ*ㄧ ㄅㄖㄜ",2],"monkey":["[ˋmʌŋkɪ]","ㄇㄜ(ㄥ) ㄎㄧ*",2],"panda":["[ˋpændə]","ㄆㄝ*(ㄣ) ㄉㄜ",2],"crocodile":["[ˋkrɑkəˏdaɪl]","ㄎㄖㄚ ㄎㄜ ㄉㄞ(ㄌ)",3],"penguin":["[ˋpɛŋgwən]","ㄆㄝ(ㄥ) ㄍㄨㄜ(ㄣ)",2],"kangaroo":["[ˏkæŋgəˋru]","ㄎㄝ*(ㄥ) ㄍㄜ ㄖㄨ",3,1],"hop":["[hɑp]","ㄏㄚ(ㄆ)",1],"jump":["[dʒʌmp]","ㄓ*ㄜ(ㄇ)(ㄆ)",1],"run":["[rʌn]","ㄖㄜ(ㄣ)",1],"walk":["[wɔk]","ㄨㄛ(ㄎ)",1],"colorful feathers":["[ˋkʌlɚfḷ ˋfɛðɚz]","ㄎㄜ ㄌㄦ ㄈㄜ(ㄌ) ／ ㄈㄝ ㄗ*ㄦ(ㄗ*)",5],"sharp claws":["[ʃɑrp klɔz]","ㄕ*ㄚㄦ(ㄆ) ／ ㄎㄌㄛ(ㄗ*)",2],"short tail":["[ʃɔrt tel]","ㄕ*ㄛㄦ(ㄊ) ／ ㄊㄟ(ㄌ)",2],"long trunk":["[lɔŋ trʌŋk]","ㄌㄛ(ㄥ) ／ ㄊㄖㄜ(ㄥ)(ㄎ)",2],"big teeth":["[bɪg tiθ]","ㄅㄧ*(ㄍ) ／ ㄊㄧ(ㄙ*)",2],"farmer":["[ˋfɑrmɚ]","ㄈㄚㄦ ㄇㄦ",2],"bus driver":["[bʌs ˋdraɪvɚ]","ㄅㄜ(ㄙ) ／ ㄉㄖㄞ ㄈ*ㄦ",3],"office worker":["[ˋɔfɪs ˋwɝkɚ]","ㄛ ㄈㄧ*(ㄙ) ／ ㄨㄦ ㄎㄦ",4],"doctor":["[ˋdɑktɚ]","ㄉㄚ(ㄎ) ㄊㄦ",2],"firefighter":["[ˋfaɪrˏfaɪtɚ]","ㄈㄞㄦ ㄈㄞ ㄊㄦ",3],"vet":["[vɛt]","ㄈ*ㄝ(ㄊ)",1],"police officer":["[pəˋlis ˋɔfəsɚ]","ㄆㄜ ㄌㄧ(ㄙ) ／ ㄛ ㄈㄜ ㄙㄦ",5],"dentist":["[ˋdɛntəst]","ㄉㄝ(ㄣ) ㄊㄜ(ㄙ)(ㄊ)",2],"nurse":["[nɝs]","ㄋㄦ(ㄙ)",1],"singer":["[ˋsɪŋɚ]","ㄙㄧ*(ㄥ) ㄦ",2],"scientist":["[ˋsaɪəntɪst]","ㄙㄞ ㄜ(ㄣ) ㄊㄧ*(ㄙ)(ㄊ)",3,1],"inventor":["[ˏɪnˋvɛntɚ]","ㄧ*(ㄣ) ㄈ*ㄝ(ㄣ) ㄊㄦ",3],"rock star":["[rɑk stɑr]","ㄖㄚ(ㄎ) ／ ㄙㄊㄚㄦ",2],"artist":["[ˋɑrtəst]","ㄚㄦ ㄊㄜ(ㄙ)(ㄊ)",2],"movie star":["[ˋmuvɪ stɑr]","ㄇㄨ ㄈ*ㄧ* ／ ㄙㄊㄚㄦ",3],"soccer player":["[ˋsɑkɚ ˋpleɚ]","ㄙㄚ ㄎㄦ ／ ㄆㄌㄟ ㄦ",4,1],"hamburger":["[ˋhæmbɚgɚ]","ㄏㄝ*(ㄇ) ㄅㄦ ㄍㄦ",3],"ice cream":["[aɪs krim]","ㄞ(ㄙ) ／ ㄎㄖㄧ(ㄇ)",2],"carrots":["[ˋkærəts]","ㄎㄝ* ㄖㄜ(ㄊ)(ㄙ)",2],"bread":["[brɛd]","ㄅㄖㄝ(ㄉ)",1],"pasta":["[ˋpɑstə]","ㄆㄚ ㄙㄊㄜ",2],"noodle":["[ˋnudḷ]","ㄋㄨ ㄉㄜ(ㄌ)",2],"beans":["[binz]","ㄅㄧ(ㄣ)(ㄗ*)",1],"potatoes":["[pəˋtetoz]","ㄆㄜ ㄊㄟ ㄊㄡ(ㄗ*)",3],"corn":["[kɔrn]","ㄎㄛㄦ(ㄣ)",1],"meat":["[mit]","ㄇㄧ(ㄊ)",1],"mangoes":["[ˋmæŋgoz]","ㄇㄝ*(ㄥ) ㄍㄡ(ㄗ*)",2],"tomatoes":["[təˋmetoz]","ㄊㄜ ㄇㄟ ㄊㄡ(ㄗ*)",3],"peppers":["[ˋpɛpɚz]","ㄆㄝ ㄆㄦ(ㄗ*)",2],"snacks":["[snæks]","ㄙㄋㄝ*(ㄎ)(ㄙ)",1],"grapes":["[greps]","ㄍㄖㄟ(ㄆ)(ㄙ)",1],"chips":["[tʃɪps]","ㄔ*ㄧ*(ㄆ)(ㄙ)",1],"yogurt":["[ˋjogɚt]","ㄧㄡ ㄍㄦ(ㄊ)",2],"nuts":["[nʌts]","ㄋㄜ(ㄊ)(ㄙ)",1],"cheese":["[tʃiz]","ㄔ*ㄧ(ㄗ*)",1],"predict":["[prɪˋdɪkt]","ㄆㄖㄧ* ㄉㄧ*(ㄎ)(ㄊ)",2],"lightning":["[ˋlaɪtnɪŋ]","ㄌㄞ(ㄊ) ㄋㄧ*(ㄥ)",2],"flood":["[flʌd]","ㄈㄌㄜ(ㄉ)",1],"drought":["[draʊt]","ㄉㄖㄠ(ㄊ)",1],"blizzard":["[ˋblɪzɚd]","ㄅㄌㄧ* ㄗ*ㄦ(ㄉ)",2],"tropical storm":["[ˋtrɑpɪkḷ stɔrm]","ㄊㄖㄚ ㄆㄧ* ㄎㄜ(ㄌ) ／ ㄙㄊㄛㄦ(ㄇ)",4],"range":["[rendʒ]","ㄖㄟ(ㄣ)(ㄓ*)",1],"evacuate":["[ɪˋvækjəˏet]","ㄧ* ㄈ*ㄝ* ㄎㄧㄜ ㄟ(ㄊ)",4,1],"emergency":["[ɪˋmɝdʒənsɪ]","ㄧ* ㄇㄦ ㄓ*ㄜ(ㄣ) ㄙㄧ*",4],"supplies":["[səˋplaɪz]","ㄙㄜ ㄆㄌㄞ(ㄗ*)",2],"predator":["[ˋprɛdətɚ]","ㄆㄖㄝ ㄉㄜ ㄊㄦ",3],"camouflage":["[ˋkæməˏflɑʒ]","ㄎㄝ* ㄇㄜ ㄈㄌㄚ(ㄖ)",3],"frighten":["[ˋfraɪtṇ]","ㄈㄖㄞ ㄊㄜ(ㄣ)",2],"poisonous":["[ˋpɔɪzənəs]","ㄆㄛㄧ ㄗ*ㄜ ㄋㄜ(ㄙ)",3],"species":["[ˋspiʃɪz]","ㄙㄆㄧ ㄕ*ㄧ*(ㄗ*)",2],"resemble":["[rɪˋzɛmbḷ]","ㄖㄧ* ㄗ*ㄝ(ㄇ) ㄅㄜ(ㄌ)",3],"imitate":["[ˋɪməˏtet]","ㄧ* ㄇㄜ ㄊㄟ(ㄊ)",3],"characteristics":["[ˏkɛrəktəˋrɪstɪks]","ㄎㄝ ㄖㄜ(ㄎ) ㄊㄜ ㄖㄧ* ㄙㄊㄧ*(ㄎ)(ㄙ)",5,1],"otter":["[ˋɑtɚ]","ㄚ ㄊㄦ",2],"confuse":["[kənˋfjuz]","ㄎㄜ(ㄣ) ㄈㄧㄡ(ㄗ*)",2],"defend":["[dɪˋfɛnd]","ㄉㄧ* ㄈㄝ(ㄣ)(ㄉ)",2],"avoid":["[əˋvɔɪd]","ㄜ ㄈ*ㄛㄧ(ㄉ)",2],"rhythm":["[ˋrɪðəm]","ㄖㄧ* ㄗ*ㄜ(ㄇ)",2],"saxophone":["[ˋsæksəˏfon]","ㄙㄝ*(ㄎ) ㄙㄜ ㄈㄡ(ㄣ)",3],"guitar":["[gɪˋtɑr]","ㄍㄧ* ㄊㄚㄦ",2],"practice":["[ˋpræktəs]","ㄆㄖㄝ*(ㄎ) ㄊㄜ(ㄙ)",2],"jazz":["[dʒæz]","ㄓ*ㄝ*(ㄗ*)",1],"extreme weather":["[ɛkˋstrim ˋwɛðɚ]","ㄝ(ㄎ) ㄙㄊㄖㄧ(ㄇ) ／ ㄨㄝ ㄗ*ㄦ",4],"protect":["[prəˋtɛkt]","ㄆㄖㄜ ㄊㄝ(ㄎ)(ㄊ)",2],"thunderstorm":["[ˋθʌndɚˏstɔrm]","ㄙ*ㄜ(ㄣ) ㄉㄦ ㄙㄊㄛㄦ(ㄇ)",3],"thunder":["[ˋθʌndɚ]","ㄙ*ㄜ(ㄣ) ㄉㄦ",2],"rainstorm":["[ˋrenˏstɔrm]","ㄖㄟ(ㄣ) ㄙㄊㄛㄦ(ㄇ)",2],"ice storm":["[aɪs stɔrm]","ㄞ(ㄙ) ／ ㄙㄊㄛㄦ(ㄇ)",2],"force":["[fɔrs]","ㄈㄛㄦ(ㄙ)",1],"speed":["[spid]","ㄙㄆㄧ(ㄉ)",1],"hurricane":["[ˋhɝəˏken]","ㄏㄦ ㄜ ㄎㄟ(ㄣ)",3,1],"cyclone":["[sɪˋklon]","ㄙㄧ* ㄎㄌㄡ(ㄣ)",2],"specific":["[spəˋsɪfɪk]","ㄙㄆㄜ ㄙㄧ* ㄈㄧ*(ㄎ)",3],"rise":["[raɪz]","ㄖㄞ(ㄗ*)",1],"drop":["[drɑp]","ㄉㄖㄚ(ㄆ)",1],"heat wave":["[hit wev]","ㄏㄧ(ㄊ) ／ ㄨㄟ(ㄈ*)",2],"sandstorm":["[ˋsændˏstɔrm]","ㄙㄝ*(ㄣ)(ㄉ) ㄙㄊㄛㄦ(ㄇ)",2],"tornado":["[tɔrˋneˏdo]","ㄊㄛㄦ ㄋㄟ ㄉㄡ",3],"be prepared for":["[bi prɪˋpɛrd fɚ]","ㄅㄧ ／ ㄆㄖㄧ* ㄆㄝㄦ(ㄉ) ／ ㄈㄦ",4],"seek shelter":["[sik ˋʃɛltɚ]","ㄙㄧ(ㄎ) ／ ㄕ*ㄝ(ㄌ) ㄊㄦ",3],"howl":["[haʊl]","ㄏㄠ(ㄌ)",1],"rage":["[redʒ]","ㄖㄟ(ㄓ*)",1],"predictions":["[prɪˋdɪkʃənz]","ㄆㄖㄧ* ㄉㄧ*(ㄎ) ㄕ*ㄜ(ㄣ)(ㄗ*)",3],"plan":["[plæn]","ㄆㄌㄝ*(ㄣ)",1],"flashlight":["[ˋflæʃˏlaɪt]","ㄈㄌㄝ*(ㄕ*) ㄌㄞ(ㄊ)",2],"shelter":["[ˋʃɛltɚ]","ㄕ*ㄝ(ㄌ) ㄊㄦ",2],"go off":["[go ɔf]","ㄍㄡ ／ ㄛ(ㄈ)",2],"store":["[stɔr]","ㄙㄊㄛㄦ",1],"affect":["[əˋfɛkt]","ㄜ ㄈㄝ(ㄎ)(ㄊ)",2],"twist":["[twɪst]","ㄊㄨㄧ*(ㄙ)(ㄊ)",1],"funnel":["[ˋfʌnḷ]","ㄈㄜ ㄋㄜ(ㄌ)",2],"excitement":["[ɪkˋsaɪtmənt]","ㄧ*(ㄎ) ㄙㄞ(ㄊ) ㄇㄜ(ㄣ)(ㄊ)",3],"weather forecaster":["[ˋwɛðɚ ˋfɔrˏkæstɚ]","ㄨㄝ ㄗ*ㄦ ／ ㄈㄛㄦ ㄎㄝ* ㄙㄊㄦ",5],"severe storm":["[səˋvɪr stɔrm]","ㄙㄜ ㄈ*ㄧ*ㄦ ／ ㄙㄊㄛㄦ(ㄇ)",3],"researcher":["[ˋrisɚtʃɚ]","ㄖㄧ ㄙㄦ ㄔ*ㄦ",3],"copycat":["[ˋkɑpɪˏkæt]","ㄎㄚ ㄆㄧ* ㄎㄝ*(ㄊ)",3],"trick":["[trɪk]","ㄊㄖㄧ*(ㄎ)",1],"spot":["[spɑt]","ㄙㄆㄚ(ㄊ)",1],"prey":["[pre]","ㄆㄖㄟ",1],"hunt":["[hʌnt]","ㄏㄜ(ㄣ)(ㄊ)",1],"stripe":["[straɪp]","ㄙㄊㄖㄞ(ㄆ)",1],"copy":["[ˋkɑpɪ]","ㄎㄚ ㄆㄧ*",2],"insect":["[ˋɪnˏsɛkt]","ㄧ*(ㄣ) ㄙㄝ(ㄎ)(ㄊ)",2],"characteristic":["[ˏkɛrəktəˋrɪstɪk]","ㄎㄝ ㄖㄜ(ㄎ) ㄊㄜ ㄖㄧ* ㄙㄊㄧ*(ㄎ)",5,1],"hide":["[haɪd]","ㄏㄞ(ㄉ)",1],"relief":["[rɪˋlif]","ㄖㄧ* ㄌㄧ(ㄈ)",2],"enemies":["[ˋɛnəmɪz]","ㄝ ㄋㄜ ㄇㄧ*(ㄗ*)",3],"stonefish":["[ˋstonˏfɪʃ]","ㄙㄊㄡ(ㄣ) ㄈㄧ*(ㄕ*)",2],"katydid":["[ˋketɪˏdɪd]","ㄎㄟ ㄊㄧ* ㄉㄧ*(ㄉ)",3],"poison dart frog":["[ˋpɔɪzən dɑrt frɑg]","ㄆㄛㄧ ㄗ*ㄜ(ㄣ) ／ ㄉㄚㄦ(ㄊ) ／ ㄈㄖㄚ(ㄍ)",4],"king snake":["[kɪŋ snek]","ㄎㄧ*(ㄥ) ／ ㄙㄋㄟ(ㄎ)",2],"coral snake":["[ˋkɔrəl snek]","ㄎㄛ ㄖㄜ(ㄌ) ／ ㄙㄋㄟ(ㄎ)",3],"wasp":["[wɑsp]","ㄨㄚ(ㄙ)(ㄆ)",1],"howler monkey":["[ˋhaʊlɚ ˋmʌŋkɪ]","ㄏㄠ ㄌㄦ ／ ㄇㄜ(ㄥ) ㄎㄧ*",4],"attack":["[əˋtæk]","ㄜ ㄊㄝ*(ㄎ)",2],"cobra":["[ˋkobrə]","ㄎㄡ ㄅㄖㄜ",2],"mongoose":["[ˋmɑŋgus]","ㄇㄚ(ㄥ) ㄍㄨ(ㄙ)",2],"escape":["[ɪˋskep]","ㄧ* ㄙㄎㄟ(ㄆ)",2],"python":["[ˋpaɪθɑn]","ㄆㄞ ㄙ*ㄚ(ㄣ)",2],"coyote":["[kaɪˋotɪ]","ㄎㄞ ㄡ ㄊㄧ*",3,1],"leafy sea dragon":["[ˋlifɪ si ˋdrægən]","ㄌㄧ ㄈㄧ* ／ ㄙㄧ ／ ㄉㄖㄝ* ㄍㄜ(ㄣ)",5],"transparent":["[trænˋspɛrənt]","ㄊㄖㄝ*(ㄣ) ㄙㄆㄝ ㄖㄜ(ㄣ)(ㄊ)",3],"mimic octopus":["[ˋmɪmɪk ˋɑktəˏpʊs]","ㄇㄧ* ㄇㄧ*(ㄎ) ／ ㄚ(ㄎ) ㄊㄜ ㄆㄨ*(ㄙ)",5],"spine":["[spaɪn]","ㄙㄆㄞ(ㄣ)",1],"lionfish":["[ˋlaɪənˏfɪʃ]","ㄌㄞ ㄜ(ㄣ) ㄈㄧ*(ㄕ*)",3,1],"flatfish":["[ˋflætˏfɪʃ]","ㄈㄌㄝ*(ㄊ) ㄈㄧ*(ㄕ*)",2],"siphon":["[ˋsaɪfən]","ㄙㄞ ㄈㄜ(ㄣ)",2],"classification":["[ˏklæsəfəˋkeʃən]","ㄎㄌㄝ* ㄙㄜ ㄈㄜ ㄎㄟ ㄕ*ㄜ(ㄣ)",5],"appearance":["[əˋpɪrəns]","ㄜ ㄆㄧ* ㄖㄜ(ㄣ)(ㄙ)",3],"monarch butterfly":["[ˋmɑˏnɑrk ˋbʌtɚˏflaɪ]","ㄇㄚ ㄋㄚㄦ(ㄎ) ／ ㄅㄜ ㄊㄦ ㄈㄌㄞ",5],"viceroy butterfly":["[ˋvaɪsrɔɪ ˋbʌtɚˏflaɪ]","ㄈ*ㄞ(ㄙ) ㄖㄛㄧ ／ ㄅㄜ ㄊㄦ ㄈㄌㄞ",5],"stinger":["[ˋstɪŋɚ]","ㄙㄊㄧ*(ㄥ) ㄦ",2],"dormouse":["[ˋdɔrˏmaʊs]","ㄉㄛㄦ ㄇㄠ(ㄙ)",2],"biodiversity":["[ˏbaɪodaɪˋvɝsətɪ]","ㄅㄞ ㄡ ㄉㄞ ㄈ*ㄦ ㄙㄜ ㄊㄧ*",6,1],"preserve":["[prəˋzɝv]","ㄆㄖㄜ ㄗ*ㄦ(ㄈ*)",2],"diverse":["[daɪˋvɝs]","ㄉㄞ ㄈ*ㄦ(ㄙ)",2],"Bengal tiger":["[ˋbɛŋgḷ ˋtaɪgɚ]","ㄅㄝ(ㄥ) ㄍㄜ(ㄌ) ／ ㄊㄞ ㄍㄦ",4],"steward":["[ˋstuɚd]","ㄙㄊㄨ ㄦ(ㄉ)",2,1],"conservation":["[ˏkɑnsɚˋveʃən]","ㄎㄚ(ㄣ) ㄙㄦ ㄈ*ㄟ ㄕ*ㄜ(ㄣ)",4],"biologist":["[baɪˋɑlədʒɪst]","ㄅㄞ ㄚ ㄌㄜ ㄓ*ㄧ*(ㄙ)(ㄊ)",4,1],"musical instrument":["[ˋmjuzɪkḷ ˋɪnstrəmənt]","ㄇㄧㄡ ㄗ*ㄧ* ㄎㄜ(ㄌ) ／ ㄧ*(ㄣ) ㄙㄊㄖㄜ ㄇㄜ(ㄣ)(ㄊ)",6],"string instrument":["[strɪŋ ˋɪnstrəmənt]","ㄙㄊㄖㄧ*(ㄥ) ／ ㄧ*(ㄣ) ㄙㄊㄖㄜ ㄇㄜ(ㄣ)(ㄊ)",4],"pluck the strings":["[plʌk ðə strɪŋz]","ㄆㄌㄜ(ㄎ) ／ ㄗ*ㄜ ／ ㄙㄊㄖㄧ*(ㄥ)(ㄗ*)",3],"wind instrument":["[wɪnd ˋɪnstrəmənt]","ㄨㄧ*(ㄣ)(ㄉ) ／ ㄧ*(ㄣ) ㄙㄊㄖㄜ ㄇㄜ(ㄣ)(ㄊ)",4],"percussion instrument":["[pɚˋkʌʃən ˋɪnstrəmənt]","ㄆㄦ ㄎㄜ ㄕ*ㄜ(ㄣ) ／ ㄧ*(ㄣ) ㄙㄊㄖㄜ ㄇㄜ(ㄣ)(ㄊ)",6],"note":["[not]","ㄋㄡ(ㄊ)",1],"chord":["[kɔrd]","ㄎㄛㄦ(ㄉ)",1],"melody":["[ˋmɛlədɪ]","ㄇㄝ ㄌㄜ ㄉㄧ*",3],"thump":["[θʌmp]","ㄙ*ㄜ(ㄇ)(ㄆ)",1],"beat":["[bit]","ㄅㄧ(ㄊ)",1],"violin":["[vaɪəˋlɪn]","ㄈ*ㄞ ㄜ ㄌㄧ*(ㄣ)",3,1],"piano":["[pɪˋæno]","ㄆㄧ* ㄝ* ㄋㄡ",3,1],"band":["[bænd]","ㄅㄝ*(ㄣ)(ㄉ)",1],"perform":["[pɚˋfɔrm]","ㄆㄦ ㄈㄛㄦ(ㄇ)",2],"concert":["[ˋkɑnsɚt]","ㄎㄚ(ㄣ) ㄙㄦ(ㄊ)",2],"lead singer":["[lid ˋsɪŋɚ]","ㄌㄧ(ㄉ) ／ ㄙㄧ*(ㄥ) ㄦ",3],"ever":["[ˋɛvɚ]","ㄝ ㄈ*ㄦ",2],"opera":["[ˋɑprə]","ㄚ ㄆㄖㄜ",2],"Chinese opera":["[tʃaɪˋniz ˋɑprə]","ㄔ*ㄞ ㄋㄧ(ㄗ*) ／ ㄚ ㄆㄖㄜ",4],"in public":["[ɪn ˋpʌblɪk]","ㄧ*(ㄣ) ／ ㄆㄜ ㄅㄌㄧ*(ㄎ)",3],"hip-hop":["[ˋhɪpˏhɑp]","ㄏㄧ*(ㄆ) ㄏㄚ(ㄆ)",2],"classical":["[ˋklæsɪkḷ]","ㄎㄌㄝ* ㄙㄧ* ㄎㄜ(ㄌ)",3],"pop":["[pɑp]","ㄆㄚ(ㄆ)",1],"rock":["[rɑk]","ㄖㄚ(ㄎ)",1],"orchestra":["[ˋɔrkəstrə]","ㄛㄦ ㄎㄜ ㄙㄊㄖㄜ",3],"include":["[ˏɪnˋklud]","ㄧ*(ㄣ) ㄎㄌㄨ(ㄉ)",2],"cello":["[ˋtʃɛlo]","ㄔ*ㄝ ㄌㄡ",2],"musician":["[mjuˋzɪʃən]","ㄇㄧㄡ ㄗ*ㄧ* ㄕ*ㄜ(ㄣ)",3],"bow":["[bo]","ㄅㄡ",1],"stretch":["[strɛtʃ]","ㄙㄊㄖㄝ(ㄔ*)",1],"piano keys":["[pɪˋæno kiz]","ㄆㄧ* ㄝ* ㄋㄡ ／ ㄎㄧ(ㄗ*)",4,1],"hammer":["[ˋhæmɚ]","ㄏㄝ* ㄇㄦ",2],"compose":["[kəmˋpoz]","ㄎㄜ(ㄇ) ㄆㄡ(ㄗ*)",2],"composer":["[kəmˋpozɚ]","ㄎㄜ(ㄇ) ㄆㄡ ㄗ*ㄦ",3],"record the music":["[rɪˋkɔrd ðə ˋmjuzɪk]","ㄖㄧ* ㄎㄛㄦ(ㄉ) ／ ㄗ*ㄜ ／ ㄇㄧㄡ ㄗ*ㄧ*(ㄎ)",5],"technology":["[tɛkˋnɑlədʒɪ]","ㄊㄝ(ㄎ) ㄋㄚ ㄌㄜ ㄓ*ㄧ*",4],"electronically":["[ɪˏlɛkˋtrɑnɪkəlɪ]","ㄧ* ㄌㄝ(ㄎ) ㄊㄖㄚ ㄋㄧ* ㄎㄜ ㄌㄧ*",6],"inspire":["[ˏɪnˋspaɪr]","ㄧ*(ㄣ) ㄙㄆㄞㄦ",2],"positive":["[ˋpɑzətɪv]","ㄆㄚ ㄗ*ㄜ ㄊㄧ*(ㄈ*)",3],"awardee":["[əˏwɔrˋdi]","ㄜ ㄨㄛㄦ ㄉㄧ",3],"the Milky Way":["[ðə ˋmɪlkɪ we]","ㄗ*ㄜ ／ ㄇㄧ*(ㄌ) ㄎㄧ* ／ ㄨㄟ",4],"planet":["[ˋplænət]","ㄆㄌㄝ* ㄋㄜ(ㄊ)",2],"orbit":["[ˋɔrbət]","ㄛㄦ ㄅㄜ(ㄊ)",2],"make up":["[mek ʌp]","ㄇㄟ(ㄎ) ／ ㄜ(ㄆ)",2],"solar system":["[ˋsolɚ ˋsɪstəm]","ㄙㄡ ㄌㄦ ／ ㄙㄧ* ㄙㄊㄜ(ㄇ)",4],"atmosphere":["[ˋætməˏsfɪr]","ㄝ*(ㄊ) ㄇㄜ ㄙㄈㄧ*ㄦ",3],"oxygen":["[ˋɑksədʒən]","ㄚ(ㄎ) ㄙㄜ ㄓ*ㄜ(ㄣ)",3],"galaxy":["[ˋgæləksɪ]","ㄍㄝ* ㄌㄜ(ㄎ) ㄙㄧ*",3],"billion":["[ˋbɪljən]","ㄅㄧ*(ㄌ) ㄧㄜ(ㄣ)",2],"in the universe":["[ɪn ðə ˋjunəˏvɝs]","ㄧ*(ㄣ) ／ ㄗ*ㄜ ／ ㄧㄡ ㄋㄜ ㄈ*ㄦ(ㄙ)",5],"too many to count":["[tu ˋmɛnɪ tə kaʊnt]","ㄊㄨ ／ ㄇㄝ ㄋㄧ* ／ ㄊㄜ ／ ㄎㄠ(ㄣ)(ㄊ)",5],"comet":["[ˋkɑmət]","ㄎㄚ ㄇㄜ(ㄊ)",2],"journey":["[ˋdʒɝnɪ]","ㄓ*ㄦ ㄋㄧ*",2],"data":["[ˋdetə]","ㄉㄟ ㄊㄜ",2],"appear":["[əˋpɪr]","ㄜ ㄆㄧ*ㄦ",2],"space":["[spes]","ㄙㄆㄟ(ㄙ)",1],"think of":["[θɪŋk əv]","ㄙ*ㄧ*(ㄥ)(ㄎ) ／ ㄜ(ㄈ*)",2],"extraterrestrial":["[ˏɛkstrətəˋrɛstrɪəl]","ㄝ(ㄎ) ㄙㄊㄖㄜ ㄊㄜ ㄖㄝ ㄙㄊㄖㄧ* ㄜ(ㄌ)",6,1],"debate":["[dəˋbet]","ㄉㄜ ㄅㄟ(ㄊ)",2],"beyond":["[bɪˋɑnd]","ㄅㄧ* ㄚ(ㄣ)(ㄉ)",2,1],"texture":["[ˋtɛkstʃɚ]","ㄊㄝ(ㄎ)(ㄙ) ㄔ*ㄦ",2],"launch":["[lɔntʃ]","ㄌㄛ(ㄣ)(ㄔ*)",1],"head toward":["[hɛd təˋwɔrd]","ㄏㄝ(ㄉ) ／ ㄊㄜ ㄨㄛㄦ(ㄉ)",3],"Mars":["[mɑrz]","ㄇㄚㄦ(ㄗ*)",1],"may":["[me]","ㄇㄟ",1],"might":["[maɪt]","ㄇㄞ(ㄊ)",1],"simple":["[ˋsɪmpḷ]","ㄙㄧ*(ㄇ) ㄆㄜ(ㄌ)",2],"distant":["[ˋdɪstənt]","ㄉㄧ* ㄙㄊㄜ(ㄣ)(ㄊ)",2],"rocket":["[ˋrɑkət]","ㄖㄚ ㄎㄜ(ㄊ)",2],"spacecraft":["[ˋspeˏskræft]","ㄙㄆㄟ ㄙㄎㄖㄝ*(ㄈ)(ㄊ)",2],"astronaut":["[ˋæstrəˏnɑt]","ㄝ* ㄙㄊㄖㄜ ㄋㄚ(ㄊ)",3],"space station":["[spes ˋsteʃən]","ㄙㄆㄟ(ㄙ) ／ ㄙㄊㄟ ㄕ*ㄜ(ㄣ)",3],"rover":["[ˋrovɚ]","ㄖㄡ ㄈ*ㄦ",2],"search for":["[sɝtʃ fɚ]","ㄙㄦ(ㄔ*) ／ ㄈㄦ",2],"communicate with":["[kəˋmjunəˏket wɪð]","ㄎㄜ ㄇㄧㄡ ㄋㄜ ㄎㄟ(ㄊ) ／ ㄨㄧ*(ㄗ*)",5],"perform experiments":["[pɚˋfɔrm ɪkˋspɛrəmənts]","ㄆㄦ ㄈㄛㄦ(ㄇ) ／ ㄧ*(ㄎ) ㄙㄆㄝ ㄖㄜ ㄇㄜ(ㄣ)(ㄊ)(ㄙ)",6],"documentary":["[ˏdɑkjəˋmɛntərɪ]","ㄉㄚ ㄎㄧㄜ ㄇㄝ(ㄣ) ㄊㄜ ㄖㄧ*",5,1],"everyone":["[ˋɛvrɪˏwʌn]","ㄝ(ㄈ*) ㄖㄧ* ㄨㄜ(ㄣ)",3],"someone":["[ˋsʌmˏwʌn]","ㄙㄜ(ㄇ) ㄨㄜ(ㄣ)",2],"anyone":["[ˋɛnɪˏwʌn]","ㄝ ㄋㄧ* ㄨㄜ(ㄣ)",3],"no one":["[no wʌn]","ㄋㄡ ／ ㄨㄜ(ㄣ)",2],"everybody":["[ˋɛvrɪˏbɑdɪ]","ㄝ(ㄈ*) ㄖㄧ* ㄅㄚ ㄉㄧ*",4],"somebody":["[ˋsʌmˏbɑdɪ]","ㄙㄜ(ㄇ) ㄅㄚ ㄉㄧ*",3],"anybody":["[ˋɛnɪbədɪ]","ㄝ ㄋㄧ* ㄅㄜ ㄉㄧ*",4],"nobody":["[ˋnoˏbɑdɪ]","ㄋㄡ ㄅㄚ ㄉㄧ*",3],"everything":["[ˋɛvrɪˏθɪŋ]","ㄝ(ㄈ*) ㄖㄧ* ㄙ*ㄧ*(ㄥ)",3],"something":["[ˋsʌmθɪŋ]","ㄙㄜ(ㄇ) ㄙ*ㄧ*(ㄥ)",2],"anything":["[ˋɛnɪˏθɪŋ]","ㄝ ㄋㄧ* ㄙ*ㄧ*(ㄥ)",3],"nothing":["[ˋnʌθɪŋ]","ㄋㄜ ㄙ*ㄧ*(ㄥ)",2],"everywhere":["[ˋɛvrɪˏwɛr]","ㄝ(ㄈ*) ㄖㄧ* ㄨㄝㄦ",3],"somewhere":["[ˋsʌmˏwɛr]","ㄙㄜ(ㄇ) ㄨㄝㄦ",2],"anywhere":["[ˋɛnɪˏwɛr]","ㄝ ㄋㄧ* ㄨㄝㄦ",3],"nowhere":["[ˋnoˏwɛr]","ㄋㄡ ㄨㄝㄦ",2],"opinion":["[əˋpɪnjən]","ㄜ ㄆㄧ* ㄋㄧㄜ(ㄣ)",3],"extremely":["[ɛkˋstrimlɪ]","ㄝ(ㄎ) ㄙㄊㄖㄧ(ㄇ) ㄌㄧ*",3],"telescope":["[ˋtɛləˏskop]","ㄊㄝ ㄌㄜ ㄙㄎㄡ(ㄆ)",3],"signal":["[ˋsɪgnḷ]","ㄙㄧ*(ㄍ) ㄋㄜ(ㄌ)",2],"reach":["[ritʃ]","ㄖㄧ(ㄔ*)",1],"satellite dishes":["[ˋsætəˏlaɪt ˋdɪʃəz]","ㄙㄝ* ㄊㄜ ㄌㄞ(ㄊ) ／ ㄉㄧ* ㄕ*ㄜ(ㄗ*)",5],"Jupiter":["[ˋdʒupətɚ]","ㄓ*ㄨ ㄆㄜ ㄊㄦ",3],"distance":["[ˋdɪstəns]","ㄉㄧ* ㄙㄊㄜ(ㄣ)(ㄙ)",2],"light year":["[laɪt jɪr]","ㄌㄞ(ㄊ) ／ ㄧㄧ*ㄦ",2],"North Pole Star":["[nɔrθ pol stɑr]","ㄋㄛㄦ(ㄙ*) ／ ㄆㄡ(ㄌ) ／ ㄙㄊㄚㄦ",3],"persuasive":["[pɚˋswesɪv]","ㄆㄦ ㄙㄨㄟ ㄙㄧ*(ㄈ*)",3],"space exploration":["[spes ˏɛkspləˋreʃən]","ㄙㄆㄟ(ㄙ) ／ ㄝ(ㄎ) ㄙㄆㄌㄜ ㄖㄟ ㄕ*ㄜ(ㄣ)",5,1],"expert":["[ˋɛkspɚt]","ㄝ(ㄎ) ㄙㄆㄦ(ㄊ)",2],"planetary scientist":["[ˋplænəˏtɛrɪ ˋsaɪəntɪst]","ㄆㄌㄝ* ㄋㄜ ㄊㄝ ㄖㄧ* ／ ㄙㄞ ㄜ(ㄣ) ㄊㄧ*(ㄙ)(ㄊ)",7,1],"astrobiologist":["[ˏæstrobaɪˋɑlədʒɪst]","ㄝ* ㄙㄊㄖㄡ ㄅㄞ ㄚ ㄌㄜ ㄓ*ㄧ*(ㄙ)(ㄊ)",6,1],"be proud of":["[bi praʊd əv]","ㄅㄧ ／ ㄆㄖㄠ(ㄉ) ／ ㄜ(ㄈ*)",3],"culture":["[ˋkʌltʃɚ]","ㄎㄜ(ㄌ) ㄔ*ㄦ",2],"language":["[ˋlæŋgwədʒ]","ㄌㄝ*(ㄥ) ㄍㄨㄜ(ㄓ*)",2],"art":["[ɑrt]","ㄚㄦ(ㄊ)",1],"tradition":["[trəˋdɪʃən]","ㄊㄖㄜ ㄉㄧ* ㄕ*ㄜ(ㄣ)",3],"share":["[ʃɛr]","ㄕ*ㄝㄦ",1],"dragon boat":["[ˋdrægən bot]","ㄉㄖㄝ* ㄍㄜ(ㄣ) ／ ㄅㄡ(ㄊ)",3],"racer":["[ˋresɚ]","ㄖㄟ ㄙㄦ",2],"cooperate":["[koˋɑpəˏret]","ㄎㄡ ㄚ ㄆㄜ ㄖㄟ(ㄊ)",4,1],"storytelling":["[ˋstɔrɪˏtɛlɪŋ]","ㄙㄊㄛ ㄖㄧ* ㄊㄝ ㄌㄧ*(ㄥ)",4],"pass down":["[pæs daʊn]","ㄆㄝ*(ㄙ) ／ ㄉㄠ(ㄣ)",2],"generation":["[ˏdʒɛnəˋreʃən]","ㄓ*ㄝ ㄋㄜ ㄖㄟ ㄕ*ㄜ(ㄣ)",4,1],"local":["[ˋlokḷ]","ㄌㄡ ㄎㄜ(ㄌ)",2],"clay":["[kle]","ㄎㄌㄟ",1],"hold on to":["[hold ɑn tə]","ㄏㄡ(ㄌ)(ㄉ) ／ ㄚ(ㄣ) ／ ㄊㄜ",3],"weave":["[wiv]","ㄨㄧ(ㄈ*)",1],"weaving":["[ˋwivɪŋ]","ㄨㄧ ㄈ*ㄧ*(ㄥ)",2],"tourist":["[ˋtʊrəst]","ㄊㄨ* ㄖㄜ(ㄙ)(ㄊ)",2],"future":["[ˋfjutʃɚ]","ㄈㄧㄡ ㄔ*ㄦ",2],"community":["[kəˋmjunətɪ]","ㄎㄜ ㄇㄧㄡ ㄋㄜ ㄊㄧ*",4],"It's up to you":["[ɪts ʌp tə ju]","ㄧ*(ㄊ)(ㄙ) ／ ㄜ(ㄆ) ／ ㄊㄜ ／ ㄧㄡ",4],"pride":["[praɪd]","ㄆㄖㄞ(ㄉ)",1],"sew":["[so]","ㄙㄡ",1],"sculpt":["[skʌlpt]","ㄙㄎㄜ(ㄌ)(ㄆ)(ㄊ)",1],"ceremonial":["[ˏsɛrəˋmonɪəl]","ㄙㄝ ㄖㄜ ㄇㄡ ㄋㄧ* ㄜ(ㄌ)",5,1],"handcrafted":["[ˋhændˏkræftɪd]","ㄏㄝ*(ㄣ)(ㄉ) ㄎㄖㄝ*(ㄈ) ㄊㄧ*(ㄉ)",3],"sculpture":["[ˋskʌlptʃɚ]","ㄙㄎㄜ(ㄌ)(ㄆ) ㄔ*ㄦ",2],"embroidery":["[ɛmˋbrɔɪdərɪ]","ㄝ(ㄇ) ㄅㄖㄛㄧ ㄉㄜ ㄖㄧ*",4,1],"pottery":["[ˋpɑtərɪ]","ㄆㄚ ㄊㄜ ㄖㄧ*",3,1],"jewelry making":["[ˋdʒuəlrɪ ˋmekɪŋ]","ㄓ*ㄨ ㄜ(ㄌ) ㄖㄧ* ／ ㄇㄟ ㄎㄧ*(ㄥ)",5,1],"a work of art":["[ə wɝk əv ɑrt]","ㄜ ／ ㄨㄦ(ㄎ) ／ ㄜ(ㄈ*) ／ ㄚㄦ(ㄊ)",4],"decorative":["[ˋdɛkrətɪv]","ㄉㄝ ㄎㄖㄜ ㄊㄧ*(ㄈ*)",3],"material":["[məˋtɪrɪəl]","ㄇㄜ ㄊㄧ* ㄖㄧ* ㄜ(ㄌ)",4,1],"bracelet":["[ˋbreslət]","ㄅㄖㄟ ㄙㄌㄜ(ㄊ)",2],"embroider":["[ɪmˋbrɔɪdɚ]","ㄧ*(ㄇ) ㄅㄖㄛㄧ ㄉㄦ",3],"mariachi":["[ˏmɑrɪˋɑtʃɪ]","ㄇㄚ ㄖㄧ* ㄚ ㄔ*ㄧ*",4,1],"classical guitar":["[ˋklæsɪkḷ gɪˋtɑr]","ㄎㄌㄝ* ㄙㄧ* ㄎㄜ(ㄌ) ／ ㄍㄧ* ㄊㄚㄦ",5],"romantic":["[roˋmæntɪk]","ㄖㄡ ㄇㄝ*(ㄣ) ㄊㄧ*(ㄎ)",3],"sombrero":["[sɑmˋbrɛro]","ㄙㄚ(ㄇ) ㄅㄖㄝ ㄖㄡ",3],"wedding":["[ˋwɛdɪŋ]","ㄨㄝ ㄉㄧ*(ㄥ)",2],"spread":["[sprɛd]","ㄙㄆㄖㄝ(ㄉ)",1],"version":["[ˋvɝʒən]","ㄈ*ㄦ ㄖㄜ(ㄣ)",2],"fast forward to":["[fæst ˋfɔrwɚd tə]","ㄈㄝ*(ㄙ)(ㄊ) ／ ㄈㄛㄦ ㄨㄦ(ㄉ) ／ ㄊㄜ",4],"steep":["[stip]","ㄙㄊㄧ(ㄆ)",1],"llama":["[ˋlɑmə]","ㄌㄚ ㄇㄜ",2],"the ruins":["[ðə ˋruənz]","ㄗ*ㄜ ／ ㄖㄨ ㄜ(ㄣ)(ㄗ*)",3,1],"architect":["[ˋɑrkəˏtɛkt]","ㄚㄦ ㄎㄜ ㄊㄝ(ㄎ)(ㄊ)",3],"incredibly":["[ˏɪnˋkrɛdəblɪ]","ㄧ*(ㄣ) ㄎㄖㄝ ㄉㄜ ㄅㄌㄧ*",4],"fabulous":["[ˋfæbjələs]","ㄈㄝ* ㄅㄧㄜ ㄌㄜ(ㄙ)",3],"thrive":["[θraɪv]","ㄙ*ㄖㄞ(ㄈ*)",1],"rotting meat":["[ˋrɑtɪŋ mit]","ㄖㄚ ㄊㄧ*(ㄥ) ／ ㄇㄧ(ㄊ)",3],"attract":["[əˋtrækt]","ㄜ ㄊㄖㄝ*(ㄎ)(ㄊ)",2],"leaf":["[lif]","ㄌㄧ(ㄈ)",1],"behavior":["[bɪˋhevjɚ]","ㄅㄧ* ㄏㄟ ㄈ*ㄧㄦ",3],"light":["[laɪt]","ㄌㄞ(ㄊ)",1],"nutrient":["[ˋnutrɪənt]","ㄋㄨ ㄊㄖㄧ* ㄜ(ㄣ)(ㄊ)",3,1],"root":["[rut]","ㄖㄨ(ㄊ)",1],"absorb":["[əbˋzɔrb]","ㄜ(ㄅ) ㄗ*ㄛㄦ(ㄅ)",2],"ground":["[graʊnd]","ㄍㄖㄠ(ㄣ)(ㄉ)",1],"tiny creatures":["[ˋtaɪnɪ ˋkritʃɚz]","ㄊㄞ ㄋㄧ* ／ ㄎㄖㄧ ㄔ*ㄦ(ㄗ*)",4],"bacteria":["[bækˋtɪrɪə]","ㄅㄝ*(ㄎ) ㄊㄧ* ㄖㄧ* ㄜ",4,1],"adapt":["[əˋdæpt]","ㄜ ㄉㄝ*(ㄆ)(ㄊ)",2],"survival":["[sɚˋvaɪvḷ]","ㄙㄦ ㄈ*ㄞ ㄈ*ㄜ(ㄌ)",3],"strategy":["[ˋstrætədʒɪ]","ㄙㄊㄖㄝ* ㄊㄜ ㄓ*ㄧ*",3],"pitcher plant":["[ˋpɪtʃɚ plænt]","ㄆㄧ* ㄔ*ㄦ ／ ㄆㄌㄝ*(ㄣ)(ㄊ)",3],"stinky lily":["[ˋstɪŋkɪ ˋlɪlɪ]","ㄙㄊㄧ*(ㄥ) ㄎㄧ* ／ ㄌㄧ* ㄌㄧ*",4],"stink":["[stɪŋk]","ㄙㄊㄧ*(ㄥ)(ㄎ)",1],"pollen":["[ˋpɑlən]","ㄆㄚ ㄌㄜ(ㄣ)",2],"Venus flytrap":["[ˋvinəs ˋflaɪˏtræp]","ㄈ*ㄧ ㄋㄜ(ㄙ) ／ ㄈㄌㄞ ㄊㄖㄝ*(ㄆ)",4],"stem":["[stɛm]","ㄙㄊㄝ(ㄇ)",1],"odor":["[ˋodɚ]","ㄡ ㄉㄦ",2],"trap":["[træp]","ㄊㄖㄝ*(ㄆ)",1],"digest":["[daɪˋdʒɛst]","ㄉㄞ ㄓ*ㄝ(ㄙ)(ㄊ)",2],"design":["[dɪˋzaɪn]","ㄉㄧ* ㄗ*ㄞ(ㄣ)",2],"carry":["[ˋkærɪ]","ㄎㄝ* ㄖㄧ*",2],"discover":["[dɪˋskʌvɚ]","ㄉㄧ* ㄙㄎㄜ ㄈ*ㄦ",3],"locate":["[ˋloˏket]","ㄌㄡ ㄎㄟ(ㄊ)",2],"dragon blood tree":["[ˋdrægən blʌd tri]","ㄉㄖㄝ* ㄍㄜ(ㄣ) ／ ㄅㄌㄜ(ㄉ) ／ ㄊㄖㄧ",4],"desert rose":["[ˋdɛzɚt roz]","ㄉㄝ ㄗ*ㄦ(ㄊ) ／ ㄖㄡ(ㄗ*)",3],"petal":["[ˋpɛtḷ]","ㄆㄝ ㄊㄜ(ㄌ)",2],"daisy":["[ˋdezɪ]","ㄉㄟ ㄗ*ㄧ*",2],"vine":["[vaɪn]","ㄈ*ㄞ(ㄣ)",1],"thorn":["[θɔrn]","ㄙ*ㄛㄦ(ㄣ)",1],"rose":["[roz]","ㄖㄡ(ㄗ*)",1],"outer":["[ˋaʊtɚ]","ㄠ ㄊㄦ",2],"sharp":["[ʃɑrp]","ㄕ*ㄚㄦ(ㄆ)",1],"stiff":["[stɪf]","ㄙㄊㄧ*(ㄈ)",1],"blister":["[ˋblɪstɚ]","ㄅㄌㄧ* ㄙㄊㄦ",2],"weigh":["[we]","ㄨㄟ",1],"bloom":["[blum]","ㄅㄌㄨ(ㄇ)",1],"extinct":["[ɪkˋstɪŋkt]","ㄧ*(ㄎ) ㄙㄊㄧ*(ㄥ)(ㄎ)(ㄊ)",2],"sensitive":["[ˋsɛnsətɪv]","ㄙㄝ(ㄣ) ㄙㄜ ㄊㄧ*(ㄈ*)",3],"value":["[ˋvælju]","ㄈ*ㄝ*(ㄌ) ㄧㄡ",2],"ecofriendly":["[ˏikoˋfrɛndlɪ]","ㄧ ㄎㄡ ㄈㄖㄝ(ㄣ)(ㄉ) ㄌㄧ*",4],"ethnobotanist":["[ˏɛθnoˋbɑtənɪst]","ㄝ(ㄙ*) ㄋㄡ ㄅㄚ ㄊㄜ ㄋㄧ*(ㄙ)(ㄊ)",5],"botanist":["[ˋbɑtənɪst]","ㄅㄚ ㄊㄜ ㄋㄧ*(ㄙ)(ㄊ)",3],"interior":["[ˏɪnˋtɪrɪɚ]","ㄧ*(ㄣ) ㄊㄧ* ㄖㄧ* ㄦ",4,1],"control room":["[kənˋtrol rum]","ㄎㄜ(ㄣ) ㄊㄖㄡ(ㄌ) ／ ㄖㄨ(ㄇ)",3],"ignore":["[ˏɪgˋnɔr]","ㄧ*(ㄍ) ㄋㄛㄦ",2],"suddenly":["[ˋsʌdənlɪ]","ㄙㄜ ㄉㄜ(ㄣ) ㄌㄧ*",3],"high-pitched":["[ˋhaɪˏpɪtʃt]","ㄏㄞ ㄆㄧ*(ㄔ*)(ㄊ)",2],"irritated":["[ˋɪrəˏtetəd]","ㄧ* ㄖㄜ ㄊㄟ ㄊㄜ(ㄉ)",4],"upset":["[əpˋsɛt]","ㄜ(ㄆ) ㄙㄝ(ㄊ)",2],"examine":["[ɪgˋzæmɪn]","ㄧ*(ㄍ) ㄗ*ㄝ* ㄇㄧ*(ㄣ)",3],"sample":["[ˋsæmpḷ]","ㄙㄝ*(ㄇ) ㄆㄜ(ㄌ)",2],"automatic":["[ˏɔtəˋmætɪk]","ㄛ ㄊㄜ ㄇㄝ* ㄊㄧ*(ㄎ)",4],"explode":["[ɪkˋsplod]","ㄧ*(ㄎ) ㄙㄆㄌㄡ(ㄉ)",2],"aggressive":["[əˋgrɛsɪv]","ㄜ ㄍㄖㄝ ㄙㄧ*(ㄈ*)",3],"Earth":["[ɝθ]","ㄦ(ㄙ*)",1],"calm":["[kɑm]","ㄎㄚ(ㄇ)",1],"deep":["[dip]","ㄉㄧ(ㄆ)",1],"crust":["[krʌst]","ㄎㄖㄜ(ㄙ)(ㄊ)",1],"melt":["[mɛlt]","ㄇㄝ(ㄌ)(ㄊ)",1],"magma":["[ˋmægmə]","ㄇㄝ*(ㄍ) ㄇㄜ",2],"crack":["[kræk]","ㄎㄖㄝ*(ㄎ)",1],"surface":["[ˋsɝfəs]","ㄙㄦ ㄈㄜ(ㄙ)",2],"create":["[krɪˋet]","ㄎㄖㄧ* ㄟ(ㄊ)",2,1],"volcano":["[vɑlˋkeno]","ㄈ*ㄚ(ㄌ) ㄎㄟ ㄋㄡ",3],"erupt":["[ɪˋrʌpt]","ㄧ* ㄖㄜ(ㄆ)(ㄊ)",2],"lava":["[ˋlɑvə]","ㄌㄚ ㄈ*ㄜ",2],"heat":["[hit]","ㄏㄧ(ㄊ)",1],"blast":["[blæst]","ㄅㄌㄝ*(ㄙ)(ㄊ)",1],"eruption":["[ˏiˋrʌpʃən]","ㄧ ㄖㄜ(ㄆ) ㄕ*ㄜ(ㄣ)",3],"steam":["[stim]","ㄙㄊㄧ(ㄇ)",1],"inside":["[ˏɪnˋsaɪd]","ㄧ*(ㄣ) ㄙㄞ(ㄉ)",2],"gas":["[gæs]","ㄍㄝ*(ㄙ)",1],"ash":["[æʃ]","ㄝ*(ㄕ*)",1],"cover":["[ˋkʌvɚ]","ㄎㄜ ㄈ*ㄦ",2],"layer":["[ˋleɚ]","ㄌㄟ ㄦ",2,1],"mantle":["[ˋmæntḷ]","ㄇㄝ*(ㄣ) ㄊㄜ(ㄌ)",2],"outer core":["[ˋaʊtɚ kɔr]","ㄠ ㄊㄦ ／ ㄎㄛㄦ",3],"inner core":["[ˋɪnɚ kɔr]","ㄧ* ㄋㄦ ／ ㄎㄛㄦ",3],"century":["[ˋsɛntʃərɪ]","ㄙㄝ(ㄣ) ㄔ*ㄜ ㄖㄧ*",3,1],"dormant":["[ˋdɔrmənt]","ㄉㄛㄦ ㄇㄜ(ㄣ)(ㄊ)",2],"cone":["[kon]","ㄎㄡ(ㄣ)",1],"active":["[ˋæktɪv]","ㄝ*(ㄎ) ㄊㄧ*(ㄈ*)",2],"crater":["[ˋkretɚ]","ㄎㄖㄟ ㄊㄦ",2],"because of":["[bɪˋkɔz əv]","ㄅㄧ* ㄎㄛ(ㄗ*) ／ ㄜ(ㄈ*)",3],"slope":["[slop]","ㄙㄌㄡ(ㄆ)",1],"farming":["[ˋfɑrmɪŋ]","ㄈㄚㄦ ㄇㄧ*(ㄥ)",2],"destroy":["[dɪˋstrɔɪ]","ㄉㄧ* ㄙㄊㄖㄛㄧ",2],"explosives":["[ɪkˋsplosɪvz]","ㄧ*(ㄎ) ㄙㄆㄌㄡ ㄙㄧ*(ㄈ*)(ㄗ*)",3],"destruction":["[dɪˋstrʌkʃən]","ㄉㄧ* ㄙㄊㄖㄜ(ㄎ) ㄕ*ㄜ(ㄣ)",3],"evacuation":["[ɪˏvækjəˋweʃən]","ㄧ* ㄈ*ㄝ* ㄎㄧㄜ ㄨㄟ ㄕ*ㄜ(ㄣ)",5],"sudden":["[ˋsʌdṇ]","ㄙㄜ ㄉㄜ(ㄣ)",2],"magma chamber":["[ˋmægmə ˋtʃembɚ]","ㄇㄝ*(ㄍ) ㄇㄜ ／ ㄔ*ㄟ(ㄇ) ㄅㄦ",4],"disaster":["[dɪˋzæstɚ]","ㄉㄧ* ㄗ*ㄝ* ㄙㄊㄦ",3],"crisis mapping":["[ˋkraɪsəs ˋmæpɪŋ]","ㄎㄖㄞ ㄙㄜ(ㄙ) ／ ㄇㄝ* ㄆㄧ*(ㄥ)",4],"pinpoint":["[ˋpɪnˏpɔɪnt]","ㄆㄧ*(ㄣ) ㄆㄛㄧ(ㄣ)(ㄊ)",2],"urgent needs":["[ˋɝdʒənt nidz]","ㄦ ㄓ*ㄜ(ㄣ)(ㄊ) ／ ㄋㄧ(ㄉ)(ㄗ*)",3],"trash":["[træʃ]","ㄊㄖㄝ*(ㄕ*)",1],"be buried in":["[bi ˋbɛrɪd ɪn]","ㄅㄧ ／ ㄅㄝ ㄖㄧ*(ㄉ) ／ ㄧ*(ㄣ)",4],"landfill":["[ˋlændˏfɪl]","ㄌㄝ*(ㄣ)(ㄉ) ㄈㄧ*(ㄌ)",2],"choose":["[tʃuz]","ㄔ*ㄨ(ㄗ*)",1],"environment":["[ɪnˋvaɪrənmənt]","ㄧ*(ㄣ) ㄈ*ㄞ ㄖㄜ(ㄣ) ㄇㄜ(ㄣ)(ㄊ)",4],"a way of life":["[ə we əv laɪf]","ㄜ ／ ㄨㄟ ／ ㄜ(ㄈ*) ／ ㄌㄞ(ㄈ)",4],"conserve":["[kənˋsɝv]","ㄎㄜ(ㄣ) ㄙㄦ(ㄈ*)",2],"throw away":["[θro əˋwe]","ㄙ*ㄖㄡ ／ ㄜ ㄨㄟ",3],"energy-efficient":["[ˋɛnɚdʒɪɪˏfɪʃənt]","ㄝ ㄋㄦ ㄓ*ㄧ* ㄧ* ㄈㄧ* ㄕ*ㄜ(ㄣ)(ㄊ)",6,1],"choice":["[tʃɔɪs]","ㄔ*ㄛㄧ(ㄙ)",1],"recycle":["[rɪˋsaɪkḷ]","ㄖㄧ* ㄙㄞ ㄎㄜ(ㄌ)",3],"reduce":["[rəˋdus]","ㄖㄜ ㄉㄨ(ㄙ)",2],"reuse":["[rɪˋjus]","ㄖㄧ* ㄧㄡ(ㄙ)",2],"man-made":["[ˋmænˏmed]","ㄇㄝ*(ㄣ) ㄇㄟ(ㄉ)",2],"natural":["[ˋnætʃərəl]","ㄋㄝ* ㄔ*ㄜ ㄖㄜ(ㄌ)",3,1],"renewable":["[rɪˋnuəbḷ]","ㄖㄧ* ㄋㄨ ㄜ ㄅㄜ(ㄌ)",4,1],"build":["[bɪld]","ㄅㄧ*(ㄌ)(ㄉ)",1],"possibilities":["[ˏpɑsəˋbɪlətɪz]","ㄆㄚ ㄙㄜ ㄅㄧ* ㄌㄜ ㄊㄧ*(ㄗ*)",5],"endless":["[ˋɛndləs]","ㄝ(ㄣ)(ㄉ) ㄌㄜ(ㄙ)",2],"compost":["[ˋkɑmpost]","ㄎㄚ(ㄇ) ㄆㄡ(ㄙ)(ㄊ)",2],"container":["[kənˋtenɚ]","ㄎㄜ(ㄣ) ㄊㄟ ㄋㄦ",3],"natural dyes":["[ˋnætʃərəl daɪz]","ㄋㄝ* ㄔ*ㄜ ㄖㄜ(ㄌ) ／ ㄉㄞ(ㄗ*)",4,1],"fleece sweater":["[flis ˋswɛtɚ]","ㄈㄌㄧ(ㄙ) ／ ㄙㄨㄝ ㄊㄦ",3],"faucet":["[ˋfɔsət]","ㄈㄛ ㄙㄜ(ㄊ)",2],"leak":["[lik]","ㄌㄧ(ㄎ)",1],"chemical":["[ˋkɛməkḷ]","ㄎㄝ ㄇㄜ ㄎㄜ(ㄌ)",3],"cardboard":["[ˋkɑrdˏbɔrd]","ㄎㄚㄦ(ㄉ) ㄅㄛㄦ(ㄉ)",2],"metal":["[ˋmɛtḷ]","ㄇㄝ ㄊㄜ(ㄌ)",2],"tool":["[tul]","ㄊㄨ(ㄌ)",1],"found art":["[faʊnd ɑrt]","ㄈㄠ(ㄣ)(ㄉ) ／ ㄚㄦ(ㄊ)",2],"aluminum":["[əˋlumənəm]","ㄜ ㄌㄨ ㄇㄜ ㄋㄜ(ㄇ)",4],"plenty of":["[ˋplɛntɪ əv]","ㄆㄌㄝ(ㄣ) ㄊㄧ* ／ ㄜ(ㄈ*)",3],"rubber":["[ˋrʌbɚ]","ㄖㄜ ㄅㄦ",2],"electrical equipment":["[ɪˋlɛktrɪkḷ ɪˋkwɪpmənt]","ㄧ* ㄌㄝ(ㄎ) ㄊㄖㄧ* ㄎㄜ(ㄌ) ／ ㄧ* ㄎㄨㄧ*(ㄆ) ㄇㄜ(ㄣ)(ㄊ)",7],"rubber tire":["[ˋrʌbɚ ˋtaɪɚ]","ㄖㄜ ㄅㄦ ／ ㄊㄞ ㄦ",4,1],"realistic":["[ˏriəˋlɪstɪk]","ㄖㄧ ㄜ ㄌㄧ* ㄙㄊㄧ*(ㄎ)",4,1],"imaginary":["[ˏɪˋmædʒəˏnɛrɪ]","ㄧ* ㄇㄝ* ㄓ*ㄜ ㄋㄝ ㄖㄧ*",5],"express":["[ɪkˋsprɛs]","ㄧ*(ㄎ) ㄙㄆㄖㄝ(ㄙ)",2],"thought":["[θɔt]","ㄙ*ㄛ(ㄊ)",1],"be amazed at":["[bi əˋmezd ət]","ㄅㄧ ／ ㄜ ㄇㄟ(ㄗ*)(ㄉ) ／ ㄜ(ㄊ)",4],"appreciate":["[əˋpriʃɪˏet]","ㄜ ㄆㄖㄧ ㄕ*ㄧ* ㄟ(ㄊ)",4,1],"beauty":["[ˋbjutɪ]","ㄅㄧㄡ ㄊㄧ*",2],"humor":["[ˋhjumɚ]","ㄏㄧㄡ ㄇㄦ",2],"valuable":["[ˋvæljəbḷ]","ㄈ*ㄝ*(ㄌ) ㄧㄜ ㄅㄜ(ㄌ)",3],"food scraps":["[fud skræps]","ㄈㄨ(ㄉ) ／ ㄙㄎㄖㄝ*(ㄆ)(ㄙ)",2],"yard waste":["[jɑrd west]","ㄧㄚㄦ(ㄉ) ／ ㄨㄟ(ㄙ)(ㄊ)",2],"leather":["[ˋlɛðɚ]","ㄌㄝ ㄗ*ㄦ",2],"textile":["[ˋtɛkˏstaɪl]","ㄊㄝ(ㄎ) ㄙㄊㄞ(ㄌ)",2],"biography":["[baɪˋɑgrəfɪ]","ㄅㄞ ㄚ ㄍㄖㄜ ㄈㄧ*",4,1],"match":["[mætʃ]","ㄇㄝ*(ㄔ*)",1],"magazine":["[ˋmægəˏzin]","ㄇㄝ* ㄍㄜ ㄗ*ㄧ(ㄣ)",3],"exhibition":["[ˏɛksəˋbɪʃən]","ㄝ(ㄎ) ㄙㄜ ㄅㄧ* ㄕ*ㄜ(ㄣ)",4],"phone booth":["[fon buθ]","ㄈㄡ(ㄣ) ／ ㄅㄨ(ㄙ*)",2],"be made of":["[bi med əv]","ㄅㄧ ／ ㄇㄟ(ㄉ) ／ ㄜ(ㄈ*)",3],"coat hanger":["[kot ˋhæŋɚ]","ㄎㄡ(ㄊ) ／ ㄏㄝ*(ㄥ) ㄦ",3],"human footprint":["[ˋhjumən ˋfʊtˏprɪnt]","ㄏㄧㄡ ㄇㄜ(ㄣ) ／ ㄈㄨ*(ㄊ) ㄆㄖㄧ*(ㄣ)(ㄊ)",4],"critical":["[ˋkrɪtɪkḷ]","ㄎㄖㄧ* ㄊㄧ* ㄎㄜ(ㄌ)",3],"the public":["[ðə ˋpʌblɪk]","ㄗ*ㄜ ／ ㄆㄜ ㄅㄌㄧ*(ㄎ)",3],"eager":["[ˋigɚ]","ㄧ ㄍㄦ",2],"participate in":["[pɑrˋtɪsəˏpet ɪn]","ㄆㄚㄦ ㄊㄧ* ㄙㄜ ㄆㄟ(ㄊ) ／ ㄧ*(ㄣ)",5],"advocate":["[ˋædvəkət]","ㄝ*(ㄉ) ㄈ*ㄜ ㄎㄜ(ㄊ)",3],"nearby":["[ˋnɪrˋbaɪ]","ㄋㄧ*ㄦ ㄅㄞ",2],"camping":["[ˋkæmpɪŋ]","ㄎㄝ*(ㄇ) ㄆㄧ*(ㄥ)",2],"tent":["[tɛnt]","ㄊㄝ(ㄣ)(ㄊ)",1],"hike":["[haɪk]","ㄏㄞ(ㄎ)",1],"guide":["[gaɪd]","ㄍㄞ(ㄉ)",1],"go on a photo safari":["[go ɑn ə ˋfoˏto səˋfɑrɪ]","ㄍㄡ ／ ㄚ(ㄣ) ／ ㄜ ／ ㄈㄡ ㄊㄡ ／ ㄙㄜ ㄈㄚ ㄖㄧ*",8],"take pictures of":["[tek ˋpɪktʃɚz əv]","ㄊㄟ(ㄎ) ／ ㄆㄧ*(ㄎ) ㄔ*ㄦ(ㄗ*) ／ ㄜ(ㄈ*)",4],"wildlife":["[ˋwaɪldˏlaɪf]","ㄨㄞ(ㄌ)(ㄉ) ㄌㄞ(ㄈ)",2],"ruins":["[ˋruənz]","ㄖㄨ ㄜ(ㄣ)(ㄗ*)",2,1],"take a tour":["[tek ə tʊr]","ㄊㄟ(ㄎ) ／ ㄜ ／ ㄊㄨ*ㄦ",3],"ecotour":["[ˏikoˋtʊr]","ㄧ ㄎㄡ ㄊㄨ*ㄦ",3],"resort":["[rɪˋzɔrt]","ㄖㄧ* ㄗ*ㄛㄦ(ㄊ)",2],"relax":["[rɪˋlæks]","ㄖㄧ* ㄌㄝ*(ㄎ)(ㄙ)",2],"hotel":["[hoˋtɛl]","ㄏㄡ ㄊㄝ(ㄌ)",2],"beach":["[bitʃ]","ㄅㄧ(ㄔ*)",1],"put on sunscreen":["[pʊt ɑn sənˋskrin]","ㄆㄨ*(ㄊ) ／ ㄚ(ㄣ) ／ ㄙㄜ(ㄣ) ㄙㄎㄖㄧ(ㄣ)",4],"theme park":["[θim pɑrk]","ㄙ*ㄧ(ㄇ) ／ ㄆㄚㄦ(ㄎ)",2],"ticket":["[ˋtɪkət]","ㄊㄧ* ㄎㄜ(ㄊ)",2],"water park":["[ˋwɔtɚ pɑrk]","ㄨㄛ ㄊㄦ ／ ㄆㄚㄦ(ㄎ)",3],"be afraid of heights":["[bi əˋfred əv haɪts]","ㄅㄧ ／ ㄜ ㄈㄖㄟ(ㄉ) ／ ㄜ(ㄈ*) ／ ㄏㄞ(ㄊ)(ㄙ)",5],"comfort":["[ˋkʌmfɚt]","ㄎㄜ(ㄇ) ㄈㄦ(ㄊ)",2],"serve food":["[sɝv fud]","ㄙㄦ(ㄈ*) ／ ㄈㄨ(ㄉ)",2],"get tired of":["[gɛt ˋtaɪɚd əv]","ㄍㄝ(ㄊ) ／ ㄊㄞ ㄦ(ㄉ) ／ ㄜ(ㄈ*)",4,1],"rope":["[rop]","ㄖㄡ(ㄆ)",1],"bridge":["[brɪdʒ]","ㄅㄖㄧ*(ㄓ*)",1],"trail":["[trel]","ㄊㄖㄟ(ㄌ)",1],"be powered by":["[bi ˋpaʊɚd baɪ]","ㄅㄧ ／ ㄆㄠ ㄦ(ㄉ) ／ ㄅㄞ",4,1],"elevator":["[ˋɛləˏvetɚ]","ㄝ ㄌㄜ ㄈ*ㄟ ㄊㄦ",4],"bamboo":["[bæmˋbu]","ㄅㄝ*(ㄇ) ㄅㄨ",2],"in nature":["[ɪn ˋnetʃɚ]","ㄧ*(ㄣ) ／ ㄋㄟ ㄔ*ㄦ",3],"eco-adventure":["[ˋikoædˏvɛntʃɚ]","ㄧ ㄎㄡ ㄝ*(ㄉ) ㄈ*ㄝ(ㄣ) ㄔ*ㄦ",5,1],"get a sunburn":["[gɛt ə ˋsʌnˏbɝn]","ㄍㄝ(ㄊ) ／ ㄜ ／ ㄙㄜ(ㄣ) ㄅㄦ(ㄣ)",4],"wear sunscreen":["[wɛr sənˋskrin]","ㄨㄝㄦ ／ ㄙㄜ(ㄣ) ㄙㄎㄖㄧ(ㄣ)",3],"would rather":["[wʊd ˋræðɚ]","ㄨㄨ*(ㄉ) ／ ㄖㄝ* ㄗ*ㄦ",3],"than":["[ðæn]","ㄗ*ㄝ*(ㄣ)",1],"airport":["[ˋɛrˏpɔrt]","ㄝㄦ ㄆㄛㄦ(ㄊ)",2],"souvenir":["[ˏsuvəˋnɪr]","ㄙㄨ ㄈ*ㄜ ㄋㄧ*ㄦ",3],"passport":["[ˋpæˏspɔrt]","ㄆㄝ* ㄙㄆㄛㄦ(ㄊ)",2],"sunglasses":["[ˋsʌnˏglæsɪz]","ㄙㄜ(ㄣ) ㄍㄌㄝ* ㄙㄧ*(ㄗ*)",3],"suitcase":["[ˋsutˏkes]","ㄙㄨ(ㄊ) ㄎㄟ(ㄙ)",2],"region":["[ˋridʒən]","ㄖㄧ ㄓ*ㄜ(ㄣ)",2],"go snorkeling":["[go ˋsnɔrkəˏlɪŋ]","ㄍㄡ ／ ㄙㄋㄛㄦ ㄎㄜ ㄌㄧ*(ㄥ)",4],"go surfing":["[go ˋsɝfɪŋ]","ㄍㄡ ／ ㄙㄦ ㄈㄧ*(ㄥ)",3],"bungalow":["[ˋbʌŋgəˏlo]","ㄅㄜ(ㄥ) ㄍㄜ ㄌㄡ",3],"lodge":["[lɑdʒ]","ㄌㄚ(ㄓ*)",1],"bird-watching":["[ˋbɝdˏwɑtʃɪŋ]","ㄅㄦ(ㄉ) ㄨㄚ ㄔ*ㄧ*(ㄥ)",3],"connect to":["[kəˋnɛkt tə]","ㄎㄜ ㄋㄝ(ㄎ)(ㄊ) ／ ㄊㄜ",3],"passageway":["[ˋpæsədʒˏwe]","ㄆㄝ* ㄙㄜ(ㄓ*) ㄨㄟ",3],"steel cable":["[stil ˋkebḷ]","ㄙㄊㄧ(ㄌ) ／ ㄎㄟ ㄅㄜ(ㄌ)",3],"travel review":["[ˋtrævḷ ˏriˋvju]","ㄊㄖㄝ* ㄈ*ㄜ(ㄌ) ／ ㄖㄧ ㄈ*ㄧㄡ",4],"recommend":["[ˏrɛkəˋmɛnd]","ㄖㄝ ㄎㄜ ㄇㄝ(ㄣ)(ㄉ)",3],"spectacular":["[spɛkˋtækjəlɚ]","ㄙㄆㄝ(ㄎ) ㄊㄝ* ㄎㄧㄜ ㄌㄦ",4],"stingray":["[ˋstɪŋˏre]","ㄙㄊㄧ*(ㄥ) ㄖㄟ",2],"rough":["[rʌf]","ㄖㄜ(ㄈ)",1],"respectful":["[rɪˋspɛktfḷ]","ㄖㄧ* ㄙㄆㄝ(ㄎ)(ㄊ) ㄈㄜ(ㄌ)",3],"tourism":["[ˋtʊˏrɪzəm]","ㄊㄨ* ㄖㄧ* ㄗ*ㄜ(ㄇ)",3],"respect":["[rɪˋspɛkt]","ㄖㄧ* ㄙㄆㄝ(ㄎ)(ㄊ)",2],"compare":["[kəmˋpɛr]","ㄎㄜ(ㄇ) ㄆㄝㄦ",2],"mix":["[mɪks]","ㄇㄧ*(ㄎ)(ㄙ)",1],"education":["[ˏɛdʒəˋkeʃən]","ㄝ ㄓ*ㄜ ㄎㄟ ㄕ*ㄜ(ㄣ)",4],"explorer":["[ɪkˋsplɔrɚ]","ㄧ*(ㄎ) ㄙㄆㄌㄛ ㄖㄦ",3],"survive":["[sɚˋvaɪv]","ㄙㄦ ㄈ*ㄞ(ㄈ*)",2],"tsunami":["[tsuˋnɑmɪ]","ㄊㄙㄨ ㄋㄚ ㄇㄧ*",3],"whenever":["[wɛˋnɛvɚ]","ㄨㄝ ㄋㄝ ㄈ*ㄦ",3],"roar":["[rɔr]","ㄖㄛㄦ",1],"silent":["[ˋsaɪlənt]","ㄙㄞ ㄌㄜ(ㄣ)(ㄊ)",2],"drag":["[dræg]","ㄉㄖㄝ*(ㄍ)",1],"beneath":["[bɪˋniθ]","ㄅㄧ* ㄋㄧ(ㄙ*)",2],"explosion":["[ɪkˋsploʒən]","ㄧ*(ㄎ) ㄙㄆㄌㄡ ㄖㄜ(ㄣ)",3],"be":["[bi]","ㄅㄧ",1],"do":["[du]","ㄉㄨ",1],"go":["[go]","ㄍㄡ",1],"see":["[si]","ㄙㄧ",1],"become":["[bɪˋkʌm]","ㄅㄧ* ㄎㄜ(ㄇ)",2],"come":["[kʌm]","ㄎㄜ(ㄇ)",1],"hear":["[hir]","ㄏㄧㄦ",1],"hold":["[hold]","ㄏㄡ(ㄌ)(ㄉ)",1],"sell":["[sɛl]","ㄙㄝ(ㄌ)",1],"tell":["[tɛl]","ㄊㄝ(ㄌ)",1],"pay":["[pe]","ㄆㄟ",1],"say":["[se]","ㄙㄟ",1],"bend":["[bɛnd]","ㄅㄝ(ㄣ)(ㄉ)",1],"lend":["[lɛnd]","ㄌㄝ(ㄣ)(ㄉ)",1],"send":["[sɛnd]","ㄙㄝ(ㄣ)(ㄉ)",1],"spend":["[spɛnd]","ㄙㄆㄝ(ㄣ)(ㄉ)",1],"bleed":["[blid]","ㄅㄌㄧ(ㄉ)",1],"feed":["[fid]","ㄈㄧ(ㄉ)",1],"feel":["[fil]","ㄈㄧ(ㄌ)",1],"keep":["[kip]","ㄎㄧ(ㄆ)",1],"leave":["[liv]","ㄌㄧ(ㄈ*)",1],"meet":["[mit]","ㄇㄧ(ㄊ)",1],"sleep":["[slip]","ㄙㄌㄧ(ㄆ)",1],"sweep":["[swip]","ㄙㄨㄧ(ㄆ)",1],"lose":["[luz]","ㄌㄨ(ㄗ*)",1],"make":["[mek]","ㄇㄟ(ㄎ)",1],"sit":["[sɪt]","ㄙㄧ*(ㄊ)",1],"shine":["[ʃaɪn]","ㄕ*ㄞ(ㄣ)",1],"mean":["[min]","ㄇㄧ(ㄣ)",1],"deal":["[dil]","ㄉㄧ(ㄌ)",1],"bring":["[brɪŋ]","ㄅㄖㄧ*(ㄥ)",1],"buy":["[baɪ]","ㄅㄞ",1],"fight":["[faɪt]","ㄈㄞ(ㄊ)",1],"teach":["[titʃ]","ㄊㄧ(ㄔ*)",1],"think":["[θɪŋk]","ㄙ*ㄧ*(ㄥ)(ㄎ)",1],"dig":["[dɪg]","ㄉㄧ*(ㄍ)",1],"hang":["[hæŋ]","ㄏㄝ*(ㄥ)",1],"spin":["[spɪn]","ㄙㄆㄧ*(ㄣ)",1],"stick":["[stɪk]","ㄙㄊㄧ*(ㄎ)",1],"sting":["[stɪŋ]","ㄙㄊㄧ*(ㄥ)",1],"win":["[wɪn]","ㄨㄧ*(ㄣ)",1],"find":["[faɪnd]","ㄈㄞ(ㄣ)(ㄉ)",1],"grind":["[graɪnd]","ㄍㄖㄞ(ㄣ)(ㄉ)",1],"stand":["[stænd]","ㄙㄊㄝ*(ㄣ)(ㄉ)",1],"understand":["[ˏʌndɚˋstænd]","ㄜ(ㄣ) ㄉㄦ ㄙㄊㄝ*(ㄣ)(ㄉ)",3],"begin":["[bɪˋgɪn]","ㄅㄧ* ㄍㄧ*(ㄣ)",2],"drink":["[drɪŋk]","ㄉㄖㄧ*(ㄥ)(ㄎ)",1],"sing":["[sɪŋ]","ㄙㄧ*(ㄥ)",1],"bite":["[baɪt]","ㄅㄞ(ㄊ)",1],"eat":["[it]","ㄧ(ㄊ)",1],"fall":["[fɔl]","ㄈㄛ(ㄌ)",1],"get":["[gɛt]","ㄍㄝ(ㄊ)",1],"forget":["[fɚˋgɛt]","ㄈㄦ ㄍㄝ(ㄊ)",2],"give":["[gɪv]","ㄍㄧ*(ㄈ*)",1],"forgive":["[fɚˋgɪv]","ㄈㄦ ㄍㄧ*(ㄈ*)",2],"freeze":["[friz]","ㄈㄖㄧ(ㄗ*)",1],"speak":["[spik]","ㄙㄆㄧ(ㄎ)",1],"steal":["[stil]","ㄙㄊㄧ(ㄌ)",1],"break":["[brek]","ㄅㄖㄟ(ㄎ)",1],"take":["[tek]","ㄊㄟ(ㄎ)",1],"shake":["[ʃek]","ㄕ*ㄟ(ㄎ)",1],"tear":["[tɛr]","ㄊㄝㄦ",1],"wear":["[wɛr]","ㄨㄝㄦ",1],"blow":["[blo]","ㄅㄌㄡ",1],"draw":["[drɔ]","ㄉㄖㄛ",1],"grow":["[gro]","ㄍㄖㄡ",1],"know":["[no]","ㄋㄡ",1],"throw":["[θro]","ㄙ*ㄖㄡ",1],"ride":["[raɪd]","ㄖㄞ(ㄉ)",1],"write":["[raɪt]","ㄖㄞ(ㄊ)",1],"show":["[ʃo]","ㄕ*ㄡ",1],"apple":["[ˋæpḷ]","ㄝ* ㄆㄜ(ㄌ)",2],"back":["[bæk]","ㄅㄝ*(ㄎ)",1],"backpack":["[ˋbækˏpæk]","ㄅㄝ*(ㄎ) ㄆㄝ*(ㄎ)",2],"bad":["[bæd]","ㄅㄝ*(ㄉ)",1],"bag":["[bæg]","ㄅㄝ*(ㄍ)",1],"ball":["[bɔl]","ㄅㄛ(ㄌ)",1],"banana":["[bəˋnænə]","ㄅㄜ ㄋㄝ* ㄋㄜ",3],"bat":["[bæt]","ㄅㄝ*(ㄊ)",1],"bed":["[bɛd]","ㄅㄝ(ㄉ)",1],"bee":["[bi]","ㄅㄧ",1],"bell":["[bɛl]","ㄅㄝ(ㄌ)",1],"best":["[bɛst]","ㄅㄝ(ㄙ)(ㄊ)",1],"big":["[bɪg]","ㄅㄧ*(ㄍ)",1],"bike":["[baɪk]","ㄅㄞ(ㄎ)",1],"bird":["[bɝd]","ㄅㄦ(ㄉ)",1],"bit":["[bɪt]","ㄅㄧ*(ㄊ)",1],"boat":["[bot]","ㄅㄡ(ㄊ)",1],"book":["[bʊk]","ㄅㄨ*(ㄎ)",1],"bowl":["[bol]","ㄅㄡ(ㄌ)",1],"box":["[bɑks]","ㄅㄚ(ㄎ)(ㄙ)",1],"boy":["[bɔɪ]","ㄅㄛㄧ",1],"bug":["[bʌg]","ㄅㄜ(ㄍ)",1],"bus":["[bʌs]","ㄅㄜ(ㄙ)",1],"buzz":["[bʌz]","ㄅㄜ(ㄗ*)",1],"cake":["[kek]","ㄎㄟ(ㄎ)",1],"can":["[kæn]","ㄎㄝ*(ㄣ)",1],"cane":["[ken]","ㄎㄟ(ㄣ)",1],"cap":["[kæp]","ㄎㄝ*(ㄆ)",1],"cape":["[kep]","ㄎㄟ(ㄆ)",1],"car":["[kɑr]","ㄎㄚㄦ",1],"cat":["[kæt]","ㄎㄝ*(ㄊ)",1],"cheap":["[tʃip]","ㄔ*ㄧ(ㄆ)",1],"cow":["[kaʊ]","ㄎㄠ",1],"crayon":["[ˋkreˏɑn]","ㄎㄖㄟ ㄚ(ㄣ)",2,1],"crow":["[kro]","ㄎㄖㄡ",1],"cub":["[kʌb]","ㄎㄜ(ㄅ)",1],"cube":["[kjub]","ㄎㄧㄡ(ㄅ)",1],"cup":["[kʌp]","ㄎㄜ(ㄆ)",1],"cut":["[kʌt]","ㄎㄜ(ㄊ)",1],"cute":["[kjut]","ㄎㄧㄡ(ㄊ)",1],"day":["[de]","ㄉㄟ",1],"dish":["[dɪʃ]","ㄉㄧ*(ㄕ*)",1],"dock":["[dɑk]","ㄉㄚ(ㄎ)",1],"dog":["[dɔg]","ㄉㄛ(ㄍ)",1],"duck":["[dʌk]","ㄉㄜ(ㄎ)",1],"ear":["[ir]","ㄧㄦ",1],"egg":["[ɛg]","ㄝ(ㄍ)",1],"eye":["[aɪ]","ㄞ",1],"fan":["[fæn]","ㄈㄝ*(ㄣ)",1],"feather":["[ˋfɛðɚ]","ㄈㄝ ㄗ*ㄦ",2],"feet":["[fit]","ㄈㄧ(ㄊ)",1],"fool":["[ful]","ㄈㄨ(ㄌ)",1],"foot":["[fʊt]","ㄈㄨ*(ㄊ)",1],"fox":["[fɑks]","ㄈㄚ(ㄎ)(ㄙ)",1],"fry":["[fraɪ]","ㄈㄖㄞ",1],"full":["[fʊl]","ㄈㄨ*(ㄌ)",1],"fun":["[fʌn]","ㄈㄜ(ㄣ)",1],"goat":["[got]","ㄍㄡ(ㄊ)",1],"grass":["[græs]","ㄍㄖㄝ*(ㄙ)",1],"green":["[grin]","ㄍㄖㄧ(ㄣ)",1],"hand":["[hænd]","ㄏㄝ*(ㄣ)(ㄉ)",1],"hay":["[he]","ㄏㄟ",1],"hen":["[hɛn]","ㄏㄝ(ㄣ)",1],"hope":["[hop]","ㄏㄡ(ㄆ)",1],"horse":["[hɔrs]","ㄏㄛㄦ(ㄙ)",1],"house":["[haʊs]","ㄏㄠ(ㄙ)",1],"hug":["[hʌg]","ㄏㄜ(ㄍ)",1],"jar":["[dʒɑr]","ㄓ*ㄚㄦ",1],"jug":["[dʒʌg]","ㄓ*ㄜ(ㄍ)",1],"juice":["[dʒus]","ㄓ*ㄨ(ㄙ)",1],"kit":["[kɪt]","ㄎㄧ*(ㄊ)",1],"kite":["[kaɪt]","ㄎㄞ(ㄊ)",1],"knee":["[ni]","ㄋㄧ",1],"lake":["[lek]","ㄌㄟ(ㄎ)",1],"leg":["[lɛg]","ㄌㄝ(ㄍ)",1],"lock":["[lɑk]","ㄌㄚ(ㄎ)",1],"log":["[lɔg]","ㄌㄛ(ㄍ)",1],"mad":["[mæd]","ㄇㄝ*(ㄉ)",1],"made":["[med]","ㄇㄟ(ㄉ)",1],"mail":["[mel]","ㄇㄟ(ㄌ)",1],"man":["[mæn]","ㄇㄝ*(ㄣ)",1],"men":["[mɛn]","ㄇㄝ(ㄣ)",1],"milk":["[mɪlk]","ㄇㄧ*(ㄌ)(ㄎ)",1],"moon":["[mun]","ㄇㄨ(ㄣ)",1],"mouse":["[maʊs]","ㄇㄠ(ㄙ)",1],"mouth":["[maʊθ]","ㄇㄠ(ㄙ*)",1],"mug":["[mʌg]","ㄇㄜ(ㄍ)",1],"nail":["[nel]","ㄋㄟ(ㄌ)",1],"night":["[naɪt]","ㄋㄞ(ㄊ)",1],"nose":["[noz]","ㄋㄡ(ㄗ*)",1],"not":["[nɑt]","ㄋㄚ(ㄊ)",1],"paint":["[pent]","ㄆㄟ(ㄣ)(ㄊ)",1],"pan":["[pæn]","ㄆㄝ*(ㄣ)",1],"peach":["[pitʃ]","ㄆㄧ(ㄔ*)",1],"pen":["[pɛn]","ㄆㄝ(ㄣ)",1],"pencil":["[ˋpɛnsḷ]","ㄆㄝ(ㄣ) ㄙㄜ(ㄌ)",2],"pig":["[pɪg]","ㄆㄧ*(ㄍ)",1],"pin":["[pɪn]","ㄆㄧ*(ㄣ)",1],"pine":["[paɪn]","ㄆㄞ(ㄣ)",1],"play":["[ple]","ㄆㄌㄟ",1],"rabbit":["[ˋræbət]","ㄖㄝ* ㄅㄜ(ㄊ)",2],"rain":["[ren]","ㄖㄟ(ㄣ)",1],"rat":["[ræt]","ㄖㄝ*(ㄊ)",1],"rice":["[raɪs]","ㄖㄞ(ㄙ)",1],"right":["[raɪt]","ㄖㄞ(ㄊ)",1],"road":["[rod]","ㄖㄡ(ㄉ)",1],"rob":["[rɑb]","ㄖㄚ(ㄅ)",1],"robe":["[rob]","ㄖㄡ(ㄅ)",1],"row":["[ro]","ㄖㄡ",1],"ruler":["[ˋrulɚ]","ㄖㄨ ㄌㄦ",2],"sea":["[si]","ㄙㄧ",1],"seat":["[sit]","ㄙㄧ(ㄊ)",1],"sheep":["[ʃip]","ㄕ*ㄧ(ㄆ)",1],"shell":["[ʃɛl]","ㄕ*ㄝ(ㄌ)",1],"shirt":["[ʃɝt]","ㄕ*ㄦ(ㄊ)",1],"shoes":["[ʃuz]","ㄕ*ㄨ(ㄗ*)",1],"snail":["[snel]","ㄙㄋㄟ(ㄌ)",1],"snow":["[sno]","ㄙㄋㄡ",1],"soap":["[sop]","ㄙㄡ(ㄆ)",1],"sock":["[sɑk]","ㄙㄚ(ㄎ)",1],"socks":["[sɑks]","ㄙㄚ(ㄎ)(ㄙ)",1],"star":["[stɑr]","ㄙㄊㄚㄦ",1],"stormy":["[ˋstɔrmɪ]","ㄙㄊㄛㄦ ㄇㄧ*",2],"sun":["[sʌn]","ㄙㄜ(ㄣ)",1],"tail":["[tel]","ㄊㄟ(ㄌ)",1],"tap":["[tæp]","ㄊㄝ*(ㄆ)",1],"tape":["[tep]","ㄊㄟ(ㄆ)",1],"tea":["[ti]","ㄊㄧ",1],"ten":["[tɛn]","ㄊㄝ(ㄣ)",1],"three":["[θri]","ㄙ*ㄖㄧ",1],"train":["[tren]","ㄊㄖㄟ(ㄣ)",1],"tray":["[tre]","ㄊㄖㄟ",1],"tree":["[tri]","ㄊㄖㄧ",1],"tube":["[tub]","ㄊㄨ(ㄅ)",1],"twig":["[twɪg]","ㄊㄨㄧ*(ㄍ)",1],"van":["[væn]","ㄈ*ㄝ*(ㄣ)",1],"vest":["[vɛst]","ㄈ*ㄝ(ㄙ)(ㄊ)",1],"vote":["[vot]","ㄈ*ㄡ(ㄊ)",1],"wash":["[wɑʃ]","ㄨㄚ(ㄕ*)",1],"watch":["[wɑtʃ]","ㄨㄚ(ㄔ*)",1],"water":["[ˋwɔtɚ]","ㄨㄛ ㄊㄦ",2],"wing":["[wɪŋ]","ㄨㄧ*(ㄥ)",1],"yellow":["[ˋjɛlo]","ㄧㄝ ㄌㄡ",2]};
 const MATS=['ph','ow5x','ow1','ow2','ow3','ow4','ow5','ow6'];
 const owReady=n=>OW[n].w.some(u=>u&&u.length);
 let MAT='ph',UNITS=[],ALL=[],ALLB=[],SETS=[];
@@ -337,10 +406,11 @@ function useMat(k){
 }
 const matName=k=>k==='ph'?'Phonics':k==='ow5x'?'Our World 5（完整版）':'Our World '+k.slice(2);
 const AGES={
- 6:{name:'小小探險家',hero:'🐣',games:['bubble','blend','memory','learn','book'],n:6,pairs:4,ph:true,lv:[1,2,3,4]},
- 8:{name:'單字勇士',hero:'🦖',games:['rocket','sent','speed','memory','learn','book'],n:8,pairs:6,ph:true,lv:[1,2,3,4]},
- 11:{name:'英文達人',hero:'🦅',games:['rocket','sent','speed','memory','learn','book'],n:10,pairs:6,ph:false,lv:[5,6]},
- 12:{name:'英文高手',hero:'🦉',games:['gram','rocket','sent','speed','memory','learn','book'],n:10,pairs:6,ph:false,lv:['5x']}};
+ 6:{name:'小小探險家',hero:'🐣',games:['bubble','blend','syl','echo','memory','learn','book'],n:6,pairs:4,ph:true,lv:[1,2,3,4],maxSyl:3,sec:60},
+ 8:{name:'單字勇士',hero:'🦖',games:['rocket','sent','order','phon','syl','echo','speed','memory','learn','book'],n:8,pairs:6,ph:true,lv:[1,2,3,4],maxSen:7,sec:60},
+ 11:{name:'英文達人',hero:'🦅',games:['learn','bubble','memory','rocket','sent','order','phon','syl','echo','speed','book'],n:8,ch:3,easy:true,pairs:5,ph:false,lv:[5,6],maxSen:9,sec:90},
+ 12:{name:'英文高手',hero:'🦉',games:['gram','phon','order','rocket','sent','echo','speed','memory','learn','book'],n:10,pairs:6,ph:false,lv:['5x'],maxSen:12,sec:60}};
+const NEWG=['syl','phon','order','echo'];
 const AGE_KEYS=[6,8,11,12];
 /* each age keeps its own material: 6 and 8 use Phonics and Our World 1–4, 11 uses Our World 5–6 */
 function enterAge(a){S.age=a;const A=AGES[a];D.matBy=D.matBy||{};D.lvBy=D.lvBy||{};
@@ -355,18 +425,33 @@ const G={
  memory:{t:'翻翻樂',e:'🃏',d:'翻牌找出配對'},
  rocket:{t:'拼字火箭',e:'🚀',d:'聽發音，把整個字拼出來'},
  sent:{t:'句子偵探',e:'🔍',d:'找出句子缺少的字'},
- speed:{t:'60 秒挑戰',e:'⏱️',d:'看圖選字，連續答對有加分'},
+ speed:{t:'限時挑戰',e:'⏱️',d:'看圖選字，連續答對有加分'},
+ syl:{t:'音節拍拍鼓',e:'🥁',d:'聽單字，一個音節拍一下'},
+ phon:{t:'音標解碼',e:'🔤',d:'看 KK 和注音，猜是哪個字'},
+ order:{t:'句子排排站',e:'🧱',d:'把字排成正確的句子'},
+ echo:{t:'跟讀小麥克風',e:'🎤',d:'聽老師唸，錄下自己的聲音'},
  learn:{t:'單字卡',e:'📖',d:'聽發音、看拼字、讀例句'},
  book:{t:'貼紙簿',e:'📒',d:'答對就能收集單字貼紙'}};
 const $=id=>document.getElementById(id);
+/* 雙語音標：KK（美式）＋注音近似音。括號裡的子音唸輕輕的；★ 是中文沒有的音，要看嘴型提示 */
+const STAR={'θ':'th（θ）：舌尖輕輕放在上下牙齒中間，吹氣，不出聲','ð':'th（ð）：舌尖放在牙齒中間，喉嚨要震動','v':'v：上排牙齒輕咬下唇，喉嚨震動（不是 ㄈ）','z':'z：像蜜蜂 zzz，喉嚨震動','æ':'a（æ）：嘴巴往兩邊拉開、下巴往下，介於 ㄝ 和 ㄚ 中間','ɪ':'i（ɪ）：短短、放鬆的 ㄧ，嘴巴不用拉開','ʊ':'oo（ʊ）：短短、放鬆的 ㄨ，嘴唇不用噘太圓','ʃ':'sh（ʃ）：嘴唇往前噘一點，像叫人「噓」，不是 ㄒ','tʃ':'ch（tʃ）：嘴唇噘起來，很快的「ㄑ＋噓」，不是 ㄑ','dʒ':'j（dʒ）：嘴唇噘起來，喉嚨震動，不是 ㄐ'};
+const PHM={both:'KK＋注音',kk:'只 KK',zy:'只注音',off:'關'};
+function phonHTML(w,force,cls){const p=PHON[w];const m=force||D.ph||'both';if(!p||m==='off')return'';
+ const kk=m!=='zy'?`<span class="kk">${esc(p[0])}</span>`:'';
+ const zy=m!=='kk'?`<span class="zy">${p[1].split(' ／ ').map(g=>g.split(' ').map(s=>`<span class="sy">${s.replace(/\(([^)]*)\)/g,'<small>$1</small>').replace(/\*/g,'<sup>★</sup>')}</span>`).join('<i>·</i>')).join('<span class="sep">／</span>')}</span>`:'';
+ return `<div class="phon ${cls||''}" lang="zh-Hant">${kk}${zy}</div>`}
+function starTips(w){const p=PHON[w];if(!p||D.ph==='off'||D.ph==='kk')return'';const k=p[0];const t=Object.keys(STAR).filter(s=>k.includes(s));
+ return t.length?`<div class="stip">${t.map(s=>`<span>★ ${esc(STAR[s])}</span>`).join('')}</div>`:''}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const rnd=a=>a[Math.random()*a.length|0];
 const GRAM={'5x':[[0,"It is going to snow tomorrow.","going to snow",["go to snow","going to snows","going snow"],"be going to＋原形動詞：預測未來"],[0,"I am going to watch a movie tomorrow.","am going to watch",["is going to watch","am going watch","going to watched"],"主詞 I 配 am"],[0,"We are not going to go hiking next weekend.","are not going to go",["not are going to go","are going not to go","aren't go to"],"否定：be＋not＋going to"],[0,"Is it going to rain tomorrow?","Is it going to rain",["It is going to rain","Does it going to rain","Is it going rain"],"問句：be 動詞放句首"],[0,"What are they going to do tomorrow morning?","are they going to do",["they are going to do","do they going to do","are they go to do"],"Wh 問句：Wh＋be＋主詞＋going to"],[0,"Look at those clouds! It's going to rain.","It's going to rain",["It's going rain","It going to rain","It's go to rain"],"根據跡象預測：要下雨了"],[0,"If it snows, school closes early.","snows",["snowed","will snow","snowing"],"零條件句：if 子句用現在簡單式"],[0,"If I don't sleep enough, I am tired in the morning.","am",["was","will be","being"],"零條件句：主要子句也用現在簡單式"],[0,"If you mix red and blue, you get purple.","get",["got","getting","will got"],"科學事實用零條件句"],[0,"I put on my winter coat if the weather is cold.","is",["was","be","will be"],"if 在後面時不用逗號"],[1,"That katydid is as green as the leaf.","as green as",["as greener as","green as","so green than"],"as＋形容詞原級＋as：一樣…"],[1,"She runs as fast as her brother.","as fast as",["as faster as","fast as","as fast than"],"as＋副詞＋as"],[1,"That butterfly is not as pretty as the blue one.","not as pretty as",["not as prettier as","as not pretty as","not pretty as"],"否定：not as…as 不如…"],[1,"The jaguar is dangerous, isn't it?","isn't it",["is it","doesn't it","aren't it"],"肯定句＋否定附加問句"],[1,"Those snakes are scary, aren't they?","aren't they",["aren't those","isn't it","don't they"],"those 在附加問句用 they"],[1,"Giraffes don't eat meat, do they?","do they",["don't they","are they","does it"],"否定句＋肯定附加問句"],[1,"The cat escaped the dog, didn't it?","didn't it",["doesn't it","wasn't it","did it"],"過去式一般動詞用 didn't"],[1,"That frog wasn't poisonous, was it?","was it",["wasn't it","is it","did it"],"wasn't → was"],[1,"I am your helper, aren't I?","aren't I",["am not I","isn't I","amn't I"],"I am 的附加問句是 aren't I"],[1,"Let's watch TV, shall we?","shall we",["will we","don't we","shall us"],"Let's 的附加問句是 shall we"],[1,"Help your little brother, will you?","will you",["do you","won't I","shall we"],"祈使句的附加問句是 will you"],[2,"Have you ever listened to hip-hop?","Have you ever listened",["Did you ever listened","Have you ever listen","Has you ever listened"],"現在完成式：have＋ever＋過去分詞"],[2,"Has Lisa ever heard an orchestra perform?","Has Lisa ever heard",["Have Lisa ever heard","Has Lisa ever hear","Did Lisa ever heard"],"第三人稱單數用 has"],[2,"I have never played the piano.","have never played",["never have played","have never play","has never played"],"never 放在 have 和過去分詞中間"],[2,"She has never been to a concert.","has never been",["have never been","has never went","has never be"],"be 的過去分詞是 been"],[2,"Sandy has been to Japan once.","has been to",["has gone to","have been to","has be to"],"has been to：去過已回來"],[2,"He sings more loudly than I do.","more loudly than",["louder as","more loud than","most loudly than"],"規則副詞比較級：more＋副詞"],[2,"She plays the violin better than I do.","better than",["more well than","gooder than","best than"],"well 的比較級是 better"],[2,"I play the guitar as well as my brother.","as well as",["as good as","as better as","so well than"],"as＋副詞＋as"],[2,"He practices piano less often than I do.","less often than",["least often than","less oftener than","fewer often than"],"劣等比較：less＋副詞＋than"],[2,"She runs faster than him.","faster",["more fast","fastest","more faster"],"fast→faster→fastest"],[3,"Is anyone there?","anyone",["someone","no one","everyone"],"疑問句常用 any-"],[3,"Somebody took my book.","Somebody",["Anybody","Nobody","Everybody"],"肯定句用 some-"],[3,"There is nothing in the box.","nothing",["anything","something","everything"],"nothing＝沒有任何東西"],[3,"Everyone wants to see the comet.","wants",["want","wanting","are want"],"everyone 當單數，動詞加 s"],[3,"There may be water on Mars.","may",["mays","maybe","may to"],"may＋原形動詞：可能"],[3,"We might find life on Mars.","might find",["might finds","might to find","might found"],"might＋原形動詞：也許"],[3,"You can't go anywhere without oxygen.","anywhere",["somewhere","nowhere","everywhere"],"否定句用 any-"],[3,"Stars are everywhere.","everywhere",["anywhere","nowhere","somewhere"],"everywhere＝到處"],[3,"If a planet has an atmosphere, it may have life.","may have",["may has","may to have","mays have"],"may＋原形動詞：可能"],[3,"Do you think astronauts might go to the moon again?","might go",["might goes","might to go","might going"],"might＋原形動詞"],[3,"May I go to the bathroom?","May I go",["May I goes","Might I to go","May I going"],"May I…? 用於請求許可"],[3,"May you have a great day.","May you have",["May you has","Might you have","May you having"],"May＋主詞＋原形：祝福"],[3,"No one can see all the stars in the universe.","No one",["Anyone","Someone","Everyone"],"No one＝沒有人"],[3,"Does anyone want to be an astronaut?","anyone",["someone","no one","nobody"],"疑問句用 anyone"],[4,"Knowing your history is important.","Knowing",["Know","Knows","To knowing"],"動名詞當主詞"],[4,"Passing down family stories connects generations.","connects",["connect","connecting","are connect"],"動名詞主詞視為單數，動詞加 s"],[4,"Running is good exercise.","is",["are","be","being"],"動名詞主詞用單數動詞 is"],[4,"My friends are good at making jewelry.","making",["make","to make","made"],"介系詞 at 後接動名詞"],[4,"My mother enjoys embroidering clothes.","embroidering",["to embroider","embroider","embroidered"],"enjoy 後面只能接 V-ing"],[4,"I am excited about visiting Disneyland.","visiting",["visit","to visit","visited"],"be excited about＋V-ing"],[4,"I decided to learn Japanese.","to learn",["learning","learn","learned"],"decide 後面只能接 to V"],[4,"He forgot to do his homework.","to do",["doing","do","did"],"forget to V：忘記去做"],[4,"I forgot seeing him before.","seeing",["to see","see","saw"],"forget V-ing：忘記做過"],[4,"He stopped to listen to the teacher talking.","to listen",["listening","listen","listened"],"stop to V：停下來去做另一件事"],[4,"Visiting the museum is exciting to me.","exciting",["excited","excite","excites"],"V-ing 形容詞形容事物"],[4,"I am interested in learning about new places.","interested",["interesting","interest","interests"],"V-ed 形容詞形容人的感受"],[5,"Insects are attracted to the plant's sweet smell.","are attracted",["attract","are attract","is attracted"],"被動語態：be＋過去分詞"],[5,"The seeds are carried away by birds.","are carried",["carry","are carry","carried by"],"被動：am/is/are＋p.p.＋by"],[5,"Coffee is grown in many countries.","is grown",["grows","is grew","are grown"],"單數主詞用 is＋p.p."],[5,"Rice is eaten by millions of people.","is eaten",["eats","is ate","are eaten"],"eat→ate→eaten"],[5,"English is spoken in the U.S.","is spoken",["speaks","is speak","are spoken"],"動作者不重要時省略 by"],[5,"I have a plant that kills insects.","that",["who","whom","whose"],"that 引導形容詞子句（事物）"],[5,"Botanists are scientists that study plants.","that",["which","what","whose"],"that 也可指人"],[5,"The only thing that matters is your health.","that",["which","who","what"],"the only 後只能用 that"],[6,"If it rains tomorrow, I will bring an umbrella.","rains",["will rain","rained","rain"],"第一條件句：if 子句用現在簡單式"],[6,"If the lava touches the trees, it will burn them.","will burn",["burns","burned","burn"],"主要子句用 will＋原形"],[6,"We won't go to the park if he doesn't have time.","doesn't have",["won't have","don't have","didn't have"],"if 子句用現在式否定"],[6,"If the volcano erupts, we will go to a safe place.","erupts",["will erupt","erupt","erupted"],"單數主詞＋s"],[6,"The animals could not breathe because of the ash.","because of",["because","so","but"],"because of＋名詞"],[6,"The boy cried because of getting hurt.","because of",["because","since of","so"],"because of＋V-ing"],[7,"Natural things can be grown again.","can be grown",["can grow","can be grow","can grown"],"助動詞＋be＋過去分詞"],[7,"Aluminum cans must be melted to be recycled.","must be melted",["must melt","must be melt","must melted"],"must＋be＋p.p."],[7,"Some plastics may be put in recycling containers.","may be put",["may put","may be putted","may puts"],"put 的過去分詞是 put"],[7,"Most paper can be recycled.","can be recycled",["can recycled","can be recycle","can recycles"],"被動：can＋be＋p.p."],[7,"When we recycle trash, we save on materials and energy.","When",["What","Where","Which"],"when 子句：當…時"],[7,"Please take out the garbage when you leave.","when",["what","which","who"],"when 子句放句尾不用逗號"],[8,"If we went on a photo safari, I would take pictures of lions.","would take",["will take","take","would took"],"第二條件句：would＋原形"],[8,"If I weren't afraid of heights, I'd go mountain climbing.","weren't",["aren't","wasn't be","won't be"],"第二條件句 be 動詞一律用 were"],[8,"If you had a lot of money, where would you go?","had",["have","has","will have"],"if 子句用過去式"],[8,"If I were a bird, I would fly high.","were",["am","was be","be"],"與現在事實相反用 were"],[8,"I would rather go on an ecotour than go to a theme park.","would rather go",["would rather to go","would rather going","would rather goes"],"would rather＋原形動詞"],[8,"She would rather not go on a trip.","would rather not go",["would not rather go","would rather don't go","would rather not to go"],"否定：would rather not＋原形"],[8,"What would you rather do?","would you rather do",["you would rather do","would you rather to do","do you rather"],"Wh＋would＋主詞＋rather＋原形"],[9,"be → was → been","was",["beed","be","been"],"是：be 的過去式是 was，過去分詞是 been"],[9,"do → did → done","did",["doed","do","done"],"做：do 的過去式是 did，過去分詞是 done"],[9,"go → went → gone","went",["goed","go","gone"],"去：go 的過去式是 went，過去分詞是 gone"],[9,"see → saw → seen","saw",["seeed","see","seen"],"看：see 的過去式是 saw，過去分詞是 seen"],[9,"become → became → become","became",["becomeed","become","becameed"],"變成：become 的過去式是 became，過去分詞是 become"],[9,"come → came → come","came",["comeed","come","cameed"],"來：come 的過去式是 came，過去分詞是 come"],[9,"run → ran → run","ran",["runed","run","raned"],"跑：run 的過去式是 ran，過去分詞是 run"],[9,"hear → heard → heard","heard",["heared","hear","hearen"],"聽：hear 的過去式是 heard，過去分詞是 heard"],[9,"hold → held → held","held",["holded","hold","holden"],"握住：hold 的過去式是 held，過去分詞是 held"],[9,"sell → sold → sold","sold",["selled","sell","sellen"],"賣：sell 的過去式是 sold，過去分詞是 sold"],[9,"tell → told → told","told",["telled","tell","tellen"],"告訴：tell 的過去式是 told，過去分詞是 told"],[9,"pay → paid → paid","paid",["payed","pay","payen"],"付錢：pay 的過去式是 paid，過去分詞是 paid"],[9,"say → said → said","said",["sayed","say","sayen"],"說：say 的過去式是 said，過去分詞是 said"],[9,"bend → bent → bent","bent",["bended","bend","benden"],"彎曲：bend 的過去式是 bent，過去分詞是 bent"],[9,"lend → lent → lent","lent",["lended","lend","lenden"],"借出：lend 的過去式是 lent，過去分詞是 lent"],[9,"send → sent → sent","sent",["sended","send","senden"],"寄送：send 的過去式是 sent，過去分詞是 sent"],[9,"spend → spent → spent","spent",["spended","spend","spenden"],"花費：spend 的過去式是 spent，過去分詞是 spent"],[9,"build → built → built","built",["builded","build","builden"],"建造：build 的過去式是 built，過去分詞是 built"],[9,"bleed → bled → bled","bled",["bleeded","bleed","bleeden"],"流血：bleed 的過去式是 bled，過去分詞是 bled"],[9,"feed → fed → fed","fed",["feeded","feed","feeden"],"餵食：feed 的過去式是 fed，過去分詞是 fed"],[9,"feel → felt → felt","felt",["feeled","feel","feelen"],"感覺：feel 的過去式是 felt，過去分詞是 felt"],[9,"keep → kept → kept","kept",["keeped","keep","keepen"],"保持：keep 的過去式是 kept，過去分詞是 kept"],[9,"leave → left → left","left",["leaveed","leave","leaveen"],"離開：leave 的過去式是 left，過去分詞是 left"],[9,"meet → met → met","met",["meeted","meet","meeten"],"遇見：meet 的過去式是 met，過去分詞是 met"],[9,"sleep → slept → slept","slept",["sleeped","sleep","sleepen"],"睡覺：sleep 的過去式是 slept，過去分詞是 slept"],[9,"sweep → swept → swept","swept",["sweeped","sweep","sweepen"],"掃地：sweep 的過去式是 swept，過去分詞是 swept"],[9,"light → lit → lit","lit",["lighted","light","lighten"],"點燃：light 的過去式是 lit，過去分詞是 lit"],[9,"lose → lost → lost","lost",["loseed","lose","loseen"],"輸：lose 的過去式是 lost，過去分詞是 lost"],[9,"make → made → made","made",["makeed","make","makeen"],"製造：make 的過去式是 made，過去分詞是 made"],[9,"sit → sat → sat","sat",["sited","sit","siten"],"坐：sit 的過去式是 sat，過去分詞是 sat"],[9,"shine → shone → shone","shone",["shineed","shine","shineen"],"照耀：shine 的過去式是 shone，過去分詞是 shone"],[9,"mean → meant → meant","meant",["meaned","mean","meanen"],"意指：mean 的過去式是 meant，過去分詞是 meant"],[9,"deal → dealt → dealt","dealt",["dealed","deal","dealen"],"處理：deal 的過去式是 dealt，過去分詞是 dealt"],[9,"bring → brought → brought","brought",["bringed","bring","bringen"],"帶：bring 的過去式是 brought，過去分詞是 brought"],[9,"buy → bought → bought","bought",["buyed","buy","buyen"],"買：buy 的過去式是 bought，過去分詞是 bought"],[9,"catch → caught → caught","caught",["catched","catch","catchen"],"接住：catch 的過去式是 caught，過去分詞是 caught"],[9,"fight → fought → fought","fought",["fighted","fight","fighten"],"打架：fight 的過去式是 fought，過去分詞是 fought"],[9,"teach → taught → taught","taught",["teached","teach","teachen"],"教：teach 的過去式是 taught，過去分詞是 taught"],[9,"think → thought → thought","thought",["thinked","think","thinken"],"想：think 的過去式是 thought，過去分詞是 thought"],[9,"dig → dug → dug","dug",["diged","dig","digen"],"挖：dig 的過去式是 dug，過去分詞是 dug"],[9,"hang → hung → hung","hung",["hanged","hang","hangen"],"吊掛：hang 的過去式是 hung，過去分詞是 hung"],[9,"spin → spun → spun","spun",["spined","spin","spinen"],"旋轉：spin 的過去式是 spun，過去分詞是 spun"],[9,"stick → stuck → stuck","stuck",["sticked","stick","sticken"],"黏住：stick 的過去式是 stuck，過去分詞是 stuck"],[9,"sting → stung → stung","stung",["stinged","sting","stingen"],"螫：sting 的過去式是 stung，過去分詞是 stung"],[9,"swing → swung → swung","swung",["swinged","swing","swingen"],"擺動：swing 的過去式是 swung，過去分詞是 swung"],[9,"win → won → won","won",["wined","win","winen"],"贏：win 的過去式是 won，過去分詞是 won"],[9,"find → found → found","found",["finded","find","finden"],"找到：find 的過去式是 found，過去分詞是 found"],[9,"grind → ground → ground","ground",["grinded","grind","grinden"],"磨碎：grind 的過去式是 ground，過去分詞是 ground"],[9,"stand → stood → stood","stood",["standed","stand","standen"],"站：stand 的過去式是 stood，過去分詞是 stood"],[9,"understand → understood → understood","understood",["understanded","understand","understanden"],"理解：understand 的過去式是 understood，過去分詞是 understood"],[9,"begin → began → begun","began",["begined","begin","begun"],"開始：begin 的過去式是 began，過去分詞是 begun"],[9,"drink → drank → drunk","drank",["drinked","drink","drunk"],"喝：drink 的過去式是 drank，過去分詞是 drunk"],[9,"ring → rang → rung","rang",["ringed","ring","rung"],"鈴響：ring 的過去式是 rang，過去分詞是 rung"],[9,"sing → sang → sung","sang",["singed","sing","sung"],"唱：sing 的過去式是 sang，過去分詞是 sung"],[9,"sink → sank → sunk","sank",["sinked","sink","sunk"],"沉沒：sink 的過去式是 sank，過去分詞是 sunk"],[9,"swim → swam → swum","swam",["swimed","swim","swum"],"游泳：swim 的過去式是 swam，過去分詞是 swum"],[9,"bite → bit → bitten","bit",["biteed","bite","bitten"],"咬：bite 的過去式是 bit，過去分詞是 bitten"],[9,"hide → hid → hidden","hid",["hideed","hide","hidden"],"躲藏：hide 的過去式是 hid，過去分詞是 hidden"],[9,"eat → ate → eaten","ate",["eated","eat","eaten"],"吃：eat 的過去式是 ate，過去分詞是 eaten"],[9,"fall → fell → fallen","fell",["falled","fall","fallen"],"掉落：fall 的過去式是 fell，過去分詞是 fallen"],[9,"get → got → gotten","got",["geted","get","gotten"],"得到：get 的過去式是 got，過去分詞是 gotten"],[9,"forget → forgot → forgotten","forgot",["forgeted","forget","forgotten"],"忘記：forget 的過去式是 forgot，過去分詞是 forgotten"],[9,"give → gave → given","gave",["giveed","give","given"],"給：give 的過去式是 gave，過去分詞是 given"],[9,"forgive → forgave → forgiven","forgave",["forgiveed","forgive","forgiven"],"原諒：forgive 的過去式是 forgave，過去分詞是 forgiven"],[9,"freeze → froze → frozen","froze",["freezeed","freeze","frozen"],"結冰：freeze 的過去式是 froze，過去分詞是 frozen"],[9,"choose → chose → chosen","chose",["chooseed","choose","chosen"],"選擇：choose 的過去式是 chose，過去分詞是 chosen"],[9,"speak → spoke → spoken","spoke",["speaked","speak","spoken"],"說：speak 的過去式是 spoke，過去分詞是 spoken"],[9,"steal → stole → stolen","stole",["stealed","steal","stolen"],"偷：steal 的過去式是 stole，過去分詞是 stolen"],[9,"break → broke → broken","broke",["breaked","break","broken"],"打破：break 的過去式是 broke，過去分詞是 broken"],[9,"take → took → taken","took",["takeed","take","taken"],"拿：take 的過去式是 took，過去分詞是 taken"],[9,"shake → shook → shaken","shook",["shakeed","shake","shaken"],"搖動：shake 的過去式是 shook，過去分詞是 shaken"],[9,"tear → tore → torn","tore",["teared","tear","torn"],"撕開：tear 的過去式是 tore，過去分詞是 torn"],[9,"wear → wore → worn","wore",["weared","wear","worn"],"穿：wear 的過去式是 wore，過去分詞是 worn"],[9,"blow → blew → blown","blew",["blowed","blow","blown"],"吹：blow 的過去式是 blew，過去分詞是 blown"],[9,"draw → drew → drawn","drew",["drawed","draw","drawn"],"畫：draw 的過去式是 drew，過去分詞是 drawn"],[9,"fly → flew → flown","flew",["flyed","fly","flown"],"飛：fly 的過去式是 flew，過去分詞是 flown"],[9,"grow → grew → grown","grew",["growed","grow","grown"],"生長：grow 的過去式是 grew，過去分詞是 grown"],[9,"know → knew → known","knew",["knowed","know","known"],"知道：know 的過去式是 knew，過去分詞是 known"],[9,"throw → threw → thrown","threw",["throwed","throw","thrown"],"丟：throw 的過去式是 threw，過去分詞是 thrown"],[9,"drive → drove → driven","drove",["driveed","drive","driven"],"開車：drive 的過去式是 drove，過去分詞是 driven"],[9,"ride → rode → ridden","rode",["rideed","ride","ridden"],"騎：ride 的過去式是 rode，過去分詞是 ridden"],[9,"rise → rose → risen","rose",["riseed","rise","risen"],"上升：rise 的過去式是 rose，過去分詞是 risen"],[9,"write → wrote → written","wrote",["writeed","write","written"],"寫：write 的過去式是 wrote，過去分詞是 written"],[9,"show → showed → shown","showed",["show","shown","showeded"],"出示：show 的過去式是 showed，過去分詞是 shown"],[9,"sew → sewed → sewn","sewed",["sew","sewn","seweded"],"縫：sew 的過去式是 sewed，過去分詞是 sewn"]]};
-const GOOD=['太棒了！','答對了！','好厲害！','你是天才！','完全正確！'];
+const GOOD=['太棒了！','答對了！','好厲害！','你是天才！','完全正確！','耳朵好靈！','越來越厲害了！','你做到了！'];
+const RETRY=['差一點！再試一次 💪','快到了！再聽一次 👂','沒關係，換一個試試 🙂'];
+const nCh=()=>AGES[S.age].ch||4;
 
 /* ---- saved progress, one per age ---- */
-let D={6:{coins:0,st:[]},8:{coins:0,st:[]},11:{coins:0,st:[]},12:{coins:0,st:[]},set:0};
+let D={6:{coins:0,st:[]},8:{coins:0,st:[]},11:{coins:0,st:[]},12:{coins:0,st:[]},set:0,ph:'both',best:{}};
 try{Object.assign(D,JSON.parse(localStorage.getItem('phx2')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('phx2',JSON.stringify(D))}catch(e){}};
 useMat(D.mat||'ph');
@@ -378,24 +463,51 @@ const pool=()=>ALL.filter(x=>SETS[S.set].units.includes(x.u));
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const inSent=x=>new RegExp('\\b'+reEsc(x.w),'i').test(x.s);
 const gramPool=()=>(GRAM[MAT.slice(2)]||[]).map((g,i)=>({u:g[0],s:g[1],w:g[2],o:g[3],zh:g[4],sz:'',e:'📝',k:'g:'+MAT+i})).filter(x=>SETS[S.set].units.includes(x.u));
-const poolFor=k=>k==='gram'?gramPool():pool().filter(x=>k==='rocket'?/^[a-z]+$/i.test(x.w):k==='sent'?inSent(x):true);
+const wc=s=>s.trim().split(/\s+/).length;
+const sylOk=x=>/^[a-z]+$/i.test(x.w)&&PHON[x.w]&&!PHON[x.w][3]&&PHON[x.w][2]<=(AGES[S.age].maxSyl||4);
+/* 拍拍鼓：如果這一課全是一個音節的字，從同一套教材別課借幾個 2～3 音節的字，答案才不會永遠是 1 */
+function sylPool(){const P=pool().filter(sylOk);if(new Set(P.map(x=>PHON[x.w][2])).size>1)return P;
+ const n=AGES[S.age].n,more=shuf(ALL.filter(x=>sylOk(x)&&PHON[x.w][2]>1&&!P.includes(x))).slice(0,Math.ceil(n/2));return more.length?[...shuf(P).slice(0,n-more.length),...more]:P}
+const poolFor=k=>{if(NG[k]&&NG[k].pool)return NG[k].pool();if(k==='syl')return sylPool();const A=AGES[S.age];return k==='gram'?gramPool():pool().filter(x=>k==='rocket'?/^[a-z]+$/i.test(x.w)&&(!A.easy||x.w.length<=9):k==='sent'?inSent(x):
+ k==='syl'?sylOk(x):k==='phon'?!!PHON[x.w]&&(S.age==12||wc(x.w)<=2):k==='order'?wc(x.s)>=3&&wc(x.s)<=(A.maxSen||9):true)};
 function gamesFor(){return AGES[S.age].games.filter(g=>(g!=='blend'||ALLB.length)&&(g!=='gram'||GRAM[MAT.slice(2)]))}
 function alertMsg(t){const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="sheet" role="alertdialog"><p style="font-size:18px;font-weight:700;margin:4px 0 12px">${esc(t)}</p><div class="acts"><button class="btn">好</button></div></div>`;document.body.appendChild(d);d.onclick=e=>{if(e.target===d||e.target.closest('button'))d.remove()}}
 const haveCnt=()=>{const h=new Set(me().st);return ALL.filter(x=>h.has(x.k)).length};
 
 /* ---- speech + sounds ---- */
 let voice=null;
-const SPD={slow:{m:.7,t:'🐢 慢'},normal:{m:1,t:'🚶 正常'},fast:{m:1.3,t:'🐇 快'}},SPK=['slow','normal','fast'];
+/* 三種速度拉開差距；「慢」另外在字和字之間停一下，就算聲音本身不太會變慢，也聽得出差別 */
+const SPD={slow:{m:.55,t:'🐢 慢'},normal:{m:.9,t:'🚶 正常'},fast:{m:1.25,t:'🐇 快'}},SPK=['slow','normal','fast'];
 let spd=SPD[D.spd]?D.spd:'normal';const slow=()=>spd==='slow';
 function setSpd(k){spd=k;D.spd=k;save();$('hSlow').textContent=SPD[k].t;document.querySelectorAll('[data-o=spd]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k))}
 /* voice: the person's choice first, else the clearest-sounding voice the device has */
-const vScore=v=>(/natural|online|neural|premium|enhanced/i.test(v.name)?100:0)+(/^Google US English/i.test(v.name)?90:0)+(/^Google UK English Female/i.test(v.name)?60:0)+(/Samantha|Ava|Allison|Susan|Aria|Jenny|Emma|Ana\b/i.test(v.name)?50:0)+(/Zira/i.test(v.name)?20:0)+(/en-US/i.test(v.lang)?10:/en-GB/i.test(v.lang)?6:0)+(v.localService?0:5);
-const enVoices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a))}catch(e){return[]}};
+const vScore=v=>(/natural|online|neural|premium|enhanced/i.test(v.name)?100:0)+(/^Google US English/i.test(v.name)?90:0)+(/Samantha|Ava|Allison|Susan|Aria|Jenny|Emma|Ana\b/i.test(v.name)?50:0)+(/Zira/i.test(v.name)?20:0)+(/en-US/i.test(v.lang)?10:0)+(v.localService?0:5);
+/* 牛津美式：只用美國英語（en-US）的聲音，英國、澳洲的聲音不列出來；裝置完全沒有美式聲音時才退回其他英文 */
+const isUS=v=>/^en[-_]US/i.test(v.lang);
+const enVoices=()=>{try{const a=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)),us=a.filter(isUS);return(us.length?us:a).sort((a,b)=>vScore(b)-vScore(a))}catch(e){return[]}};
 const pickVoice=()=>{const v=enVoices();voice=v.find(x=>x.name===D.voice)||v[0]||null;const pn=$('vlist');if(pn)drawVoices()};
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(t,o={}){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(/^[a-z]{2,}$/i.test(t)?t+'.':t);u.lang='en-US';if(voice)u.voice=voice;u.rate=Math.min(2,(o.r||1)*(S.age==6?.75:.85)*SPD[spd].m);if(o.start)u.onstart=o.start;if(o.end){u.onend=o.end;u.onerror=o.end}speechSynthesis.speak(u)}
-const speak=(t,o)=>{try{speechSynthesis.cancel()}catch(e){}say(t,o)};
-function spell(word,box){try{speechSynthesis.cancel()}catch(e){}const els=box?[...box.querySelectorAll('.lt')]:[];
+let SQ=[],sBusy=false,sTok=0;
+function sCancel(){sTok++;SQ=[];sBusy=false;try{speechSynthesis.cancel()}catch(e){}}
+const rateFor=o=>{const k=o.spd||spd;return Math.max(.3,Math.min(2,(o.r||1)*SPD[k].m*(S.age==6?.85:1)))};
+function say(t,o={}){if(!('speechSynthesis' in window))return;t=String(t).trim();if(!t)return;
+ const ws=t.split(/\s+/),k=o.spd||spd;
+ /* 慢速：句子切成 2–3 個字一小段，段和段之間停一下（保留自然語調，不會一個字一個字很機械） */
+ const gs=[];let g=[];ws.forEach((w,i)=>{g.push(w);if(/[,.;:!?]$/.test(w)||g.length>=3||(ws.length<=4&&g.length>=2)){gs.push(g.join(' '));g=[]}});if(g.length)gs.push(g.join(' '));
+ const items=k==='slow'&&!o.whole&&gs.length>1?gs.map((w,i)=>({t:w,o:{r:o.r,spd:o.spd,start:i?null:o.start,end:i===gs.length-1?o.end:null},gap:i<gs.length-1?320:0})):[{t:/^[a-z]{2,}$/i.test(t)?t+'.':t,o,gap:0}];
+ SQ.push(...items);pump()}
+function pump(){if(sBusy||!SQ.length)return;const it=SQ.shift(),tok=sTok;sBusy=true;
+ const u=new SpeechSynthesisUtterance(it.t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rateFor(it.o);
+ let done=false,poll=null;const fin=()=>{if(done)return;done=true;clearTimeout(guard);clearInterval(poll);if(tok!==sTok)return;it.o.end&&it.o.end();setTimeout(()=>{if(tok!==sTok)return;sBusy=false;pump()},it.gap||20)};
+ u.onstart=()=>{if(tok===sTok&&it.o.start)it.o.start()};u.onend=fin;u.onerror=fin;
+ const guard=setTimeout(fin,(it.t.length*180)/u.rate+2500),t0=Date.now();
+ /* 有些手機唸完不會通知，所以每 0.25 秒看一下是不是已經唸完 */
+ if(typeof speechSynthesis.speaking==='boolean')poll=setInterval(()=>{if(Date.now()-t0>900&&!speechSynthesis.speaking&&!speechSynthesis.pending)fin()},250);
+ try{speechSynthesis.speak(u)}catch(e){fin()}}
+/* 估計一句話要唸多久（慢速會切段停頓），自動跳下一題時不要切斷句子 */
+const estMs=t=>{const n=String(t).split(/\s+/).length,r=rateFor({});return Math.max(9000,String(t).length*95/r+(spd==='slow'?Math.ceil(n/2.5)*420:0)+3000)};
+const speak=(t,o)=>{sCancel();say(t,o)};
+function spell(word,box){sCancel();const els=box?[...box.querySelectorAll('.lt')]:[];
  word.split('').forEach((c,k)=>c!==' '&&say(c.toUpperCase(),{r:.9,start:()=>{els.forEach(e=>e.classList.remove('on'));els[k]&&els[k].classList.add('on')}}));
  say(word,{start:()=>els.forEach(e=>e.classList.remove('on'))})}
 let ac=null;
@@ -419,6 +531,14 @@ function openSet(){const d=document.createElement('div');d.className='modal';d.i
   <div class="shead"><b>🔊 聲音與速度</b><button class="btn w" id="setx" aria-label="關閉">✕</button></div>
   <p class="slab">速度</p>
   <span class="seg">${SPK.map(k=>`<button data-o="spd" data-v="${k}" aria-pressed="${k===spd}">${SPD[k].t}</button>`).join('')}</span>
+  <div class="acts" style="margin-top:6px"><button class="btn b" id="spdtest">⏱️ 測一下三種速度</button></div>
+  <p class="tip" id="spdres" aria-live="polite"></p>
+  <p class="slab">家長：新遊戲</p>
+  <div class="acts"><button class="btn w" id="allopen">${D.allOpen?'🔒 改回：新遊戲要用金幣兌換':'🔓 新遊戲先全部打開（家長試玩用）'}</button></div>
+  <p class="tip">平常新遊戲是鎖著的，孩子存夠金幣再自己挑一個打開（每款 30 枚）。</p>
+  <p class="slab">音標（參考蕭博士 SoR 雙語音標的原則；符號先用 KK＋注音近似）</p>
+  <span class="seg">${Object.keys(PHM).map(k=>`<button data-o="ph" data-v="${k}" aria-pressed="${k===(D.ph||'both')}">${PHM[k]}</button>`).join('')}</span>
+  <p class="tip">例：truck ${phonHTML('truck','both','inline')}　括號裡的子音唸輕輕的，★ 是中文沒有的音。</p>
   <p class="slab">聲音（點一下會念 truck 試聽，選最清楚的）</p>
   <div class="vlist" id="vlist"></div>
   <div class="acts"><button class="btn y" id="vtest">🔊 試聽：truck · clock · black</button></div>
@@ -427,10 +547,23 @@ function openSet(){const d=document.createElement('div');d.className='modal';d.i
  document.body.appendChild(d);drawVoices();
  const close=()=>{d.remove();document.removeEventListener('keydown',esc1)};const esc1=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc1);
  d.onclick=e=>{if(e.target===d)close()};$('setx').onclick=close;
- d.querySelectorAll('[data-o=spd]').forEach(b=>b.onclick=()=>{setSpd(b.dataset.v);speak('truck')});
- $('vtest').onclick=()=>{try{speechSynthesis.cancel()}catch(e){};['truck','clock','black'].forEach(w=>say(w))};
+ d.querySelectorAll('[data-o=spd]').forEach(b=>b.onclick=()=>{setSpd(b.dataset.v);speak('I like to read books.')});
+ d.querySelectorAll('[data-o=ph]').forEach(b=>b.onclick=()=>{D.ph=b.dataset.v;save();d.querySelectorAll('[data-o=ph]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('spdtest').onclick=()=>speedTest();
+ $('allopen').onclick=()=>{D.allOpen=!D.allOpen;save();$('allopen').textContent=D.allOpen?'🔒 改回：新遊戲要用金幣兌換':'🔓 新遊戲先全部打開（家長試玩用）'};
+ $('vtest').onclick=()=>{sCancel();;['truck','clock','black'].forEach(w=>say(w))};
  $('setx').focus();
 }
+/* 實際量三種速度唸同一句要多久，確認真的有變慢、變快 */
+function speedTest(){const out=$('spdres'),line='I like to read books with my friends.',res={};if(!('speechSynthesis' in window)){out.textContent='這台裝置沒有語音功能。';return}
+ sCancel();const tok=sTok;out.textContent='正在唸三次：慢、正常、快…';
+ const watch=setInterval(()=>{if(sTok!==tok){clearInterval(watch);out.textContent='測量被打斷了，再按一次就好。'}},300);
+ const run=i=>{if(sTok!==tok)return;if(i>=SPK.length){clearInterval(watch);
+   if(SPK.some(k=>!res[k])){out.textContent='這個聲音沒辦法量時間，請用耳朵聽聽看三種速度有沒有不一樣。';return}
+   const r=k=>(res[k]/1000).toFixed(1);let msg=`整句不停頓：🐢 慢 ${r('slow')} 秒 · 🚶 正常 ${r('normal')} 秒 · 🐇 快 ${r('fast')} 秒。`;
+   if(!(res.slow>res.normal*1.3))msg+='這個聲音不太會變慢（慢速還是會在字和字之間停一下），可以換一個聲音試試。';else if(!(res.fast<res.normal*.85))msg+='這個聲音不太會變快，可以換一個聲音試試。';else msg+='三種速度都有差別 👍';
+   out.textContent=msg;return}
+  const k=SPK[i];let t0=0;say(line,{spd:k,whole:true,start:()=>{t0=performance.now()},end:()=>{res[k]=t0?performance.now()-t0:0;setTimeout(()=>run(i+1),400)}})};run(0)}
 function drawVoices(){const el=$('vlist');if(!el)return;const v=enVoices();
  el.innerHTML=v.length?v.map((x,i)=>`<button data-i="${i}" aria-pressed="${voice&&x.name===voice.name}">${esc(x.name.replace(/^Microsoft |^Google /,'').replace(/ - English.*| \(.*?English.*?\)/,''))}<small>${esc(x.lang)}${/natural|online|neural/i.test(x.name)?' · 自然':''}${i===0?' · 推薦':''}</small></button>`).join(''):'<p>這個瀏覽器沒有提供英文語音。</p>';
  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;voice=v[+b.dataset.i];D.voice=voice.name;save();drawVoices();speak('truck')};
@@ -448,24 +581,25 @@ function home(){S.age=null;view(`
  <div id="inst"></div>
  <p class="note">每個年齡的金幣和貼紙分開記錄，兄弟姊妹可以各玩各的。發音使用裝置內建的英文語音；沒聲音時請確認不是靜音模式。</p>`);
  installTip();
- $('stage').querySelectorAll('.age').forEach(b=>b.onclick=()=>{enterAge(+b.dataset.a);speak('Hello!');menu()});
+ $('stage').querySelectorAll('.age').forEach(b=>b.onclick=()=>{enterAge(+b.dataset.a);speak("Let's play and learn!");menu()});
 }
 /* ---- menu ---- */
-function menu(){stopRead();if(R){clearTimeout(R.auto);R.gone=true}const A=AGES[S.age],ow=MAT!=='ph',empty=!SETS[S.set].cnt;view(`
+function menu(){stopRead();if(R){clearTimeout(R.auto);R.gone=true;if(R.cleanup){R.cleanup();R.cleanup=null}}const A=AGES[S.age],ow=MAT!=='ph',empty=!SETS[S.set].cnt;view(`
  <div class="welcome">${MASCOT}<p><b>${A.hero} ${A.name}</b>，選教材和課次，再選一個遊戲！</p></div>
  <div class="matbar">${A.ph?`<span class="seg mats" role="group" aria-label="教材"><button data-m="ph" aria-pressed="${!ow}">🔤 Phonics</button><button data-m="ow" aria-pressed="${ow}">🌍 Our World</button></span>`:'<span class="mtag">🌍 Our World</span>'}
   ${ow?`<span class="seg lvls" role="group" aria-label="Our World 第幾冊">${A.lv.map(n=>`<button data-l="${n}" aria-pressed="${MAT==='ow'+n}">${OW[n].lb||n}${owReady(n)?'':'<small>準備中</small>'}</button>`).join('')}</span>`:''}</div>
  <div class="units" id="units">${SETS.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===S.set}"${s.cnt?'':' class="soon"'}>${esc(s.n)}<small>${esc(s.cnt?s.sub:'準備中')}</small></button>`).join('')}</div>
  ${empty?`<p class="soonmsg">📷 ${esc(matName(MAT))} ${esc(SETS[S.set].n)} 的單字還在準備中，先選其他課或 Phonics 玩玩看！</p>`:''}
- <div class="games${empty?' off':''}">${gamesFor().map(g=>`<button class="game${g==='book'||g==='learn'?' star':''}" data-g="${g}"><span class="ge">${G[g].e}</span><b>${G[g].t}</b><span>${g==='memory'?(S.age==6?'翻牌找出一樣的兩張':'把圖和英文字配成一對'):G[g].d}</span></button>`).join('')}</div>
+ ${piggy()}<div class="games${empty?' off':''}">${gamesFor().map(g=>`<button class="game${g==='book'||g==='learn'?' star':''}${NEWG.includes(g)?' new':''}${isLocked(g)?' lock'+(me().coins>=unlockCost()?' can':''):''}" data-g="${g}"${isLocked(g)?` aria-label="${G[g].t}，還沒打開，要 ${unlockCost()} 枚金幣"`:''}>${isLocked(g)?`<span class="lk">🔒 ${unlockCost()}</span>`:''}<span class="ge">${G[g].e}</span><b>${G[g].t}</b><span>${g==='memory'?(S.age==6?'翻牌找出一樣的兩張':'把圖和英文字配成一對'):G[g].d}</span></button>`).join('')}</div>
  <p class="keys">⌨️ 電腦鍵盤：1–4 選答案、空白鍵再聽一次、H 看答案、Enter 下一題</p>`);
  $('units').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set=+b.dataset.s;S.i=0;D.sets=D.sets||{};D.sets[MAT]=S.set;if(MAT==='ph')D.set=S.set;save();menu()};
  $('stage').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='ph'&&MAT!=='ph')switchMat('ph');else if(m==='ow'&&MAT==='ph'){const l=(D.lvBy||{})[S.age];switchMat('ow'+(A.lv.map(String).includes(String(l))?l:A.lv[0]))}menu()});
  $('stage').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{switchMat('ow'+b.dataset.l);menu()});
  const cur=$('units').querySelector('[aria-pressed=true]');if(cur)cur.scrollIntoView({inline:'center',block:'nearest'});
- $('stage').querySelector('.games').onclick=e=>{const b=e.target.closest('.game');if(!b)return;const g=b.dataset.g;
+ $('stage').querySelector('.games').onclick=e=>{const b=e.target.closest('.game');if(!b)return;const g=b.dataset.g;if(isLocked(g)){unlockAsk(g);return}
   if(empty&&g!=='book')return;if(g==='rocket'&&!poolFor('rocket').length){alertMsg('這一課沒有適合拼字的單字（都是片語），換個遊戲玩吧！');return}
-  if(g==='learn')learn();else if(g==='book')book();else if(g==='memory')memory();else if(g==='speed')speed();else start(g)};
+  if((['syl','phon','order'].includes(g)||(NG[g]&&NG[g].pool))&&!poolFor(g).length){alertMsg('這一課沒有適合這個遊戲的單字，換個遊戲玩吧！');return}
+  if(g==='learn')learn();else if(g==='book')book();else if(g==='memory')memory();else if(g==='speed')speed();else if(g==='echo')echo();else if(NGRUN[g])NGRUN[g]();else start(g)};
 }
 
 /* ---- learn ---- */
@@ -474,13 +608,14 @@ function wordHTML(x){const p=x.bl?x.w.indexOf(x.bl):-1;let k=0;
  return x.w.split(' ').map(wd=>{const s=`<span class="wd">${wd.split('').map(c=>{const i=k++;return `<span class="lt${p>-1&&i>=p&&i<p+x.bl.length?' bl':''}">${esc(c)}</span>`}).join('')}</span>`;k++;return s}).join('<span class="lt sp"> </span>')}
 const markS=(s,w)=>esc(s).replace(new RegExp('\\b('+reEsc(esc(w))+'\\w*)','i'),'<b>$1</b>');
 let RD={on:false,tok:0,sent:true,times:1};
-function stopRead(){if(!RD.on)return;RD.on=false;RD.tok++;try{speechSynthesis.cancel()}catch(e){}}
+function stopRead(){if(!RD.on)return;RD.on=false;RD.tok++;sCancel();}
 function learn(){const P=pool();S.i=Math.min(S.i,P.length-1);const x=P[S.i];view(`<div class="lrn"><div class="lrnL">
  ${RD.on?`<div class="playbar" role="status" aria-live="polite"><span class="pt">🔊 唸到第 <b>${S.i+1}</b> / ${P.length} 個：<b class="en">${esc(x.w)}</b><span class="phase" id="phase">單字</span></span><button class="btn r" id="stop">⏹ 停止</button><div class="pg"><i style="width:${(S.i+1)/P.length*100}%"></i></div></div>`:''}
  <div class="card${RD.on?' reading':''}">
   <button class="pic" id="lp" aria-label="聽發音">${x.e}</button>
   <div class="word en" id="lw" style="--len:${Math.max(6,x.w.length)}">${wordHTML(x)}</div>
-  <div class="zh">${esc(x.zh)}</div>
+  ${phonHTML(x.w)}
+  <div class="zh">${esc(x.zh)}</div>${starTips(x.w)}
   <div class="acts"><button class="btn" id="b1">🔊 發音</button><button class="btn y" id="b2">🔤 拼字</button><button class="btn r" id="b3">💬 例句</button></div>
   <div class="sent"><div class="s">${markS(x.s,x.w)}</div><div class="tw">${esc(x.sz)}</div></div>
   <div class="nav"><button class="btn w" id="pv">◀ 上一個</button><span class="count">${S.i+1} / ${P.length}</span><button class="btn w" id="nx">下一個 ▶</button></div>
@@ -511,17 +646,17 @@ function readAll(from){
   const parts=[];for(let t=0;t<RD.times;t++)parts.push(x.w);if(RD.sent)parts.push(x.s);
   let fired=false;const next=()=>{if(fired||tok!==RD.tok)return;fired=true;clearTimeout(guard);
    setTimeout(()=>{if(tok!==RD.tok)return;if(S.i+1>=P.length){RD.on=false;RD.tok++;learn();sfx.win();const f=$('lw');return}S.i++;step()},700)};
-  try{speechSynthesis.cancel()}catch(e){}
+  sCancel();
   const mark=s=>{if(tok!==RD.tok)return;const b=q('.sent'),c=q('.card'),ph=$('phase');if(b)b.classList.toggle('speaking',s);if(c)c.classList.toggle('saysent',s);if(ph)ph.textContent=s?'例句':'單字'};
   parts.forEach((t,k)=>{const isS=RD.sent&&k===parts.length-1;const o={start:()=>mark(isS)};if(k===parts.length-1)o.end=next;say(t,o)});
-  const est=parts.join(' ').length*(slow()?160:100)+1500*parts.length+2500;
+  const est=parts.join(' ').length*(slow()?260:110)/SPD[spd].m+1500*parts.length+2500;
   const guard=setTimeout(next,est);
   if(!('speechSynthesis' in window))next();
  };
  step();
 }
 /* ---- sticker book ---- */
-function book(){const have=new Set(me().st);view(`
+function book(){if(R&&R.cleanup){R.cleanup();R.cleanup=null}const have=new Set(me().st);view(`
  <h2>📒 ${esc(matName(MAT))} 貼紙簿 ${haveCnt()} / ${ALL.length}</h2>
  <p style="margin:0;color:var(--soft)">沒有看答案、一次就答對，就能得到那個字的貼紙。點貼紙聽發音！</p>
  <div class="book">${UNITS.map((u,i)=>!u.w.length?'':`<h3>${esc(u.n)}　${esc(u.sub)}</h3><div class="stk">${ALL.filter(x=>x.u===i).map(x=>`<button class="st${have.has(x.k)?' have':''}" data-w="${have.has(x.k)?esc(x.w):''}" aria-label="${have.has(x.k)?esc(x.w):'還沒收集'}">${have.has(x.k)?`<span>${x.e}<small>${esc(x.w)}</small></span>`:''}</button>`).join('')}</div>`).join('')}</div>
@@ -533,20 +668,38 @@ function book(){const have=new Set(me().st);view(`
 /* ---- question games ---- */
 let R=null;
 function opts(x,n){const same=shuf(ALL.filter(y=>y.u===x.u&&y.w!==x.w)),other=shuf(pool().filter(y=>y.u!==x.u));return shuf([x,...[...same,...other].slice(0,n-1)])}
-function start(kind){const A=AGES[S.age];R={kind,seq:0,bseq:0,list:shuf(poolFor(kind)).slice(0,A.n),k:0,right:0,coins:0,newSt:[],miss:[]};if(!R.list.length){alertMsg('這一課沒有適合這個遊戲的單字，換個遊戲玩吧！');return}ask()}
+/* 暖身：每一關前兩題先放已經會的字（拿過貼紙），先成功再挑戰 */
+/* 金幣兌換新遊戲：新遊戲先鎖著，存夠金幣，由孩子自己挑一個打開。
+   價錢：每款 30 枚（和國小學習闖關的新遊戲一樣）；打開了就不會再鎖。家長可以在設定裡先全部打開。 */
+const unl=()=>{const m=me();m.un=m.un||[];return m.un};
+const isLocked=g=>NEWG.includes(g)&&!D.allOpen&&!unl().includes(g);
+const unlockCost=()=>30;
+function piggy(){const lk=gamesFor().filter(isLocked);if(!lk.length)return'';const c=unlockCost(),h=me().coins;
+ return `<div class="piggy"><span>🐷 存錢筒 🪙 ${h}</span><div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${c}" aria-valuenow="${Math.min(h,c)}"><i style="width:${Math.min(100,h/c*100)}%"></i></div><span>${h>=c?'金幣夠了！點一個 🔒 遊戲，自己挑要打開哪一個':'再存 '+(c-h)+' 枚，就能挑一個新遊戲打開'}</span></div>`}
+function unlockAsk(g){const c=unlockCost(),have=me().coins,ok=have>=c;const d=document.createElement('div');d.className='modal';
+ d.innerHTML=`<div class="sheet" role="dialog" aria-label="打開新遊戲" style="text-align:center"><div style="font-size:64px">${G[g].e}</div><p style="font-size:21px;font-weight:900;margin:4px 0">${esc(G[g].t)}</p><p>${esc(G[g].d)}</p>
+  ${ok?`<p style="font-weight:700">要用 🪙 ${c} 枚金幣打開這個遊戲嗎？</p><div class="acts"><button class="btn w" data-x="no">再想想</button><button class="btn r" data-x="yes">🔓 打開！</button></div>`
+  :`<p style="font-weight:700">還差 🪙 ${c-have} 枚就能打開，多玩幾關就存到了！</p><div class="acts"><button class="btn" data-x="no">好</button></div>`}</div>`;
+ document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('[data-x]');if(e.target!==d&&!b)return;d.remove();
+  if(b&&b.dataset.x==='yes'&&me().coins>=c&&isLocked(g)){me().coins-=c;unl().push(g);save();hud();sfx.coin();menu();alertMsg('打開了！「'+G[g].t+'」可以玩囉 🎉')}}}
+function warm(P,n){const have=new Set(me().st),k=shuf(P.filter(x=>have.has(x.k))).slice(0,2),rest=shuf(P.filter(x=>!k.includes(x)));return [...k,...rest].slice(0,n)}
+function start(kind){const A=AGES[S.age];if(kind==='echo'){echo();return}if(NGRUN[kind]){NGRUN[kind]();return}const P=poolFor(kind);R={kind,bins:P.bins,first:0,seq:0,bseq:0,list:kind==='daily'?P:warm(P,A.n),k:0,right:0,coins:0,newSt:[],miss:[]};if(!R.list.length){alertMsg('這一課沒有適合這個遊戲的單字，換個遊戲玩吧！');return}ask()}
 function top(k,n){const pct=n?k/n:0;return `<div class="qtop"><button class="btn w" id="quit" aria-label="離開">✕</button>
  <div class="track"><div class="dots"></div><span class="hero" style="left:calc(14px + (100% - 58px) * ${pct})">${AGES[S.age].hero}</span><span class="chest">🎁</span></div>
- <span class="coin">🪙 ${me().coins}</span></div>`}
+ <button class="btn w qspd" id="qspd" aria-label="發音速度，現在是${SPD[spd].t}">${SPD[spd].t}</button><span class="coin">🪙 ${me().coins}</span></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#qspd');if(!b)return;const k=SPK[(SPK.indexOf(spd)+1)%3];setSpd(k);b.textContent=SPD[k].t;b.setAttribute('aria-label','發音速度，現在是'+SPD[k].t);
+ const x=R&&R.x;if(x&&!R.rec&&R.say)R.say();else if(x&&!R.rec)speak(R.kind==='order'||R.kind==='sent'||R.kind==='gram'?x.s:x.w)});
 function shell(talk,body,x,rep){view(`${top(R.k,R.list.length)}<div class="card"><div class="talk">${MASCOT}<p>${talk}</p>${rep?'<button class="btn rep" id="rep" aria-label="再聽一次">🔊</button>':''}</div>${body}
  <div class="fb" id="fb"></div><div class="acts" id="ctl"><button class="btn y" id="hint">💡 看答案</button></div></div>`,true);
  $('quit').onclick=()=>{stopTimer();menu()};
- $('hint').onclick=()=>{if(R.locked)return;R.hinted=true;R.hint();$('fb').className='fb';$('fb').textContent='答案在這裡！照著做做看 👀';speak(x.w)};
+ $('hint').onclick=()=>{if(R.locked)return;R.hinted=true;R.hint();$('fb').className='fb';$('fb').textContent='答案在這裡！照著做做看 👀';if(R.say)R.say();else if(R.kind!=='train')speak(x.w)};
 }
 function ask(){
- const x=R.list[R.k];R.locked=false;R.hinted=false;R.tries=0;R.x=x;
+ const x=R.list[R.k];R.locked=false;R.hinted=false;R.tries=0;R.x=x;R.say=null;R.txt=null;R.ans=null;
  const k=R.kind;
+ if(NG[k]&&NG[k].ask){NG[k].ask(x);return}
  if(k==='bubble'){
-  shell('聽一聽，戳破對的泡泡！',`<div class="bubbles">${opts(x,4).map(o=>`<button class="bub" data-a="${esc(o.w)}" aria-label="${esc(o.zh)}">${o.e}${MAT!=='ph'?`<span class="bz">${esc(o.zh)}</span>`:''}</button>`).join('')}</div>`,x,true);
+  shell('聽一聽，戳破對的泡泡！',`<div class="bubbles">${opts(x,nCh()).map(o=>`<button class="bub" data-a="${esc(o.w)}" aria-label="${esc(o.zh)}">${o.e}${MAT!=='ph'?`<span class="bz">${esc(o.zh)}</span>`:''}</button>`).join('')}</div>`,x,true);
   R.ans=x.w;R.hint=()=>{const b=q(`[data-a="${x.w}"]`);b.classList.add('glow');b.insertAdjacentHTML('beforeend',`<span class="hintword">${esc(x.w)}</span>`)};
   speak(x.w);$('rep').onclick=()=>speak(x.w);
   bindPick('.bubbles','.bub');
@@ -562,7 +715,7 @@ function ask(){
   bindPick('.blocks','.blk');
  }else if(k==='sent'){
   shell('句子少了一個字，是哪一個呢？',`<div class="sent" style="margin-top:4px"><div class="s" id="ss">${esc(x.s).replace(new RegExp('\\b'+reEsc(esc(x.w))+'\\w*','i'),'<i id="blank">_____</i>')}</div><div class="tw">${esc(x.sz)}</div></div>
-   <div class="choices">${opts(x,4).map(o=>`<button class="ch" data-a="${esc(o.w)}">${esc(o.w)}</button>`).join('')}</div>`,x,true);
+   <div class="choices">${opts(x,nCh()).map(o=>`<button class="ch" data-a="${esc(o.w)}">${esc(o.w)}</button>`).join('')}</div>`,x,true);
   R.ans=x.w;const rb=()=>speakBlank(x);rb();$('rep').onclick=rb;R.hint=()=>{q(`[data-a="${x.w}"]`).classList.add('glow');$('blank').textContent=x.w};
   R.onOk=()=>{$('ss').innerHTML=markS(x.s,x.w)};R.after=()=>speak(x.s);
   bindPick('.choices','.ch');
@@ -573,50 +726,54 @@ function ask(){
   R.onOk=()=>{$('ss').innerHTML=esc(x.s).replace(esc(x.w),'<b>'+esc(x.w)+'</b>')};R.after=()=>speak(x.s);
   bindPick('.choices','.ch');
  }else if(k==='rocket'){rocket(x)}
+ else if(k==='syl'){sylGame(x)}
+ else if(k==='phon'){phonGame(x)}
+ else if(k==='order'){orderGame(x)}
 }
 const q=s=>$('stage').querySelector(s);
 function speakBlank(x){
  const m=new RegExp('\\b'+reEsc(x.w)+'\\w*','i').exec(x.s);if(!m){speak(x.s);return}
  const a=x.s.slice(0,m.index).trim(),b=x.s.slice(m.index+m[0].length).trim(),id=++R.bseq;
  const ding=()=>{if(id!==R.bseq||R.locked)return;tone([1046]);if(/[a-z]/i.test(b))setTimeout(()=>{if(id===R.bseq&&!R.locked)say(b)},450)};
- try{speechSynthesis.cancel()}catch(e){}
+ sCancel();
  if(a)say(a,{end:()=>setTimeout(ding,150)});else ding();
 }
 function bindPick(wrap,sel){
  q(wrap).onclick=e=>{const b=e.target.closest(sel);if(!b||R.locked||b.disabled)return;
   if(b.dataset.a===R.ans){b.classList.add(R.kind==='bubble'?'pop':'ok');b.classList.remove('glow');resolve(true)}
   else{b.classList.add('no');b.disabled=true;R.tries++;
-   if(S.age==6&&R.tries<2){sfx.no();mood(false);$('fb').className='fb no';$('fb').textContent='差一點！再試一次 💪';speak(R.x.w)}
+   if(R.tries<2){sfx.no();mood(false);$('fb').className='fb no';$('fb').textContent=rnd(RETRY);if(R.say)R.say();else if(R.kind==='sent')speakBlank(R.x);else if(!['phon','gram','train'].includes(R.kind))speak(R.x.w)}
    else{const c=[...$('stage').querySelectorAll(sel)].find(b=>b.dataset.a===R.ans);c&&c.classList.add('ok');resolve(false)}}};
 }
 function resolve(ok){
  const x=R.x;R.locked=true;mood(ok);const fb=$('fb');
- const perfect=ok&&!R.hinted&&!R.tries;
- if(ok){R.right++;const c=perfect?2:1;R.coins+=c;me().coins+=c;sfx.ok();
-  fb.className='fb ok';fb.textContent=rnd(GOOD)+` +${c} 🪙`+(perfect&&!me().st.includes(x.k)?'　得到新貼紙！':'');
-  if(perfect&&!me().st.includes(x.k)){me().st.push(x.k);R.newSt.push(x)}
+ const perfect=ok&&!R.hinted&&!R.tries,real=!String(x.k).startsWith('ng:');
+ if(real){const m=me();m.mi=m.mi||[];const i=m.mi.indexOf(x.k);if(!perfect&&i<0){m.mi.push(x.k);if(m.mi.length>60)m.mi.shift()}else if(perfect&&i>=0){m.mi.splice(i,1);m.fixed=(m.fixed||0)+1}}
+ if(ok){R.right++;if(!R.tries)R.first=(R.first||0)+1;const c=perfect?2:1;R.coins+=c;me().coins+=c;sfx.ok();
+  fb.className='fb ok';fb.textContent=rnd(GOOD)+` +${c} 🪙`+(real&&perfect&&!me().st.includes(x.k)?'　得到新貼紙！':'');
+  if(real&&perfect&&!me().st.includes(x.k)){me().st.push(x.k);R.newSt.push(x)}
   R.onOk&&R.onOk();
  }else{sfx.no();R.miss.push(x);fb.className='fb no';fb.innerHTML=`沒關係！答案是 <b class="en">${esc(x.w)}</b>`;R.onOk&&R.onOk()}
  save();hud();q('.coin').textContent='🪙 '+me().coins;
  q('.card').classList.add('answered');
- fb.insertAdjacentHTML('beforeend',`<div class="ansrev ${ok?'ok':'no'}"><span class="ae">${x.e}</span><b class="en">${esc(x.w)}</b><span class="az">${esc(x.zh)}</span></div>`);
- const last=R.k+1>=R.list.length,text=R.kind==='sent'||R.kind==='gram'?x.s:x.w;
+ fb.insertAdjacentHTML('beforeend',`<div class="ansrev ${ok?'ok':'no'}"><span class="ae">${x.e}</span><b class="en">${esc(x.w)}</b><span class="az">${esc(x.zh)}</span>${R.kind==='gram'||R.kind==='order'?'':phonHTML(x.w,null,'mini')}</div>`);
+ const last=R.k+1>=R.list.length,text=R.txt||(R.kind==='sent'||R.kind==='gram'||R.kind==='order'?x.s:x.w);
  $('ctl').innerHTML=`<button class="btn w" id="again">🔊 再聽</button><button class="btn r auto" id="next" style="--cd:${ok?'2.6s':'4.2s'}">${last?'打開寶箱 🎁':'下一題 ▶'}</button>`;
  R.gone=false;
  const goNext=()=>{if(R.gone)return;R.gone=true;clearTimeout(R.auto);R.onOk=null;R.after=null;R.key=null;R.k++;last?finish():ask()};
  const autoGo=min=>{const id=++R.seq,t0=Date.now();clearTimeout(R.auto);
   const sched=()=>{if(id!==R.seq||R.gone)return;clearTimeout(R.auto);R.auto=setTimeout(goNext,Math.max(700,min-(Date.now()-t0)))};
-  setTimeout(()=>{if(id===R.seq&&!R.gone)speak(text,{end:sched})},350);R.auto=setTimeout(sched,9000)};
+  setTimeout(()=>{if(id===R.seq&&!R.gone)speak(text,{end:sched})},350);R.auto=setTimeout(sched,estMs(text))};
  const wait=ok?2000:3500;autoGo(wait);
  $('again').onclick=()=>autoGo(wait);
  $('next').onclick=goNext;
  $('next').focus({preventScroll:true});
  const h=q('.track .hero');if(h)h.style.left=`calc(14px + (100% - 58px) * ${(R.k+1)/R.list.length})`;
 }
-function rocket(x0){const x=Object.assign({},x0,{w:x0.w.toLowerCase()});
- const extra=shuf('abcdefghiklmnoprstuwy'.split('').filter(c=>!x.w.includes(c))).slice(0,2);
+function rocket(x0){const x=Object.assign({},x0,{w:x0.w.toLowerCase()}),easy=AGES[S.age].easy;
+ const extra=easy?[]:shuf('abcdefghiklmnoprstuwy'.split('').filter(c=>!x.w.includes(c))).slice(0,2);
  shell('聽發音，把字拼出來，讓火箭起飛！',`<div><span class="rocket" id="rk">🚀</span><span class="pic" style="font-size:70px;display:inline-block">${x.e}</span></div>
-  <div class="zh">${esc(x.zh)}</div>
+  <div class="zh">${esc(x.zh)}</div>${easy?phonHTML(x.w,null,'mini'):''}
   <div class="acts" style="margin-top:6px"><button class="btn" id="rep">🔊 再聽</button><button class="btn w" id="del">⌫ 刪除</button></div>
   <div class="slots en" id="slots" style="--n:${x.w.length}">${x.w.split('').map(()=>'<span></span>').join('')}</div>
   <div class="tiles en" id="tiles" style="--n:${x.w.length+2}">${shuf([...x.w,...extra]).map(c=>`<button class="tile" data-c="${c}">${c}</button>`).join('')}</div>`,x);
@@ -625,18 +782,25 @@ function rocket(x0){const x=Object.assign({},x0,{w:x0.w.toLowerCase()});
  const draw=()=>slots.forEach((s,k)=>s.textContent=typed[k]?typed[k].c:'');
  const glowNext=()=>{tiles.querySelectorAll('.glow').forEach(b=>b.classList.remove('glow'));if(!R.hinted)return;const n=x.w[typed.length];const b=[...tiles.children].find(b=>!b.disabled&&b.dataset.c===n);b&&b.classList.add('glow')};
  R.hint=()=>{slots.forEach((s,k)=>s.dataset.g=x.w[k]);glowNext()};
- const add=b=>{if(R.locked||typed.length>=x.w.length)return;b.disabled=true;b.classList.remove('glow');typed.push({c:b.dataset.c,b});say(b.dataset.c.toUpperCase());draw();
+ let miss=0;
+ const add=b=>{if(R.locked||typed.length>=x.w.length)return;
+  if(easy&&b.dataset.c!==x.w[typed.length]){R.tries++;miss++;sfx.no();b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450);$('fb').className='fb no';$('fb').textContent=miss>=2?'看發光的字母 ✨':'再找找看，你可以的！';if(miss>=2){R.hinted=R.hinted;const n=[...tiles.children].find(t=>!t.disabled&&t.dataset.c===x.w[typed.length]);n&&n.classList.add('glow')}return}
+  miss=0;$('fb').textContent='';b.disabled=true;b.classList.remove('glow');typed.push({c:b.dataset.c,b});say(b.dataset.c.toUpperCase());draw();
   if(typed.length===x.w.length){const ok=typed.map(t=>t.c).join('')===x.w;$('slots').classList.add(ok?'good':'bad');
    if(ok)setTimeout(()=>{const r=$('rk');r&&r.classList.add('fly')},150);
-   else{R.onOk=()=>setTimeout(()=>{slots.forEach((s,k)=>s.textContent=x.w[k]);$('slots').classList.replace('bad','good')},600)}
+   if(!ok&&!R.tries){R.tries++;sfx.no();mood(false);$('fb').className='fb no';$('fb').textContent='差一點！再拼一次 💪';R.locked=true;
+    setTimeout(()=>{if(!$('slots'))return;R.locked=false;$('slots').classList.remove('bad');while(typed.length&&!typed[typed.length-1].fixed)typed.pop().b.disabled=false;draw();speak(x.w)},900);return}
+   else if(!ok){R.onOk=()=>setTimeout(()=>{const sl=$('slots');if(!sl)return;slots.forEach((s,k)=>s.textContent=x.w[k]);sl.classList.replace('bad','good')},600)}
    resolve(ok)}else glowNext()};
  tiles.onclick=e=>{const b=e.target.closest('.tile');if(b&&!b.disabled)add(b)};
- $('del').onclick=()=>{if(R.locked||!typed.length)return;typed.pop().b.disabled=false;draw();glowNext()};
+ if(easy){const f=[...tiles.children].find(t=>t.dataset.c===x.w[0]);if(f){f.disabled=true;typed.push({c:x.w[0],b:f,fixed:true});draw()}}
+ $('del').onclick=()=>{if(R.locked||!typed.length||typed[typed.length-1].fixed)return;typed.pop().b.disabled=false;draw();glowNext()};
  R.key=e=>{if(R.locked)return;if(e.key==='Backspace'){$('del').click();return}const b=[...tiles.children].find(b=>!b.disabled&&b.dataset.c===e.key.toLowerCase());if(b)add(b)};
 }
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey)return;
- if(R&&R.key&&!R.locked){if(e.key==='Enter'||e.key===' '){if(e.key===' '){e.preventDefault();$('rep')&&$('rep').click()}return}R.key(e);return}
+ if(e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
+ if(R&&R.key&&!R.locked){if(e.key===' '||(e.key==='Enter'&&R.kind!=='syl')){if(e.key===' '){e.preventDefault();$('rep')&&$('rep').click()}return}R.key(e);return}
  const k=e.key;
  if(/^[1-4]$/.test(k)){const b=[...document.querySelectorAll('#stage [data-a]:not([disabled])')];const all=[...document.querySelectorAll('#stage [data-a]')];const t=all[+k-1];if(t&&b.includes(t))t.click();return}
  if(k===' '){const b=$('again')||$('rep');if(b){e.preventDefault();b.click()}return}
@@ -646,26 +810,33 @@ document.addEventListener('keydown',e=>{
 
 /* ---- end of round: treasure chest ---- */
 function finish(extra){
- const n=extra?extra.n:R.list.length,r=extra?extra.r:R.right,ratio=n?r/n:0,s=ratio>=.9?3:ratio>=.6?2:ratio>0?1:0;
+ const n=extra?extra.n:R.list.length,r=extra?extra.r:R.right,f=extra?r:(R.first||0),ratio=n?(f+(r-f)*.5)/n:0,s=ratio>=.9?3:ratio>=.6?2:1;
+ const firstLine=!extra&&r>f?`一次就答對 ${f} 題，再試一次又答對 ${r-f} 題`:'';
  const newSt=R?R.newSt:[],miss=R?R.miss:[],coins=R?R.coins:0;
+ const bk=[S.age,MAT,S.set,R&&R.kind].join('|');D.best=D.best||{};const prev=D.best[bk];const sc=extra&&extra.label&&R.kind==='memory'?-R.moves:r;
+ const m0=me();m0.pl=m0.pl||[];if(R&&R.kind&&!m0.pl.includes(R.kind))m0.pl.push(R.kind);if(spd==='slow')m0.slow=(m0.slow||0)+1;if(s===3)m0.three=(m0.three||0)+1;
+ const endLine=R&&NG[R.kind]&&NG[R.kind].fin?NG[R.kind].fin():'',nb=newBadges();save();
+ const better=prev!=null&&sc>prev,canUn=!!S.age&&gamesFor().some(isLocked)&&me().coins>=unlockCost();if(prev==null||sc>prev){D.best[bk]=sc;save()}
+ const pb=better?`🏅 新紀錄！比上次${R.kind==='memory'?'少走 '+(-prev-(-sc))+' 步':'多對 '+(sc-prev)+' 題'}`:prev!=null?(R.kind==='memory'?`上次最少 ${-prev} 步，再挑戰看看！`:`上次最好答對 ${prev} 題，再挑戰看看！`):'第一次挑戰完成，給自己拍拍手 👏';
  view(`<div class="card endc"><div class="endL">
-  <div class="talk">${MASCOT}<p>${s===3?'哇！你是單字小達人！':s===2?'好棒！再多練習會更厲害！':'沒關係，多玩幾次就會囉！'}</p></div>
+  <div class="talk">${MASCOT}<p>${s===3?'哇！你是單字小達人！':s===2?'好棒！再多練習會更厲害！':'你很勇敢，每一題都有試！多玩幾次就會囉！'}</p></div>
   <div class="pic">🎁</div>
   <div class="stars">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</div></div><div class="endR">
   <div class="word en score">${extra&&extra.label?extra.label:`${r} / ${n}`}</div>
   <div class="zh">這一關得到 🪙 ${coins} 枚金幣</div>
+  ${firstLine?`<p class="pb">${firstLine}</p>`:''}<p class="pb">${pb}</p>${endLine?`<p class="pb">${endLine}</p>`:''}${nb.map(b=>`<p class="pb">🏆 得到新徽章：${b[0]} ${b[1]}！</p>`).join('')}${canUn?'<p class="pb">🐷 金幣夠了！回選單挑一個新遊戲打開吧！</p>':''}
   ${newSt.length?`<p class="gl">🎉 新貼紙</p><div class="got">${newSt.map(x=>`<button data-w="${esc(x.w)}">${x.e} ${esc(x.w)}</button>`).join('')}</div>`:''}
   ${miss.length?`<p class="gl">🔁 再複習一下</p><div class="got">${miss.map(x=>`<button data-w="${esc(x.w)}">${x.e} ${esc(x.w)}</button>`).join('')}</div>`:''}
   <div class="acts"><button class="btn r" id="redo">🔁 再玩一次</button><button class="btn b" id="back">🎮 換個遊戲</button></div>
  </div></div>`,true);
  mood(s>=2);sfx.win();if(s>=2)confetti();
  $('stage').querySelectorAll('.got').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(b)speak(b.dataset.w)});
- const kind=R&&R.kind;$('redo').onclick=()=>kind==='memory'?memory():kind==='speed'?speed():start(kind);$('back').onclick=menu;
+ const kind=R&&R.kind;$('redo').onclick=()=>NGRUN[kind]?NGRUN[kind]():kind==='memory'?memory():kind==='speed'?speed():kind==='echo'?echo():start(kind);$('back').onclick=menu;
 }
 
 /* ---- memory ---- */
 function memory(){
- const A=AGES[S.age],words=shuf(pool()).slice(0,A.pairs);
+ const A=AGES[S.age],words=warm(pool(),A.pairs);
  const cards=shuf(words.flatMap(x=>S.age==6?[{x,f:'both'},{x,f:'both'}]:[{x,f:'pic'},{x,f:'word'}]));
  R={kind:'memory',list:words,k:0,right:0,coins:0,newSt:[],miss:[],moves:0,peeks:0};
  view(`${top(0,words.length)}<div class="card"><div class="talk">${MASCOT}<p>${S.age==6?'翻兩張牌，找出一樣的！':'把圖片和英文字配成一對！'}</p></div>
@@ -690,10 +861,10 @@ function memory(){
 /* ---- 60 second challenge ---- */
 let timer=null;const stopTimer=()=>{clearInterval(timer);timer=null;if(R){clearTimeout(R.auto);R.gone=true}};
 function speed(){
- const P=shuf(pool());let qi=0,left=60,combo=0;
+ const SEC=AGES[S.age].sec||60;const P=warm(pool(),999);let qi=0,left=SEC,combo=0;
  R={kind:'speed',list:P,k:0,right:0,coins:0,newSt:[],miss:[],tot:0};
  const next=()=>{const x=P[qi++%P.length];R.x=x;R.hinted=false;R.locked=false;
-  $('sq').innerHTML=`<div class="pic">${x.e}</div><div class="zh">${esc(x.zh)}</div><div class="choices">${opts(x,4).map(o=>`<button class="ch en" data-a="${esc(o.w)}">${esc(o.w)}</button>`).join('')}</div>`;speak(x.w)};
+  $('sq').innerHTML=`<div class="pic">${x.e}</div><div class="zh">${esc(x.zh)}</div><div class="choices">${opts(x,nCh()).map(o=>`<button class="ch en" data-a="${esc(o.w)}">${esc(o.w)}</button>`).join('')}</div>`;speak(x.w)};
  view(`<div class="qtop"><button class="btn w" id="quit" aria-label="離開">✕</button><div style="flex:1"><div class="timer"><i id="tb" style="width:100%"></i></div></div><span class="coin">🪙 ${me().coins}</span></div>
   <div class="card"><div class="talk">${MASCOT}<p>聽發音、看圖，選出英文字！</p><button class="btn rep" id="rep" aria-label="再聽一次">🔊</button></div><div class="combo" id="cb"></div><div id="sq"></div>
   <div class="fb" id="fb"></div><div class="acts" id="ctl"><button class="btn y" id="hint">💡 看答案</button></div></div>`,true);
@@ -707,9 +878,340 @@ function speed(){
   else{b.classList.add('no');q(`.ch[data-a="${x.w}"]`).classList.add('ok');combo=0;R.miss.push(x);sfx.no();mood(false);$('cb').textContent='';$('fb').className='fb no';$('fb').textContent='答案是 '+x.w;speak(x.w,{r:1.1})}
   save();hud();q('.coin').textContent='🪙 '+me().coins;setTimeout(()=>{if(timer)next()},b.dataset.a===x.w?550:1100)};
  next();
- const t0=Date.now();stopTimer();timer=setInterval(()=>{left=60-(Date.now()-t0)/1000;const tb=$('tb');if(!tb){stopTimer();return}tb.style.width=Math.max(0,left/60*100)+'%';
+ const t0=Date.now();stopTimer();timer=setInterval(()=>{left=SEC-(Date.now()-t0)/1000;const tb=$('tb');if(!tb){stopTimer();return}tb.style.width=Math.max(0,left/SEC*100)+'%';
   if(left<=0){stopTimer();R.miss=[...new Map(R.miss.map(x=>[x.w,x])).values()];finish({n:Math.max(R.tot,1),r:R.right,label:`答對 ${R.right} 題`})}},100);
 }
+
+/* ---- 🥁 音節拍拍鼓 ---- */
+function sylGame(x){const n=PHON[x.w][2],zys=PHON[x.w][1].split(' ');let c=0;
+ shell('聽一聽，一個音節拍一下鼓！',`<div class="pic" style="font-size:80px">${x.e}</div><div class="word en sylw">${esc(x.w)}</div><div class="zh">${esc(x.zh)}</div>
+  <div class="drumrow"><button class="drum" id="drum" aria-label="拍鼓">🥁</button><div class="beats" id="beats" aria-live="polite"></div></div>
+  <div class="acts"><button class="btn w" id="clr">↺ 重拍</button><button class="btn r" id="ok">好了！</button></div>`,x,true);
+ const draw=()=>{$('beats').innerHTML=Array.from({length:c},()=>'<i>●</i>').join('')||'<span>拍幾下？</span>'};draw();
+ speak(x.w);$('rep').onclick=()=>speak(x.w);
+ R.ans=n;R.hint=()=>{$('beats').innerHTML=zys.map(z=>`<i class="g">${z.replace(/\(([^)]*)\)/g,'$1').replace(/\*/g,'')}</i>`).join('')};
+ R.onOk=()=>{$('beats').innerHTML=zys.map(z=>`<i class="g">${z.replace(/\(([^)]*)\)/g,'$1').replace(/\*/g,'')}</i>`).join('');q('.sylw').insertAdjacentHTML('afterend',phonHTML(x.w,'both','mini'))};
+ $('drum').onclick=()=>{if(R.locked||c>=6)return;c++;tone([392+c*60]);const d=$('drum');d.classList.remove('hit');void d.offsetWidth;d.classList.add('hit');draw()};
+ $('clr').onclick=()=>{if(R.locked)return;c=0;draw()};
+ $('ok').onclick=()=>{if(R.locked||!c)return;if(c===n){resolve(true)}else{R.tries++;if(R.tries<2){sfx.no();mood(false);$('fb').className='fb no';$('fb').textContent=c<n?'好像少拍了，再聽一次 👂':'好像多拍了，再聽一次 👂';c=0;draw();speak(x.w,{spd:'slow'})}else resolve(false)}};
+ R.key=e=>{if(R.locked)return;if(e.key==='Enter'){$('ok').click();return}if(e.key==='d'||e.key==='D'||e.key==='ArrowDown')$('drum').click()};
+}
+/* ---- 🔤 音標解碼：看雙語音標，選出單字 ---- */
+function phonGame(x){const m=D.ph==='off'?'both':D.ph||'both';
+ shell('看音標唸唸看，是哪一個字呢？',`<div class="bigphon">${phonHTML(x.w,m)}</div>${starTips(x.w)}
+  <div class="choices phc">${opts(x,S.age==12?4:3).map(o=>`<button class="ch" data-a="${esc(o.w)}"><span class="pe">${o.e}</span><span class="en">${esc(o.w)}</span></button>`).join('')}</div>`,x,false);
+ R.ans=x.w;R.hint=()=>{q(`[data-a="${x.w}"]`).classList.add('glow');speak(x.w)};
+ $('ctl').insertAdjacentHTML('afterbegin','<button class="btn w" id="peek">🔊 偷聽一下</button>');
+ $('peek').onclick=()=>{if(R.locked)return;R.hinted=true;speak(x.w)};
+ bindPick('.choices','.ch');
+}
+/* ---- 🧱 句子排排站 ---- */
+function orderGame(x){const A=AGES[S.age],toks=x.s.trim().split(/\s+/),give=A.easy||S.age==8?1:0;
+ shell('把字排成正確的句子！',`<div class="pic" style="font-size:60px">${x.e}</div><div class="zh">${esc(x.sz)}</div>
+  <div class="oline en" id="ol"></div><div class="otiles en" id="ot">${shuf(toks.map((t,i)=>({t,i}))).map(o=>`<button class="otile" data-t="${esc(o.t)}">${esc(o.t)}</button>`).join('')}</div>`,x,true);
+ const ol=$('ol'),ot=$('ot');let k=0,miss=0;
+ const put=b=>{b.disabled=true;b.classList.add('used');ol.insertAdjacentHTML('beforeend',`<span>${esc(b.dataset.t)}</span>`);k++};
+ for(let i=0;i<give;i++){const b=[...ot.children].find(b=>!b.disabled&&b.dataset.t===toks[i]);b&&put(b)}
+ $('rep').onclick=()=>speak(x.s);speak(x.s);
+ R.ans='';R.hint=()=>{const b=[...ot.children].find(b=>!b.disabled&&b.dataset.t===toks[k]);b&&b.classList.add('glow')};
+ ot.onclick=e=>{const b=e.target.closest('.otile');if(!b||b.disabled||R.locked)return;
+  if(b.dataset.t===toks[k]){ot.querySelectorAll('.glow').forEach(g=>g.classList.remove('glow'));miss=0;put(b);$('fb').textContent='';tone([660+k*40]);if(k===toks.length){resolve(true)}}
+  else{R.tries++;miss++;sfx.no();b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450);$('fb').className='fb no';$('fb').textContent=miss>=2?'看發光的字 ✨':'再想想看，下一個字是什麼？';if(miss>=2)R.hint()}};
+}
+/* ---- 🎤 跟讀小麥克風：聽、錄自己、比一比（錄音只留在這台裝置的記憶體，離開就刪掉） ---- */
+function echo(){const A=AGES[S.age],list=warm(pool().filter(x=>wc(x.w)<=3),Math.min(5,A.n));
+ R={kind:'echo',list,k:0,right:0,coins:0,newSt:[],miss:[]};if(!list.length){alertMsg('這一課沒有適合跟讀的單字，換個遊戲玩吧！');return}
+ const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);let url=null,rec=null,stream=null,stopT=null;
+ const clean=()=>{clearTimeout(stopT);try{rec&&rec.state==='recording'&&rec.stop()}catch(e){}if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(url){URL.revokeObjectURL(url);url=null}};
+ R.cleanup=clean;
+ const step=()=>{clean();const x=list[R.k];R.x=x;
+  view(`${top(R.k,list.length)}<div class="card"><div class="talk">${MASCOT}<p>${canRec?'先聽一次，再按 🎙️ 錄下你的聲音！':'先聽一次，再跟著大聲唸！'}</p></div>
+   <div class="pic" style="font-size:80px">${x.e}</div><div class="word en">${esc(x.w)}</div>${phonHTML(x.w)}<div class="zh">${esc(x.zh)}</div>
+   <div class="acts"><button class="btn" id="hear">🔊 聽老師</button>${canRec?'<button class="btn r" id="rec">🎙️ 錄我的聲音</button><button class="btn b" id="mine" disabled>▶ 聽我的</button>':''}</div>
+   <div class="fb" id="fb"></div><div class="acts" id="ctl"><button class="btn y" id="done">😀 我唸好了</button></div></div>`,true);
+  $('quit').onclick=()=>{clean();menu()};
+  $('hear').onclick=()=>speak(x.w);speak(x.w);
+  if(canRec){$('rec').onclick=async()=>{if(rec&&rec.state==='recording'){rec.stop();return}
+    try{stream=stream||await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){$('fb').className='fb';$('fb').textContent='沒有麥克風權限也沒關係，跟著大聲唸就好！';$('rec').disabled=true;return}
+    const ch=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>ch.push(e.data);
+    rec.onstop=()=>{R.rec=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(ch,{type:rec.mimeType||'audio/webm'}));const r=$('rec');if(r){r.textContent='🎙️ 再錄一次';r.classList.remove('on')}const m=$('mine');if(m){m.disabled=false;m.click()}};
+    sCancel();rec.start();R.rec=true;$('rec').textContent='⏹ 錄好了';$('rec').classList.add('on');$('fb').className='fb';$('fb').textContent='🔴 錄音中…唸唸看！';stopT=setTimeout(()=>{try{rec.state==='recording'&&rec.stop()}catch(e){}},3500)};
+   $('mine').onclick=()=>{if(!url)return;$('fb').textContent='這是你的聲音！再聽聽老師的 👂';const a=new Audio(url);a.onended=()=>setTimeout(()=>speak(x.w),300);a.play().catch(()=>{})}}
+  $('done').onclick=()=>{R.right++;R.coins++;me().coins++;me().echoN=(me().echoN||0)+1;save();hud();sfx.coin();mood(true);R.k++;if(R.k>=list.length){clean();finish({n:list.length,r:list.length,label:`唸了 ${list.length} 個字`})}else step()};
+ };step();
+}
+/* 新遊戲資料：押韻字組、最小對比、魔法 e、母音組合、分類、音標例字、小故事（全部美式用字） */
+const NGD={"RH": [["at", [["cat", "🐱", "貓"], ["hat", "🎩", "帽子"], ["bat", "🦇", "蝙蝠"], ["rat", "🐀", "老鼠"]]], ["an", [["fan", "🪭", "扇子"], ["pan", "🍳", "平底鍋"], ["van", "🚐", "廂型車"], ["can", "🥫", "罐頭"]]], ["ig", [["pig", "🐷", "豬"], ["dig", "⛏️", "挖"], ["twig", "🌿", "小樹枝"]]], ["og", [["dog", "🐶", "狗"], ["frog", "🐸", "青蛙"], ["log", "🪵", "木頭"]]], ["en", [["hen", "🐔", "母雞"], ["ten", "🔟", "十"], ["pen", "🖊️", "筆"]]], ["ug", [["bug", "🐛", "蟲"], ["mug", "☕", "馬克杯"], ["hug", "🤗", "擁抱"], ["jug", "🫗", "水壺"]]], ["un", [["sun", "☀️", "太陽"], ["run", "🏃", "跑"], ["fun", "🎉", "好玩"]]], ["ake", [["cake", "🎂", "蛋糕"], ["snake", "🐍", "蛇"], ["lake", "🏞️", "湖"]]], ["ing", [["king", "👑", "國王"], ["ring", "💍", "戒指"], ["wing", "🪽", "翅膀"]]], ["ee", [["bee", "🐝", "蜜蜂"], ["tree", "🌳", "樹"], ["three", "3️⃣", "三"], ["knee", "🦵", "膝蓋"]]], ["ock", [["clock", "🕰️", "時鐘"], ["sock", "🧦", "襪子"], ["rock", "🪨", "石頭"], ["lock", "🔒", "鎖"]]], ["ar", [["car", "🚗", "車子"], ["star", "⭐", "星星"], ["jar", "🫙", "罐子"]]], ["ail", [["snail", "🐌", "蝸牛"], ["mail", "📬", "信件"], ["nail", "💅", "指甲"]]], ["oat", [["boat", "⛵", "船"], ["goat", "🐐", "山羊"], ["coat", "🧥", "外套"]]], ["ox", [["fox", "🦊", "狐狸"], ["box", "📦", "盒子"]]], ["ell", [["bell", "🔔", "鈴鐺"], ["shell", "🐚", "貝殼"]]], ["ish", [["fish", "🐟", "魚"], ["dish", "🍽️", "盤子"]]], ["ight", [["night", "🌙", "晚上"], ["light", "💡", "燈"], ["right", "✅", "對的"]]], ["ouse", [["house", "🏠", "房子"], ["mouse", "🐭", "老鼠"]]]], "MP": [["ship", "🚢", "船", "sheep", "🐑", "綿羊", "ɪi"], ["sit", "🪑", "坐", "seat", "💺", "座位", "ɪi"], ["fan", "🪭", "扇子", "van", "🚐", "廂型車", "fv"], ["best", "🥇", "最好的", "vest", "🦺", "背心", "bv"], ["boat", "⛵", "船", "vote", "🗳️", "投票", "bv"], ["think", "🤔", "想", "sink", "🚰", "水槽", "θs"], ["mouth", "👄", "嘴巴", "mouse", "🐭", "老鼠", "θs"], ["three", "3️⃣", "三", "tree", "🌳", "樹", "θt"], ["bad", "👎", "壞的", "bed", "🛏️", "床", "æɛ"], ["man", "👨", "男人", "men", "👬", "男人們", "æɛ"], ["pan", "🍳", "平底鍋", "pen", "🖊️", "筆", "æɛ"], ["light", "💡", "燈", "right", "✅", "對的", "lr"], ["lock", "🔒", "鎖", "rock", "🪨", "石頭", "lr"], ["glass", "🥛", "玻璃杯", "grass", "🌱", "草", "lr"], ["fly", "🪰", "蒼蠅", "fry", "🍟", "油炸", "lr"], ["cap", "🧢", "帽子", "cup", "🥤", "杯子", "æʌ"], ["hat", "🎩", "帽子", "hot", "🔥", "熱的", "æɑ"], ["sheep", "🐑", "綿羊", "cheap", "🏷️", "便宜的", "ʃtʃ"], ["wash", "🧼", "洗", "watch", "⌚", "手錶", "ʃtʃ"], ["bus", "🚌", "公車", "buzz", "🐝", "嗡嗡聲", "sz"], ["bag", "🎒", "書包", "back", "🔙", "後面", "gk"], ["dog", "🐶", "狗", "dock", "⚓", "碼頭", "gk"], ["full", "😋", "飽的", "fool", "🤡", "傻瓜", "ʊu"], ["pig", "🐷", "豬", "big", "🐘", "大的", "pb"]], "MOUTH": {"θs": ["th 和 s", "th：舌尖輕輕伸到上下牙齒中間吹氣；s：舌頭在牙齒後面，像蛇 sss"], "θt": ["th 和 t", "th：舌尖在牙齒中間吹氣，不要停；t：舌尖碰上排牙齒後面，很快彈開"], "fv": ["f 和 v", "兩個都是上排牙齒輕咬下唇；f 只吹氣，v 喉嚨要震動"], "bv": ["b 和 v", "b：兩片嘴唇合起來再打開；v：上排牙齒輕咬下唇，嘴唇不要合起來"], "æɛ": ["a（æ）和 e（ɛ）", "æ：嘴巴往兩邊拉、下巴往下張大；ɛ：嘴巴張小一點，像 ㄝ"], "lr": ["l 和 r", "l：舌尖頂住上排牙齒後面；r：舌尖往後捲，不碰任何地方，嘴唇有點圓"], "ɪi": ["短 i（ɪ）和長 ee（i）", "ɪ：短短、放鬆；i：嘴角往兩邊拉開，聲音拉長一點"], "ʃtʃ": ["sh 和 ch", "sh：一直吹氣，像「噓」；ch：先擋住再一下子放開，像打噴嚏的「ㄑ」"]}, "MAGIC": [["cap", "🧢", "帽子", "cape", "🦸", "披風"], ["kit", "🧰", "工具組", "kite", "🪁", "風箏"], ["hop", "🐇", "跳", "hope", "🙏", "希望"], ["cub", "🐻", "小熊", "cube", "🧊", "方塊"], ["tap", "🚰", "水龍頭", "tape", "📼", "膠帶"], ["pin", "📌", "圖釘", "pine", "🌲", "松樹"], ["not", "🚫", "不", "note", "🎵", "音符"], ["tub", "🛁", "浴缸", "tube", "🧪", "管子"], ["can", "🥫", "罐頭", "cane", "🦯", "手杖"], ["cut", "✂️", "剪", "cute", "🥰", "可愛"], ["bit", "🤏", "一點點", "bite", "😬", "咬"], ["rob", "🦹", "搶", "robe", "👘", "長袍"], ["mad", "😡", "生氣", "made", "🛠️", "做好了"], ["plan", "📝", "計畫", "plane", "✈️", "飛機"]], "VT": [["ai", [["rain", "🌧️", "雨"], ["train", "🚆", "火車"], ["snail", "🐌", "蝸牛"], ["paint", "🎨", "顏料"], ["tail", "🐕", "尾巴"]]], ["ay", [["play", "🎮", "玩"], ["day", "📅", "一天"], ["tray", "🍱", "托盤"], ["hay", "🌾", "乾草"], ["clay", "🏺", "黏土"]]], ["ee", [["tree", "🌳", "樹"], ["bee", "🐝", "蜜蜂"], ["feet", "🦶", "腳"], ["sheep", "🐑", "綿羊"], ["green", "🟩", "綠色"]]], ["oa", [["boat", "⛵", "船"], ["goat", "🐐", "山羊"], ["coat", "🧥", "外套"], ["road", "🛣️", "馬路"], ["soap", "🧼", "肥皂"]]], ["ea", [["leaf", "🍃", "葉子"], ["tea", "🍵", "茶"], ["sea", "🌊", "大海"], ["peach", "🍑", "桃子"], ["eat", "🍽️", "吃"]]], ["ow", [["snow", "❄️", "雪"], ["bowl", "🥣", "碗"], ["crow", "🐦‍⬛", "烏鴉"], ["bow", "🎀", "蝴蝶結"], ["row", "🚣", "划船"]]]], "CAT": [["animals", "🐾", "動物", [["dog", "🐶", "狗"], ["lion", "🦁", "獅子"], ["frog", "🐸", "青蛙"], ["bird", "🐦", "鳥"], ["horse", "🐴", "馬"], ["duck", "🦆", "鴨子"], ["rabbit", "🐰", "兔子"]], [6, 8]], ["food", "🍽️", "食物", [["apple", "🍎", "蘋果"], ["bread", "🍞", "麵包"], ["egg", "🥚", "蛋"], ["milk", "🥛", "牛奶"], ["rice", "🍚", "飯"], ["cheese", "🧀", "起司"], ["banana", "🍌", "香蕉"]], [6, 8]], ["clothes", "👕", "衣服", [["hat", "🎩", "帽子"], ["coat", "🧥", "外套"], ["socks", "🧦", "襪子"], ["shoes", "👟", "鞋子"], ["shirt", "👕", "襯衫"], ["dress", "👗", "洋裝"], ["pants", "👖", "長褲"]], [6, 8]], ["weather", "🌦️", "天氣", [["sunny", "☀️", "晴天"], ["rainy", "🌧️", "下雨"], ["windy", "🌬️", "颳風"], ["snowy", "❄️", "下雪"], ["cloudy", "☁️", "多雲"], ["stormy", "⛈️", "暴風雨"]], [6, 8, 11]], ["body", "🧍", "身體", [["hand", "✋", "手"], ["foot", "🦶", "腳"], ["nose", "👃", "鼻子"], ["eye", "👁️", "眼睛"], ["ear", "👂", "耳朵"], ["mouth", "👄", "嘴巴"], ["leg", "🦵", "腿"]], [6, 8]], ["school", "🏫", "學校用品", [["book", "📕", "書"], ["pencil", "✏️", "鉛筆"], ["ruler", "📏", "尺"], ["backpack", "🎒", "背包"], ["scissors", "✂️", "剪刀"], ["crayon", "🖍️", "蠟筆"]], [6, 8]], ["transportation", "🚦", "交通工具", [["car", "🚗", "車子"], ["bus", "🚌", "公車"], ["bike", "🚲", "腳踏車"], ["train", "🚆", "火車"], ["plane", "✈️", "飛機"], ["truck", "🚚", "卡車"], ["boat", "⛵", "船"]], [6, 8, 11]], ["jobs", "🧑‍💼", "職業", [["doctor", "🧑‍⚕️", "醫生"], ["farmer", "🧑‍🌾", "農夫"], ["firefighter", "🧑‍🚒", "消防員"], ["police officer", "👮", "警察"], ["astronaut", "🧑‍🚀", "太空人"], ["scientist", "🧑‍🔬", "科學家"], ["artist", "🧑‍🎨", "藝術家"]], [8, 11]], ["music", "🎵", "樂器", [["violin", "🎻", "小提琴"], ["piano", "🎹", "鋼琴"], ["guitar", "🎸", "吉他"], ["drum", "🥁", "鼓"], ["trumpet", "🎺", "小號"], ["saxophone", "🎷", "薩克斯風"]], [11]], ["space", "🌌", "太空", [["planet", "🪐", "行星"], ["rocket", "🚀", "火箭"], ["comet", "☄️", "彗星"], ["star", "⭐", "星星"], ["moon", "🌙", "月亮"], ["galaxy", "🌌", "銀河"], ["telescope", "🔭", "望遠鏡"]], [11]]], "SYM": [["ʃ", "ship", "🚢"], ["tʃ", "chick", "🐥"], ["θ", "thumb", "👍"], ["ð", "feather", "🪶"], ["æ", "cat", "🐱"], ["ɛ", "bed", "🛏️"], ["ɪ", "fish", "🐟"], ["i", "bee", "🐝"], ["ʌ", "bus", "🚌"], ["ɑ", "sock", "🧦"], ["ɔ", "ball", "⚽"], ["ʊ", "book", "📕"], ["u", "moon", "🌙"], ["e", "cake", "🎂"], ["o", "boat", "⛵"], ["aɪ", "kite", "🪁"], ["aʊ", "cow", "🐄"], ["ɔɪ", "boy", "👦"], ["ŋ", "king", "👑"], ["dʒ", "juice", "🧃"], ["v", "van", "🚐"], ["z", "zebra", "🦓"], ["ɚ", "water", "💧"], ["r", "rabbit", "🐰"], ["l", "lion", "🦁"], ["j", "yellow", "💛"]], "COL": [["red", "紅色"], ["blue", "藍色"], ["green", "綠色"], ["yellow", "黃色"], ["purple", "紫色"], ["orange", "橘色"]], "SHP": [["circle", "圓形", ["🔴", "🔵", "🟢", "🟡", "🟣", "🟠"]], ["square", "正方形", ["🟥", "🟦", "🟩", "🟨", "🟪", "🟧"]], ["heart", "愛心", ["❤️", "💙", "💚", "💛", "💜", "🧡"]]], "ST": [{"id": "dog", "t": "My Pet Dog", "e": "🐶", "ages": [8], "s": [["I have a pet dog.", "我有一隻寵物狗。"], ["His name is Max.", "牠的名字叫 Max。"], ["Max is big and brown.", "Max 又大又是咖啡色的。"], ["He likes to run in the park.", "牠喜歡在公園跑步。"], ["He can catch a red ball.", "牠會接紅色的球。"], ["At night, he sleeps on my bed.", "晚上，牠睡在我的床上。"], ["I love my dog Max!", "我好愛我的狗 Max！"]], "q": [["What is the dog's name?", "狗狗叫什麼名字？", "Max", ["Sam", "Ben"]], ["What color is Max?", "Max 是什麼顏色？", "brown", ["black", "white"]], ["Where does Max sleep at night?", "Max 晚上睡在哪裡？", "on my bed", ["in the park", "in a box"]]]}, {"id": "rain", "t": "A Rainy Day", "e": "☔", "ages": [8], "s": [["It is a rainy day.", "今天是下雨天。"], ["Mia puts on her raincoat and boots.", "Mia 穿上雨衣和雨靴。"], ["She takes her yellow umbrella.", "她拿了她的黃色雨傘。"], ["She jumps in a big puddle. Splash!", "她跳進一個大水坑。啪！"], ["Her boots get wet, but she is happy.", "她的雨靴濕了，但她很開心。"], ["After school, she drinks hot cocoa.", "放學後，她喝熱可可。"]], "q": [["What color is Mia's umbrella?", "Mia 的雨傘是什麼顏色？", "yellow", ["red", "blue"]], ["What does Mia jump in?", "Mia 跳進什麼裡面？", "a big puddle", ["a pool", "a box"]], ["What does she drink after school?", "她放學後喝什麼？", "hot cocoa", ["milk", "orange juice"]]]}, {"id": "storm", "t": "Our Storm Plan", "e": "⛈️", "ages": [11], "s": [["A big storm is coming to our town tonight.", "今晚有一個大暴風雨要來我們鎮上。"], ["The weather forecaster says the wind will be very strong.", "氣象播報員說風會非常強。"], ["My family makes a plan.", "我們家做了一個計畫。"], ["We put water, food, and a flashlight in a box.", "我們把水、食物和手電筒放進一個箱子。"], ["Dad checks the windows, and Mom charges our phones.", "爸爸檢查窗戶，媽媽幫手機充電。"], ["At night, the lights go off, but we are not scared.", "晚上停電了，但我們不害怕。"], ["We are prepared, and we are safe together.", "我們準備好了，大家在一起很安全。"]], "q": [["What is coming to the town?", "什麼要來鎮上？", "a big storm", ["a heat wave", "a parade"]], ["What do they put in the box?", "他們在箱子裡放了什麼？", "water, food, and a flashlight", ["toys and books", "shoes and hats"]], ["How do they feel when the lights go off?", "停電的時候他們覺得怎樣？", "not scared", ["very scared", "bored"]]]}, {"id": "mimic", "t": "The Copycat Butterfly", "e": "🦋", "ages": [11, 12], "s": [["The monarch butterfly is orange and black.", "帝王斑蝶是橘色和黑色的。"], ["Birds do not like to eat it because it tastes bad.", "鳥不喜歡吃牠，因為牠很難吃。"], ["The viceroy butterfly looks almost the same.", "副王蛺蝶看起來幾乎一模一樣。"], ["Birds see the colors and stay away.", "鳥看到這些顏色就會躲開。"], ["This trick is called mimicry.", "這種把戲叫做「擬態」。"], ["Looking like another animal can keep you safe.", "長得像別的動物可以保護自己。"]], "q": [["What colors is the monarch butterfly?", "帝王斑蝶是什麼顏色？", "orange and black", ["blue and green", "red and white"]], ["Why do birds stay away from the viceroy?", "鳥為什麼躲開副王蛺蝶？", "it looks like the monarch", ["it is very big", "it can sing"]], ["What is this trick called?", "這種把戲叫什麼？", "mimicry", ["camouflage", "migration"]]]}, {"id": "space", "t": "A Message to Space", "e": "🛰️", "ages": [12], "s": [["Scientists use big satellite dishes to listen to space.", "科學家用大型碟形天線聆聽太空。"], ["They hope to hear a signal from far away.", "他們希望聽到從很遠的地方傳來的訊號。"], ["In 1977, NASA launched two spacecraft called Voyager.", "1977 年，美國太空總署發射了兩艘叫「航海家號」的太空船。"], ["Each one carries a golden record with music and greetings.", "每一艘都載著一張金唱片，裡面有音樂和問候。"], ["Today, Voyager 1 is more than fifteen billion miles from Earth.", "現在，航海家 1 號離地球超過一百五十億英里。"], ["Maybe someone out there will find it one day.", "也許有一天，外太空的某個人會找到它。"]], "q": [["What do scientists use to listen to space?", "科學家用什麼聆聽太空？", "satellite dishes", ["microphones", "phones"]], ["What does each Voyager carry?", "每艘航海家號載著什麼？", "a golden record", ["a robot dog", "a map of Mars"]], ["How far is Voyager 1 from Earth?", "航海家 1 號離地球多遠？", "more than fifteen billion miles", ["about ten miles", "about one hundred miles"]]]}]};
+/* 音節切法（拼字用），由美式斷字表產生，和音標的音節數一致才收 */
+const NGS={"dragon":["drag","on"],"trumpet":["trum","pet"],"cherry":["cher","ry"],"whisper":["whis","per"],"reading":["read","ing"],"counting":["count","ing"],"listening":["lis","ten","ing"],"cutting":["cut","ting"],"talking":["talk","ing"],"writing":["writ","ing"],"marker":["mark","er"],"notebook":["note","book"],"scissors":["scis","sors"],"paintbrush":["paint","brush"],"raincoat":["rain","coat"],"jacket":["jack","et"],"sunny":["sun","ny"],"sneakers":["sneak","ers"],"umbrella":["um","brel","la"],"Monday":["Mon","day"],"Tuesday":["Tues","day"],"Wednesday":["Wednes","day"],"Thursday":["Thurs","day"],"Friday":["Fri","day"],"swimming":["swim","ming"],"running":["run","ning"],"jumping":["jump","ing"],"skateboard":["skate","board"],"bookcase":["book","case"],"armchair":["arm","chair"],"behind":["be","hind"],"between":["be","tween"],"under":["un","der"],"window":["win","dow"],"always":["al","ways"],"never":["nev","er"],"angry":["an","gry"],"hungry":["hun","gry"],"surprised":["sur","prised"],"silly":["sil","ly"],"laughing":["laugh","ing"],"frowning":["frown","ing"],"smiling":["smil","ing"],"yawning":["yawn","ing"],"hippo":["hip","po"],"parrot":["par","rot"],"zebra":["ze","bra"],"monkey":["mon","key"],"panda":["pan","da"],"crocodile":["croc","o","dile"],"penguin":["pen","guin"],"doctor":["doc","tor"],"firefighter":["fire","fight","er"],"dentist":["den","tist"],"inventor":["in","ven","tor"],"hamburger":["ham","burg","er"],"carrots":["car","rots"],"pasta":["pas","ta"],"noodle":["noo","dle"],"mangoes":["man","goes"],"peppers":["pep","pers"],"yogurt":["yo","gurt"],"predict":["pre","dict"],"lightning":["light","ning"],"blizzard":["bliz","zard"],"supplies":["sup","plies"],"camouflage":["cam","ou","flage"],"frighten":["fright","en"],"resemble":["re","sem","ble"],"imitate":["im","i","tate"],"otter":["ot","ter"],"confuse":["con","fuse"],"defend":["de","fend"],"saxophone":["sax","o","phone"],"guitar":["gui","tar"],"practice":["prac","tice"],"protect":["pro","tect"],"thunderstorm":["thun","der","storm"],"thunder":["thun","der"],"rainstorm":["rain","storm"],"cyclone":["cy","clone"],"specific":["spe","cif","ic"],"sandstorm":["sand","storm"],"tornado":["tor","na","do"],"predictions":["pre","dic","tions"],"flashlight":["flash","light"],"shelter":["shel","ter"],"affect":["af","fect"],"funnel":["fun","nel"],"excitement":["ex","cite","ment"],"insect":["in","sect"],"relief":["re","lief"],"enemies":["en","e","mies"],"stonefish":["stone","fish"],"attack":["at","tack"],"cobra":["co","bra"],"mongoose":["mon","goose"],"escape":["es","cape"],"transparent":["trans","par","ent"],"flatfish":["flat","fish"],"classification":["clas","si","fi","ca","tion"],"appearance":["ap","pear","ance"],"dormouse":["dor","mouse"],"preserve":["pre","serve"],"diverse":["di","verse"],"conservation":["con","ser","va","tion"],"perform":["per","form"],"concert":["con","cert"],"ever":["ev","er"],"classical":["clas","si","cal"],"orchestra":["or","ches","tra"],"include":["in","clude"],"cello":["cel","lo"],"musician":["mu","si","cian"],"hammer":["ham","mer"],"compose":["com","pose"],"composer":["com","pos","er"],"technology":["tech","nol","o","gy"],"inspire":["in","spire"],"positive":["pos","i","tive"],"planet":["plan","et"],"orbit":["or","bit"],"atmosphere":["at","mos","phere"],"billion":["bil","lion"],"journey":["jour","ney"],"data":["da","ta"],"appear":["ap","pear"],"debate":["de","bate"],"texture":["tex","ture"],"simple":["sim","ple"],"distant":["dis","tant"],"rocket":["rock","et"],"spacecraft":["space","craft"],"astronaut":["as","tro","naut"],"everyone":["ev","ery","one"],"someone":["some","one"],"everything":["ev","ery","thing"],"something":["some","thing"],"nothing":["noth","ing"],"everywhere":["ev","ery","where"],"somewhere":["some","where"],"extremely":["ex","treme","ly"],"signal":["sig","nal"],"distance":["dis","tance"],"persuasive":["per","sua","sive"],"expert":["ex","pert"],"culture":["cul","ture"],"language":["lan","guage"],"tradition":["tra","di","tion"],"racer":["rac","er"],"local":["lo","cal"],"weaving":["weav","ing"],"future":["fu","ture"],"community":["com","mu","ni","ty"],"handcrafted":["hand","craft","ed"],"sculpture":["sculp","ture"],"embroider":["em","broi","der"],"romantic":["ro","man","tic"],"wedding":["wed","ding"],"version":["ver","sion"],"llama":["lla","ma"],"architect":["ar","chi","tect"],"incredibly":["in","cred","i","bly"],"fabulous":["fab","u","lous"],"attract":["at","tract"],"behavior":["be","hav","ior"],"absorb":["ab","sorb"],"strategy":["strat","e","gy"],"digest":["di","gest"],"design":["de","sign"],"carry":["car","ry"],"discover":["dis","cov","er"],"locate":["lo","cate"],"outer":["out","er"],"blister":["blis","ter"],"extinct":["ex","tinct"],"sensitive":["sen","si","tive"],"value":["val","ue"],"ignore":["ig","nore"],"suddenly":["sud","den","ly"],"irritated":["ir","ri","tat","ed"],"upset":["up","set"],"examine":["ex","am","ine"],"sample":["sam","ple"],"automatic":["au","to","mat","ic"],"explode":["ex","plode"],"aggressive":["ag","gres","sive"],"magma":["mag","ma"],"surface":["sur","face"],"lava":["la","va"],"inside":["in","side"],"cover":["cov","er"],"mantle":["man","tle"],"dormant":["dor","mant"],"active":["ac","tive"],"farming":["farm","ing"],"destroy":["de","stroy"],"explosives":["ex","plo","sives"],"destruction":["de","struc","tion"],"sudden":["sud","den"],"disaster":["dis","as","ter"],"pinpoint":["pin","point"],"landfill":["land","fill"],"environment":["en","vi","ron","ment"],"conserve":["con","serve"],"recycle":["re","cy","cle"],"reduce":["re","duce"],"reuse":["re","use"],"possibilities":["pos","si","bil","i","ties"],"endless":["end","less"],"compost":["com","post"],"container":["con","tain","er"],"chemical":["chem","i","cal"],"cardboard":["card","board"],"metal":["met","al"],"rubber":["rub","ber"],"express":["ex","press"],"beauty":["beau","ty"],"humor":["hu","mor"],"textile":["tex","tile"],"magazine":["mag","a","zine"],"exhibition":["ex","hi","bi","tion"],"critical":["crit","i","cal"],"eager":["ea","ger"],"advocate":["ad","vo","cate"],"nearby":["near","by"],"camping":["camp","ing"],"resort":["re","sort"],"relax":["re","lax"],"hotel":["ho","tel"],"ticket":["tick","et"],"comfort":["com","fort"],"elevator":["el","e","va","tor"],"bamboo":["bam","boo"],"airport":["air","port"],"passport":["pass","port"],"sunglasses":["sun","glass","es"],"suitcase":["suit","case"],"region":["re","gion"],"bungalow":["bun","ga","low"],"passageway":["pas","sage","way"],"recommend":["rec","om","mend"],"spectacular":["spec","tac","u","lar"],"respectful":["re","spect","ful"],"respect":["re","spect"],"compare":["com","pare"],"education":["ed","u","ca","tion"],"explorer":["ex","plor","er"],"survive":["sur","vive"],"whenever":["when","ev","er"],"beneath":["be","neath"],"explosion":["ex","plo","sion"],"become":["be","come"],"understand":["un","der","stand"],"begin":["be","gin"],"forget":["for","get"],"forgive":["for","give"],"apple":["ap","ple"],"backpack":["back","pack"],"feather":["feath","er"],"pencil":["pen","cil"],"rabbit":["rab","bit"],"water":["wa","ter"],"yellow":["yel","low"]};
+/* ==== 26 款新遊戲（加上原本已做好的 4 款，共 30 款）====
+   全部用美式發音；新遊戲都要用金幣兌換。沒有錄好的單音檔，所以聽「開頭音」「尾音」都用整個字來比，不讓瀏覽器硬唸 /b/。 */
+const NGA={fish:[6,8],rhyme:[6,8],syl:[6,8,11],same:[8,11,12],train:[6,8],breaker:[8,11],ending:[6,8],phon:[8,11,12],symmem:[8,11],hearkk:[11,12],stress:[11,12],mouth:[8,11,12],
+ lpop:[6,8],onset:[6,8],magic:[8,11],vtree:[8,11],family:[6,8],echo:[6,8,11,12],miss:[6,8,11],sylb:[11,12],rain:[8,11],type:[11,12],lines:[6,8],order:[8,11,12],
+ tf:[8,11],tap:[6,8],story:[8,11,12],sort:[6,8,11],daily:[6,8,11,12],badge:[6,8,11,12]};
+Object.assign(G,{
+ fish:{t:'開頭音釣魚',e:'🎣',d:'找出開頭音一樣的魚'},rhyme:{t:'押韻青蛙跳',e:'🐸',d:'跳到押韻的荷葉上'},same:{t:'一樣不一樣',e:'👯',d:'聽兩個字，一樣還是不一樣'},
+ train:{t:'聲音小火車',e:'🚂',d:'一節一個聲音，拼出是哪一個'},breaker:{t:'拆音小鐵鎚',e:'🔨',d:'這個字有幾個聲音？'},ending:{t:'尾音小偵探',e:'🦶',d:'找出最後一個音一樣的字'},
+ symmem:{t:'音標翻翻樂',e:'🀄',d:'把音標和例字配成一對'},hearkk:{t:'聽音選音標',e:'👂',d:'聽一個字，選出對的 KK'},stress:{t:'重音氣球',e:'🎈',d:'戳破唸最重的那一個音節'},
+ mouth:{t:'嘴型小教練',e:'👄',d:'練 th、v、l／r 這些中文沒有的音'},lpop:{t:'字母聲音泡泡',e:'🫧',d:'開頭的聲音是哪幾個字母？'},onset:{t:'組合音魔法',e:'🪄',d:'前半＋後半，變出一個字'},
+ magic:{t:'魔法 e',e:'✨',d:'加上 e，母音會變身'},vtree:{t:'母音組合樹',e:'🌳',d:'ai、ay、ee、oa…選對的掛上去'},family:{t:'字族小屋',e:'🏠',d:'把字送回 -at、-ig 的家'},
+ miss:{t:'缺字母補補看',e:'🧩',d:'選出缺少的字母'},sylb:{t:'音節拼拼樂',e:'🏗️',d:'把音節積木排成一個字'},rain:{t:'字母雨',e:'🌧️',d:'照順序接住掉下來的字母'},
+ type:{t:'打字小精靈',e:'⌨️',d:'聽到字，自己打出來'},lines:{t:'圖字連連看',e:'🔗',d:'把圖和字連起來'},tf:{t:'是真是假',e:'✅',d:'句子和圖一樣嗎？'},
+ tap:{t:'聽指令點點看',e:'👆',d:'Tap the red heart! 聽指令點'},story:{t:'小書跟讀',e:'📗',d:'讀一篇小故事，再回答問題'},sort:{t:'單字分類箱',e:'📦',d:'把單字丟進對的箱子'},
+ daily:{t:'每日 5 題',e:'📅',d:'每天 5 題，先複習答錯過的字'},badge:{t:'勇氣徽章',e:'🏆',d:'完成任務，收集徽章'}});
+/* 新遊戲放在原本的遊戲後面、單字卡和貼紙簿前面 */
+NEWG.length=0;NEWG.push(...Object.keys(NGA));
+AGE_KEYS.forEach(a=>{const g=AGES[a].games.filter(x=>!NEWG.includes(x)),tail=g.filter(x=>x==='book'||(x==='learn'&&a!=11)),head=g.filter(x=>!tail.includes(x));
+ AGES[a].games=[...head,...NEWG.filter(k=>NGA[k].includes(a)),...tail]});
+
+/* ---- 小工具 ---- */
+const KT=s=>(String(s).replace(/[\[\]ˋˏ\s]/g,'').replace(/ḷ/g,'l').replace(/ṇ/g,'n').match(/tʃ|dʒ|aɪ|aʊ|ɔɪ|./gu)||[]);
+const VOW=new Set(['aɪ','aʊ','ɔɪ','i','ɪ','e','ɛ','æ','ɑ','ɔ','o','ʊ','u','ʌ','ə','ɚ','ɝ','a']);
+const byA=(sel,a)=>[...$('stage').querySelectorAll(sel)].find(b=>b.dataset.a===a);
+const canStart=b=>ALL.some(y=>y.w.toLowerCase().startsWith(b))||['sh','ch','th','wh'].includes(b);
+const one=w=>/^[a-z]+$/i.test(w);
+const ngx=(w,e,zh,k)=>({w,e,zh,s:'',sz:'',k:'ng:'+(k||w)});
+const pick=(a,n)=>shuf(a).slice(0,n);
+const ph=w=>PHON[w]&&PHON[w][0];
+const allWords=()=>{const m=new Map();ALL.forEach(x=>{if(!m.has(x.w))m.set(x.w,x)});NGW.forEach(x=>{if(!m.has(x.w))m.set(x.w,x)});return[...m.values()]};
+const NGW=[...NGD.RH.flatMap(f=>f[1]),...NGD.VT.flatMap(f=>f[1]),...NGD.CAT.flatMap(c=>c[3])].map(a=>ngx(a[0],a[1],a[2]));
+const chips=w=>`<div class="kkchips">${KT(ph(w)).map(p=>`<i>${esc(p)}</i>`).join('')}</div>`;
+/* 選擇題共用：題目、選項、答案、要唸什麼 */
+function mc(o){const x=R.x;
+ shell(o.talk,`${o.top||''}<div class="choices ${o.cls||''}">${o.ch.map(c=>`<button class="ch" data-a="${esc(c.a)}"${c.l?` aria-label="${esc(c.l)}"`:''}>${c.h}</button>`).join('')}</div>`,x,!!o.say);
+ R.ans=o.ans;R.say=o.say||null;R.txt=o.txt||null;R.onOk=o.onOk||null;
+ R.hint=o.hint||(()=>{const b=[...$('stage').querySelectorAll('.ch')].find(b=>b.dataset.a===o.ans);b&&b.classList.add('glow')});
+ if(o.say){o.say();$('rep').onclick=()=>o.say()}
+ bindPick('.choices','.ch')}
+const wbtn=(x,big)=>`<span class="pe">${x.e}</span><span class="en">${esc(x.w)}</span>`;
+function sayPair(a,b){sCancel();const id=R.k,x=R.x;say(a,{whole:true,end:()=>setTimeout(()=>{if(R&&R.x===x&&!R.locked&&R.k===id)say(b,{whole:true})},650)})}
+
+const NG={
+ /* 🎣 開頭音：聽 key，選開頭音一樣的魚 */
+ fish:{pool:()=>pool().filter(x=>one(x.w)&&ph(x.w)),ask(x){const f=KT(ph(x.w))[0],A=allWords().filter(y=>one(y.w)&&ph(y.w)&&y.w.toLowerCase()!==x.w.toLowerCase());
+  const key=rnd(A.filter(y=>KT(ph(y.w))[0]===f));const bad=pick(A.filter(y=>KT(ph(y.w))[0]!==f&&y.w[0].toLowerCase()!==x.w[0].toLowerCase()),nCh()-1);
+  if(!key){R.x=x;return NG.fish.alt(x,bad)}
+  mc({talk:`哪一條魚的<b>開頭音</b>和 <b class="en">${esc(key.w)}</b> 一樣？`,top:`<div class="keyw"><span>${key.e}</span><b class="en">${esc(key.w)}</b></div>`,cls:'phc fishc',
+   ch:shuf([x,...bad]).map(o=>({a:o.w,h:`<span class="pe">🐟${o.e}</span><span class="en">${esc(o.w)}</span>`})),ans:x.w,say:()=>speak(key.w),txt:x.w,
+   onOk:()=>q('.keyw').insertAdjacentHTML('beforeend',`<span class="snd">開頭都是 <b class="en">${esc(f)}</b></span>`)})},
+  alt(x,bad){mc({talk:'聽一聽，釣起這條魚！',cls:'phc fishc',ch:shuf([x,...bad]).map(o=>({a:o.w,h:`<span class="pe">🐟${o.e}</span><span class="en">${esc(o.w)}</span>`})),ans:x.w,say:()=>speak(x.w)})}},
+ /* 🦶 尾音 */
+ ending:{pool:()=>pool().filter(x=>one(x.w)&&ph(x.w)&&!VOW.has(KT(ph(x.w)).at(-1))),ask(x){const L=t=>KT(ph(t)).at(-1),f=L(x.w),A=allWords().filter(y=>one(y.w)&&ph(y.w)&&y.w.toLowerCase()!==x.w.toLowerCase());
+  const key=rnd(A.filter(y=>L(y.w)===f));const bad=pick(A.filter(y=>L(y.w)!==f&&!VOW.has(L(y.w))&&y.w.slice(-1)!==x.w.slice(-1)),nCh()-1);
+  if(!key)return NG.fish.alt(x,bad);
+  mc({talk:`哪一個字的<b>最後一個音</b>和 <b class="en">${esc(key.w)}</b> 一樣？`,top:`<div class="keyw"><span>${key.e}</span><b class="en">${esc(key.w)}</b></div>`,cls:'phc',
+   ch:shuf([x,...bad]).map(o=>({a:o.w,h:wbtn(o)})),ans:x.w,say:()=>speak(key.w),txt:x.w,
+   onOk:()=>q('.keyw').insertAdjacentHTML('beforeend',`<span class="snd">最後都是 <b class="en">${esc(f)}</b>，記得唸出來喔！</span>`)})}},
+ /* 🐸 押韻 */
+ rhyme:{pool:()=>{const fs=pick(NGD.RH.filter(f=>f[1].length>=2),AGES[S.age].n);return fs.map(f=>{const[k,o]=pick(f[1],2);return Object.assign(ngx(o[0],o[1],o[2]),{key:ngx(k[0],k[1],k[2]),fam:f[0]})})},
+  ask(x){const bad=pick(NGD.RH.filter(f=>f[0]!==x.fam),nCh()-1).map(f=>{const a=rnd(f[1]);return ngx(a[0],a[1],a[2])});
+   mc({talk:`青蛙在 <b class="en">${esc(x.key.w)}</b>，要跳到<b>押韻</b>的荷葉！`,top:`<div class="keyw frog"><span>🐸${x.key.e}</span><b class="en">${esc(x.key.w)}</b></div>`,cls:'phc pads',
+    ch:shuf([x,...bad]).map(o=>({a:o.w,h:`<span class="pe">${o.e}</span><span class="en">${esc(o.w)}</span>`})),ans:x.w,say:()=>speak(x.key.w),txt:x.key.w+', '+x.w,
+    onOk:()=>q('.keyw').insertAdjacentHTML('beforeend',`<span class="snd en">${esc(x.key.w)} · ${esc(x.w)} 👉 -${esc(x.fam)}</span>`)})}},
+ /* 👯 一樣不一樣 */
+ same:{pool:()=>pick(NGD.MP,AGES[S.age].n).map(m=>{const sm=Math.random()<.4,sw=Math.random()<.5,a=sw?[m[3],m[4],m[5]]:[m[0],m[1],m[2]],b=sw?[m[0],m[1],m[2]]:[m[3],m[4],m[5]];
+   return Object.assign(ngx(sm?`${a[0]} · ${a[0]}`:`${a[0]} · ${b[0]}`,sm?a[1]+a[1]:a[1]+b[1],sm?'兩次都是 '+a[0]:`${a[0]}（${a[2]}）和 ${b[0]}（${b[2]}）`),{a:a[0],b:sm?a[0]:b[0],sm,m})}),
+  ask(x){mc({talk:'仔細聽兩個字，一樣還是不一樣？',top:'<div class="pic" style="font-size:70px">👂</div>',cls:'ynbig',
+   ch:[{a:'same',h:'✅ 一樣'},{a:'diff',h:'❌ 不一樣'}],ans:x.sm?'same':'diff',say:()=>sayPair(x.a,x.b),txt:x.a+', '+x.b,
+   onOk:()=>q('.pic').outerHTML=`<div class="mpx"><span>${x.m[1]} <b class="en">${esc(x.m[0])}</b> ${phonHTML(x.m[0],'kk','mini')}</span><span>${x.m[4]} <b class="en">${esc(x.m[3])}</b> ${phonHTML(x.m[3],'kk','mini')}</span></div>`})}},
+ /* 🚂 一節一個聲音 → 選圖（先自己拼，不先聽） */
+ train:{seg(w){const D2=['tch','igh','sh','ch','th','wh','ck','ng','ph','ll','ss','ff','zz','ee','oo','ai','ay','oa','ea','ar','or','er','ir','ur','qu','ow','ou','oi','oy','aw'];const o=[];let i=0;w=w.toLowerCase();
+   while(i<w.length){const d=D2.find(d=>w.startsWith(d,i));o.push(d||w[i]);i+=d?d.length:1}return o},
+  pool:()=>pool().filter(x=>one(x.w)&&ph(x.w)&&x.w.length<=6&&NG.train.seg(x.w).length===KT(ph(x.w)).length),
+  ask(x){const cars=NG.train.seg(x.w);
+   mc({talk:'火車一節一個聲音，自己拼拼看，是哪一個？',top:`<div class="train">🚂${cars.map((c,i)=>`<span class="car" style="--d:${i*.35}s">${esc(c)}</span>`).join('')}</div>`,cls:'phc picsonly',
+    ch:opts(x,3).map(o=>({a:o.w,h:`<span class="pe">${o.e}</span>`,l:o.zh})),ans:x.w,txt:x.w,
+    hint:()=>{speak(x.w,{spd:'slow'});const b=byA('.ch',x.w);b&&b.classList.add('glow')}})}},
+ /* 🔨 幾個聲音 */
+ breaker:{pool:()=>pool().filter(x=>one(x.w)&&ph(x.w)&&(S.age==8?PHON[x.w][2]==1:PHON[x.w][2]<=2)&&KT(ph(x.w)).length>=2&&KT(ph(x.w)).length<=6),
+  ask(x){const n=KT(ph(x.w)).length,m=S.age==8?3:4,lo=Math.max(1,n-(Math.random()*m|0)),c=Array.from({length:m},(_,i)=>lo+i);
+   mc({talk:'聽一聽，這個字有<b>幾個聲音</b>？（不是幾個字母喔）',top:`<div class="pic" style="font-size:70px">🔨${x.e}</div><div class="word en">${esc(x.w)}</div>`,cls:'nums',
+    ch:c.map(v=>({a:String(v),h:String(v)})),ans:String(n),say:()=>speak(x.w),txt:x.w,onOk:()=>q('.word').insertAdjacentHTML('afterend',chips(x.w))})}},
+ /* 👂 聽音選 KK */
+ hearkk:{SW:[['i','ɪ'],['ɪ','i'],['æ','ɛ'],['ɛ','æ'],['ʌ','ɑ'],['ɑ','ʌ'],['ʃ','s'],['s','ʃ'],['θ','s'],['v','b'],['l','r'],['r','l'],['e','ɛ'],['o','ɔ'],['u','ʊ'],['ʊ','u'],['z','s'],['ð','d'],['tʃ','ʃ'],['ŋ','n'],['n','ŋ']],
+  pool:()=>pool().filter(x=>ph(x.w)&&wc(x.w)<=2),
+  ask(x){const k=ph(x.w),tk=k.match(/tʃ|dʒ|aɪ|aʊ|ɔɪ|./gu),c=new Set();
+   shuf(NG.hearkk.SW).forEach(([a,b])=>{if(c.size>=nCh()-1)return;const i=shuf(tk.map((t,j)=>t===a?j:-1).filter(j=>j>=0))[0];if(i==null)return;const t=tk.slice();t[i]=b;const s=t.join('');if(s!==k)c.add(s)});
+   shuf(pool().filter(y=>ph(y.w)&&y.w!==x.w)).forEach(y=>{if(c.size<nCh()-1&&ph(y.w)!==k)c.add(ph(y.w))});
+   mc({talk:'聽一聽，哪一個 KK 音標才對？',top:`<div class="pic" style="font-size:70px">${x.e}</div>`,cls:'kkc',ch:shuf([k,...c]).map(s=>({a:s,h:`<span class="kk">${esc(s)}</span>`})),ans:k,say:()=>speak(x.w),txt:x.w})}},
+ /* 🎈 重音 */
+ stress:{info(w){const p=PHON[w];if(!p||!one(w)||p[3]||p[2]<2||!p[0].includes('ˋ'))return null;const before=KT(p[0].split('ˋ')[0]).filter(t=>VOW.has(t)).length,tot=KT(p[0]).filter(t=>VOW.has(t)).length+(p[0].match(/[ḷṇ]/g)||[]).length;
+   if(tot!==p[2])return null;const parts=NGS[w]||p[1].split(' ');return parts.length===p[2]?{i:before,parts,zy:p[1].split(' ')}:null},
+  pool(){const P=pool().filter(x=>NG.stress.info(x.w));return P.length>=3?P:[...P,...pick(ALL.filter(x=>NG.stress.info(x.w)&&!P.includes(x)),AGES[S.age].n)]},
+  ask(x){const f=NG.stress.info(x.w);
+   mc({talk:'聽一聽，戳破<b>唸最重</b>的那一個氣球！',top:`<div class="pic" style="font-size:60px">${x.e}</div><div class="word en">${esc(x.w)}</div><div class="zh">${esc(x.zh)}</div>`,cls:'balloons',
+    ch:f.parts.map((s,i)=>({a:String(i),h:NGS[x.w]?`<span class="en">${esc(s)}</span><small>${esc(f.zy[i]||'').replace(/[()*]/g,'')}</small>`:`<span>${esc(s.replace(/[()*]/g,''))}</span>`})),ans:String(f.i),say:()=>speak(x.w),txt:x.w,
+    onOk:()=>q('.zh').insertAdjacentHTML('afterend',phonHTML(x.w,'kk','mini'))})}},
+ /* 👄 嘴型 */
+ mouth:{pool:()=>pick(NGD.MP.filter(m=>NGD.MOUTH[m[6]]),AGES[S.age].n).map(m=>{const t=Math.random()<.5;return Object.assign(ngx(t?m[0]:m[3],t?m[1]:m[4],t?m[2]:m[5]),{m})}),
+  ask(x){const m=x.m,tip=NGD.MOUTH[m[6]];
+   mc({talk:`練習 <b>${esc(tip[0])}</b>：聽一聽，老師唸的是哪一個？`,top:`<div class="mtip">👄 ${esc(tip[1])}</div>`,cls:'phc',
+    ch:[{a:m[0],h:`<span class="pe">${m[1]}</span><span class="en">${esc(m[0])}</span>`},{a:m[3],h:`<span class="pe">${m[4]}</span><span class="en">${esc(m[3])}</span>`}],ans:x.w,say:()=>speak(x.w),txt:x.w,
+    onOk:()=>q('.mtip').insertAdjacentHTML('afterend',`<div class="mpx"><span><b class="en">${esc(m[0])}</b> ${phonHTML(m[0],'kk','mini')}</span><span><b class="en">${esc(m[3])}</b> ${phonHTML(m[3],'kk','mini')}</span></div>`)})}},
+ /* 🫧 開頭的字母組合 */
+ lpop:{first(x){if(x.bl&&x.w.startsWith(x.bl))return x.bl;const w=x.w.toLowerCase(),d=['sh','ch','th','wh','ph','kn','wr'].find(d=>w.startsWith(d));return d||w[0]},
+  pool:()=>pool().filter(x=>one(x.w)),
+  ask(x){const f=NG.lpop.first(x),P=[...new Set([...ALLB,'sh','ch','th','wh',...pool().map(y=>NG.lpop.first(y))])].filter(b=>b!==f&&b[0]!==f&&canStart(b));
+   mc({talk:'聽一聽，這個字<b>開頭的聲音</b>，是哪一個泡泡？',top:`<div class="pic" style="font-size:70px">${x.e}</div>`,cls:'bubc',ch:shuf([f,...pick(P,nCh()-1)]).map(b=>({a:b,h:`<span class="en">${esc(b)}</span>`})),
+    ans:f,say:()=>speak(x.w),txt:x.w,onOk:()=>q('.pic').insertAdjacentHTML('afterend',`<div class="word en">${wordHTML(Object.assign({},x,{bl:f}))}</div>`)})}},
+ /* 🪄 開頭＋後半 */
+ onset:{split(x){const w=x.w.toLowerCase();const on=x.bl&&w.startsWith(x.bl)?x.bl:(w.match(/^[^aeiouy]+/)||[''])[0];return on&&w.length-on.length>=2?[on,w.slice(on.length)]:null},
+  pool:()=>pool().filter(x=>one(x.w)&&NG.onset.split(x)),
+  ask(x){const[on,ri]=NG.onset.split(x),P=pool().map(y=>NG.onset.split(y)).filter(Boolean);
+   const ons=shuf([on,...pick([...new Set(P.map(s=>s[0]).concat(ALLB))].filter(o=>o!==on&&canStart(o)),2)]),ris=shuf([ri,...pick([...new Set(P.map(s=>s[1]))].filter(r=>r!==ri),2)]);
+   shell('聽一聽，先選前半，再選後半，變出這個字！',`<div class="pic" style="font-size:70px">${x.e}</div><div class="bword en"><span class="gap" id="g1">?</span><span class="gap" id="g2">?</span></div>
+    <div class="blocks" id="b1">${ons.map(o=>`<button class="blk" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="blocks" id="b2">${ris.map(o=>`<button class="blk b2" data-a="${esc(o)}">-${esc(o)}</button>`).join('')}</div>`,x,true);
+   speak(x.w);$('rep').onclick=()=>speak(x.w);R.txt=x.w;let st=0;
+   R.hint=()=>{const b=byA(`#b${st+1} .blk`,st?ri:on);b&&b.classList.add('glow')};
+   const pickB=(row,ans,g,e)=>{const b=e.target.closest('.blk');if(!b||R.locked||b.disabled||st!==row)return;
+    if(b.dataset.a===ans){b.classList.add('ok');$(g).textContent=ans;$(g).classList.add('fill');st++;tone([660+st*120]);if(st===2){q('.bword').classList.add('magic');resolve(true)}}
+    else{b.classList.add('no');b.disabled=true;R.tries++;sfx.no();$('fb').className='fb no';$('fb').textContent=rnd(RETRY);if(R.tries>=3){$(g).textContent=ans;st=2;resolve(false)}}};
+   $('b1').onclick=e=>pickB(0,on,'g1',e);$('b2').onclick=e=>pickB(1,ri,'g2',e)}},
+ /* ✨ 魔法 e */
+ magic:{pool:()=>pick(NGD.MAGIC,AGES[S.age].n).map(m=>{const l=Math.random()<.5;return Object.assign(ngx(l?m[3]:m[0],l?m[4]:m[1],l?m[5]:m[2]),{m})}),
+  ask(x){const m=x.m;
+   mc({talk:'加上魔法 e，母音會唸自己的名字！老師唸的是哪一個？',top:`<div class="magicw en">${esc(m[0])}<span class="wand">＋✨e</span></div>`,cls:'phc',
+    ch:[{a:m[0],h:`<span class="pe">${m[1]}</span><span class="en">${esc(m[0])}</span>`},{a:m[3],h:`<span class="pe">${m[4]}</span><span class="en">${esc(m[3])}</span>`}],ans:x.w,say:()=>speak(x.w),txt:`${m[0]}, ${m[3]}`,
+    onOk:()=>q('.magicw').insertAdjacentHTML('afterend',`<div class="mpx"><span><b class="en">${esc(m[0])}</b> ${phonHTML(m[0],'kk','mini')}</span><span><b class="en">${esc(m[3])}</b> ${phonHTML(m[3],'kk','mini')}</span></div>`)})}},
+ /* 🌳 母音組合：r__n 選 ai／ay／ee… */
+ vtree:{pool(){const ts=pick(NGD.VT,S.age==8?3:4),o=pick(ts.flatMap(t=>t[1].map(a=>Object.assign(ngx(a[0],a[1],a[2]),{tm:t[0]}))),AGES[S.age].n);o.bins=ts.map(t=>t[0]);return o},
+  ask(x){const i=x.w.indexOf(x.tm),sh=esc(x.w.slice(0,i))+'<span class="gap">__</span>'+esc(x.w.slice(i+x.tm.length));
+   mc({talk:'聽一聽，把這個字掛到對的樹枝上！',top:`<div class="pic" style="font-size:70px">${x.e}</div><div class="bword en">${sh}</div>`,cls:'branches',
+    ch:R.bins.map(b=>({a:b,h:`🌿 <span class="en">${esc(b)}</span>`})),ans:x.tm,say:()=>speak(x.w),txt:x.w,onOk:()=>{q('.bword').innerHTML=wordHTML(Object.assign({},x,{bl:x.tm}))}})}},
+ /* 🏠 字族 */
+ family:{pool(){const fs=pick(NGD.RH.filter(f=>f[1].filter(a=>a[0].endsWith(f[0])).length>=2),3),o=pick(fs.flatMap(f=>f[1].filter(a=>a[0].endsWith(f[0])).map(a=>Object.assign(ngx(a[0],a[1],a[2]),{fam:f[0]}))),AGES[S.age].n);o.bins=fs.map(f=>f[0]);return o},
+  ask(x){mc({talk:'聽一聽，把這個字送回它的家！',top:`<div class="pic" style="font-size:70px">${x.e}</div><div class="word en">${esc(x.w)}</div>`,cls:'houses',
+   ch:R.bins.map(b=>({a:b,h:`🏠<span class="en">-${esc(b)}</span>`})),ans:x.fam,say:()=>speak(x.w),txt:x.w,onOk:()=>{q('.word').innerHTML=wordHTML(Object.assign({},x,{bl:x.fam}))}})}},
+ /* 🧩 缺字母 */
+ miss:{pool:()=>pool().filter(x=>one(x.w)&&x.w.length>=3&&x.w.length<=9),
+  ask(x){const w=x.w,two=S.age==11&&w.length>=5,V='aeiou',idx=[...w].map((c,i)=>i).filter(i=>i<w.length-(two?1:0)),vi=idx.filter(i=>V.includes(w[i].toLowerCase()));
+   const i=rnd(vi.length?vi:idx),n=two?2:1,ans=w.slice(i,i+n),C=new Set();const L='abcdefghijklmnopqrstuvwxyz',sw=c=>V.includes(c)?rnd(V.replace(c,'')):rnd(L.replace(c,''));
+   while(C.size<nCh()-1){const c=[...ans].map((ch,j)=>j===0||Math.random()<.5?sw(ch.toLowerCase()):ch).join('');if(c!==ans)C.add(c)}
+   mc({talk:'聽一聽，缺了哪個字母？',top:`<div class="pic" style="font-size:70px">${x.e}</div><div class="zh">${esc(x.zh)}</div><div class="bword en">${esc(w.slice(0,i))}<span class="gap" id="gap">${'_'.repeat(n)}</span>${esc(w.slice(i+n))}</div>`,
+    cls:'blocks2',ch:shuf([ans,...C]).map(c=>({a:c,h:`<span class="en">${esc(c)}</span>`})),ans,say:()=>speak(w),txt:w,onOk:()=>{const g=$('gap');g.textContent=ans;g.classList.add('fill')}})}},
+ /* 🏗️ 音節積木 */
+ sylb:{pool(){const P=pool().filter(x=>NGS[x.w]);return P.length>=3?P:[...P,...pick(ALL.filter(x=>NGS[x.w]&&!P.includes(x)),AGES[S.age].n)]},
+  ask(x){const parts=NGS[x.w];let k=0;
+   shell('聽一聽，把音節積木照順序排好！',`<div class="pic" style="font-size:64px">${x.e}</div><div class="zh">${esc(x.zh)}</div><div class="oline en" id="ol"></div>
+    <div class="otiles en" id="ot">${shuf(parts.map((t,i)=>({t,i}))).map(o=>`<button class="otile sylt" data-t="${esc(o.t)}">${esc(o.t)}</button>`).join('')}</div>`,x,true);
+   speak(x.w);$('rep').onclick=()=>speak(x.w);R.txt=x.w;R.ans='';
+   R.hint=()=>{const b=[...$('ot').children].find(b=>!b.disabled&&b.dataset.t===parts[k]);b&&b.classList.add('glow')};
+   $('ot').onclick=e=>{const b=e.target.closest('.otile');if(!b||b.disabled||R.locked)return;
+    if(b.dataset.t===parts[k]){b.disabled=true;b.classList.add('used');$('ol').insertAdjacentHTML('beforeend',`<span>${esc(b.dataset.t)}</span>`);k++;tone([600+k*90]);if(k===parts.length)resolve(true)}
+    else{R.tries++;sfx.no();b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450);$('fb').className='fb no';$('fb').textContent='再聽一次，先唸哪一塊？';if(R.tries>=2)R.hint()}}}},
+ /* 🌧️ 字母雨 */
+ rain:{pool:()=>pool().filter(x=>one(x.w)&&x.w.length<=(S.age==8?6:9)),
+  ask(x){const w=x.w.toLowerCase(),L='abcdefghijklmnopqrstuvwxyz',ex=pick([...L].filter(c=>!w.includes(c)),S.age==8?2:4),ls=shuf([...w,...ex]);let k=0;
+   shell('聽一聽，照順序接住字母，拼出這個字！',`<div class="zh">${x.e} ${esc(x.zh)}</div><div class="oline en" id="ol"></div>
+    <div class="rainbox" id="rb">${ls.map((c,i)=>`<button class="drop" data-t="${c}" style="left:${4+(i*91/ls.length)}%;animation-duration:${(S.age==8?7:5.5)+Math.random()*2}s;animation-delay:-${(Math.random()*5).toFixed(2)}s">${c}</button>`).join('')}</div>`,x,true);
+   speak(x.w);$('rep').onclick=()=>speak(x.w);R.txt=x.w;R.ans='';
+   R.hint=()=>{const b=[...$('rb').children].find(b=>!b.disabled&&b.dataset.t===w[k]);b&&b.classList.add('glow')};
+   $('rb').onclick=e=>{const b=e.target.closest('.drop');if(!b||b.disabled||R.locked)return;
+    if(b.dataset.t===w[k]){b.disabled=true;b.classList.add('got');$('ol').insertAdjacentHTML('beforeend',`<span>${b.dataset.t}</span>`);k++;tone([520+k*70]);$('rb').querySelectorAll('.glow').forEach(g=>g.classList.remove('glow'));if(k===w.length)resolve(true)}
+    else{R.tries++;sfx.no();b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450);$('fb').className='fb no';$('fb').textContent='不是這個，下一個字母是什麼聲音？';if(R.tries>=2)R.hint()}}}},
+ /* ⌨️ 打字 */
+ type:{pool:()=>pool().filter(x=>/^[a-z' -]+$/i.test(x.w)&&x.w.length<=16),
+  ask(x){shell('聽一聽，把這個字打出來，按 Enter！',`<div class="pic" style="font-size:64px">${x.e}</div><div class="zh">${esc(x.zh)}</div>
+   <div class="typerow"><input id="ti" class="en" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="打出聽到的字"><button class="btn r" id="tok">好了</button></div><div class="typehint en" id="th"></div>`,x,true);
+   speak(x.w);$('rep').onclick=()=>speak(x.w);R.txt=x.w;R.ans='';const n=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
+   R.hint=()=>{$('th').textContent=x.w};
+   const chk=()=>{if(R.locked)return;const v=n($('ti').value);if(!v)return;if(v===n(x.w)){$('ti').disabled=true;resolve(true)}
+    else{R.tries++;if(R.tries<2){sfx.no();mood(false);$('fb').className='fb no';$('fb').textContent='差一點！看提示再試一次 💪';$('th').textContent=x.w.split('').map((c,i)=>i===0||c===' '?c:'_').join(' ');speak(x.w,{spd:'slow'});$('ti').select()}else resolve(false)}};
+   $('tok').onclick=chk;$('ti').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();chk()}};setTimeout(()=>{const t=$('ti');t&&t.focus()},50)}},
+ /* ✅ 是真是假 */
+ tf:{pool:()=>pool().filter(x=>inSent(x)&&wc(x.s)<=12),
+  ask(x){const t=Math.random()<.5,oth=rnd(pool().filter(y=>inSent(y)&&y.u!==x.u&&!new RegExp('\\b'+reEsc(x.w),'i').test(y.s)))||rnd(ALL.filter(y=>inSent(y)&&y.w!==x.w)),s=t||!oth?x.s:oth.s;
+   mc({talk:'看圖，聽句子：句子說的和圖一樣嗎？',top:`<div class="pic" style="font-size:80px">${x.e}</div><div class="zh">${esc(x.zh)}</div><div class="sent"><div class="s">${esc(s)}</div></div>`,cls:'ynbig',
+    ch:[{a:'t',h:'✅ 一樣'},{a:'f',h:'❌ 不一樣'}],ans:t||!oth?'t':'f',say:()=>speak(s),txt:s,
+    onOk:()=>{q('.sent .s').innerHTML=t||!oth?markS(s,x.w):`${markS(s,oth.w)} <span class="snd">${oth.e} ${esc(oth.zh)}</span>`}})}},
+ /* 👆 聽指令 */
+ tap:{pool(){const n=AGES[S.age].n,o=[];for(let i=0;i<n;i++){const c=rnd(NGD.COL.map((c,j)=>j)),s=rnd(NGD.SHP.map((s,j)=>j));o.push(Object.assign(ngx(`the ${NGD.COL[c][0]} ${NGD.SHP[s][0]}`,NGD.SHP[s][2][c],NGD.COL[c][1]+'的'+NGD.SHP[s][1],'tap'),{c,s}))}return o},
+  ask(x){const N=S.age==6?6:9,set=new Set([x.c+'-'+x.s]),near=[...NGD.COL.map((c,j)=>j+'-'+x.s),...NGD.SHP.map((s,j)=>x.c+'-'+j)];
+   shuf(near).forEach(k=>{if(set.size<Math.min(N,4))set.add(k)});while(set.size<N)set.add((Math.random()*NGD.COL.length|0)+'-'+(Math.random()*NGD.SHP.length|0));
+   const cmd=`Tap ${x.w}!`;
+   mc({talk:'聽英文指令，點對的那一個！',cls:'tapgrid',ch:shuf([...set]).map(k=>{const[c,s]=k.split('-').map(Number);return{a:k,h:NGD.SHP[s][2][c],l:NGD.COL[c][1]+NGD.SHP[s][1]}}),
+    ans:x.c+'-'+x.s,say:()=>speak(cmd),txt:cmd})}},
+ /* 📦 分類 */
+ sort:{pool(){const cs=pick(NGD.CAT.filter(c=>c[4].includes(+S.age)),3),o=pick(cs.flatMap(c=>c[3].map(a=>Object.assign(ngx(a[0],a[1],a[2]),{cat:c[0]}))),AGES[S.age].n);o.bins=cs.map(c=>c[0]);return o},
+  ask(x){const C=k=>NGD.CAT.find(c=>c[0]===k);
+   mc({talk:'聽一聽，把它丟進對的箱子！',top:`<div class="pic" style="font-size:72px">${x.e}</div><div class="word en">${esc(x.w)}</div>`,cls:'boxes',
+    ch:R.bins.map(b=>({a:b,h:`<span class="pe">📦${C(b)[1]}</span><span class="en">${esc(b)}</span><small>${esc(C(b)[2])}</small>`})),ans:x.cat,say:()=>speak(x.w),txt:x.w})}},
+ /* 📅 每日 5 題（先出答錯過的字） */
+ daily:{pool(){const mi=new Set(me().mi||[]),P=pool(),A=ALL.filter(x=>mi.has(x.k));return[...pick(A,3),...warm(P.filter(x=>!mi.has(x.k)),5)].slice(0,5)},
+  ask(x){mc({talk:(me().mi||[]).includes(x.k)?'這個字上次有點難，再試一次 💪':'聽一聽，選出對的字！',top:`<div class="pic" style="font-size:72px">${x.e}</div>`,cls:'phc',
+   ch:opts(x,nCh()).map(o=>({a:o.w,h:`<span class="en">${esc(o.w)}</span><small>${esc(o.zh)}</small>`})),ans:x.w,say:()=>speak(x.w),txt:x.w})},
+  fin(){const m=me(),d=new Date(),t=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),y=new Date(d-864e5),yt=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+   if(m.day!==t){m.streak=m.day===yt?(m.streak||0)+1:1;m.day=t}save();return `📅 連續 ${m.streak} 天完成每日 5 題！`}},
+};
+/* 新遊戲要的「完整頁面」玩法（不是一題一題的選擇題） */
+const NGRUN={symmem:()=>symMem(),lines:()=>lines(),story:()=>story(),badge:()=>badges()};
+
+/* 🀄 音標翻翻樂：KK 牌和例字牌配對（11 歲 KK 牌加上注音） */
+function symMem(){const A=AGES[S.age],L=pick(NGD.SYM,A.pairs).map(s=>Object.assign(ngx(s[1],s[2],'例字：'+s[1],'sym:'+s[0]),{kk:s[0]}));
+ const cards=shuf(L.flatMap(x=>[{x,f:'kk'},{x,f:'w'}]));
+ R={kind:'symmem',list:L,k:0,right:0,coins:0,newSt:[],miss:[],moves:0,peeks:0};
+ view(`${top(0,L.length)}<div class="card"><div class="talk">${MASCOT}<p>把 KK 音標牌和有這個音的例字牌配成一對！</p></div>
+  <div class="mem" id="mem">${cards.map((c,i)=>`<button class="mc" data-i="${i}" data-w="${esc(c.x.w)}" aria-label="牌 ${i+1}">${c.f==='kk'?`<span class="kkcard">${esc(c.x.kk)}</span>${S.age==11&&ZYS[c.x.kk]?`<small>${esc(ZYS[c.x.kk])}</small>`:''}`:`<span class="e">${c.x.e}</span><span class="en">${esc(c.x.w)}</span>`}</button>`).join('')}</div>
+  <div class="fb" id="fb"></div><div class="acts" id="ctl"><button class="btn y" id="hint">💡 看答案</button></div></div>`,true);
+ memPlay(L)}
+const ZYS={'ʃ':'ㄕ*','tʃ':'ㄔ*','θ':'ㄙ*','ð':'ㄗ*','æ':'ㄝ*','ɛ':'ㄝ','ɪ':'ㄧ*','i':'ㄧ','ʌ':'ㄜ','ɑ':'ㄚ','ɔ':'ㄛ','ʊ':'ㄨ*','u':'ㄨ','e':'ㄟ','o':'ㄡ','aɪ':'ㄞ','aʊ':'ㄠ','ɔɪ':'ㄛㄧ','ŋ':'ㄥ','dʒ':'ㄓ*','v':'ㄈ*','z':'ㄗ*','ɚ':'ㄦ','r':'ㄖ','l':'ㄌ','j':'ㄧ'};
+/* 翻牌共用（音標翻翻樂用；原本的翻翻樂不動） */
+function memPlay(L){$('quit').onclick=menu;let open=[],busy=false;const all=[...$('mem').children];
+ $('hint').onclick=()=>{if(busy)return;busy=true;R.peeks++;all.forEach(b=>b.classList.add('open'));$('fb').className='fb';$('fb').textContent='偷看 3 秒，記住位置喔！👀';
+  setTimeout(()=>{all.forEach(b=>{if(!b.classList.contains('done')&&!open.includes(b))b.classList.remove('open')});busy=false},3000)};
+ $('mem').onclick=e=>{const b=e.target.closest('.mc');if(!b||busy||b.classList.contains('open')||b.classList.contains('done'))return;
+  b.classList.add('open');speak(b.dataset.w);open.push(b);if(open.length<2)return;R.moves++;const[a,c]=open;
+  if(a.dataset.w===c.dataset.w){a.classList.replace('open','done');c.classList.replace('open','done');open=[];R.right++;R.k++;const cc=R.peeks?1:2;R.coins+=cc;me().coins+=cc;save();hud();
+   sfx.ok();mood(true);$('fb').className='fb ok';$('fb').textContent=`${rnd(GOOD)} +${cc} 🪙`;q('.coin').textContent='🪙 '+me().coins;q('.track .hero').style.left=`calc(14px + (100% - 58px) * ${R.k/L.length})`;
+   if(R.k===L.length)setTimeout(()=>finish({n:L.length,r:R.moves<=L.length+2?L.length:R.moves<=L.length*2?Math.ceil(L.length*.7):Math.ceil(L.length*.4),label:`${R.moves} 步完成`}),900)}
+  else{busy=true;setTimeout(()=>{a.classList.remove('open');c.classList.remove('open');open=[];busy=false},1000)}}}
+
+/* 🔗 圖字連連看 */
+function lines(){const A=AGES[S.age],L=warm(pool(),Math.min(A.pairs,5));if(L.length<2){alertMsg('這一課的單字太少，換一課試試！');return}
+ R={kind:'lines',list:L,k:0,right:0,coins:0,newSt:[],miss:[],bad:0};const right=shuf(L);let sel=null,wrongOn=new Set();
+ view(`${top(0,L.length)}<div class="card"><div class="talk">${MASCOT}<p>先點左邊的圖，再點右邊的字，連起來！</p></div>
+  <div class="linebox" id="lb"><svg id="lsv" aria-hidden="true"></svg><div class="lcol" id="lc">${L.map(x=>`<button class="lnode" data-w="${esc(x.w)}" aria-label="${esc(x.zh)}">${x.e}</button>`).join('')}</div>
+  <div class="lcol" id="rc">${right.map(x=>`<button class="lnode en" data-w="${esc(x.w)}">${esc(x.w)}</button>`).join('')}</div></div>
+  <div class="fb" id="fb"></div><div class="acts" id="ctl"><button class="btn y" id="hint">💡 看答案</button></div></div>`,true);
+ $('quit').onclick=()=>{window.removeEventListener('resize',draw);menu()};const done=[];
+ function draw(){const sv=$('lsv'),lb=$('lb');if(!sv)return;const r0=lb.getBoundingClientRect();sv.innerHTML=done.map(([a,b],i)=>{const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+  return `<line x1="${ra.right-r0.left}" y1="${ra.top+ra.height/2-r0.top}" x2="${rb.left-r0.left}" y2="${rb.top+rb.height/2-r0.top}" class="ln c${i%5}"/>`}).join('')}
+ window.addEventListener('resize',draw);R.cleanup=()=>window.removeEventListener('resize',draw);
+ $('hint').onclick=()=>{const a=[...$('lc').children].find(b=>!b.disabled);if(!a)return;const w=a.dataset.w;wrongOn.add(w);a.classList.add('glow');[...$('rc').children].find(b=>b.dataset.w===w).classList.add('glow')};
+ $('lc').onclick=e=>{const b=e.target.closest('.lnode');if(!b||b.disabled)return;$('lc').querySelectorAll('.sel').forEach(s=>s.classList.remove('sel'));b.classList.add('sel');sel=b};
+ $('rc').onclick=e=>{const b=e.target.closest('.lnode');if(!b||b.disabled)return;speak(b.dataset.w);if(!sel){$('fb').className='fb';$('fb').textContent='先點左邊的圖喔 👈';return}
+  if(b.dataset.w===sel.dataset.w){const w=b.dataset.w,x=L.find(y=>y.w===w),cc=wrongOn.has(w)?1:2;sel.disabled=b.disabled=true;sel.classList.remove('sel','glow');b.classList.remove('glow');sel.classList.add('ok','c'+(done.length%5));b.classList.add('ok','c'+(done.length%5));
+   done.push([sel,b]);sel=null;draw();R.right++;R.k++;R.coins+=cc;me().coins+=cc;if(cc===2&&!me().st.includes(x.k)){me().st.push(x.k);R.newSt.push(x)}save();hud();sfx.ok();mood(true);
+   $('fb').className='fb ok';$('fb').textContent=`${rnd(GOOD)} +${cc} 🪙`;q('.coin').textContent='🪙 '+me().coins;q('.track .hero').style.left=`calc(14px + (100% - 58px) * ${R.k/L.length})`;
+   if(R.k===L.length)setTimeout(()=>{window.removeEventListener('resize',draw);finish({n:L.length,r:L.length-Math.min(wrongOn.size,L.length),label:`連好 ${L.length} 條線`})},900)}
+  else{sfx.no();mood(false);wrongOn.add(sel.dataset.w);R.bad++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450);$('fb').className='fb no';$('fb').textContent=rnd(RETRY)}}}
+
+/* 📗 小書跟讀：先讀（點字會唸），再答 3 題 */
+function story(){const L=NGD.ST.filter(s=>s.ages.includes(+S.age)),k='stIdx'+S.age;D[k]=((D[k]||0)+1)%L.length;save();const st=L[D[k]];let zh=false,tok=0;
+ R={kind:'story',list:[],k:0,right:0,coins:0,newSt:[],miss:[]};
+ view(`<div class="qtop"><button class="btn w" id="quit" aria-label="離開">✕</button><b class="sttl">${st.e} <span class="en">${esc(st.t)}</span></b><button class="btn w qspd" id="qspd">${SPD[spd].t}</button></div>
+  <div class="card"><div class="talk">${MASCOT}<p>點任何一個字都會唸給你聽，也可以按「整篇唸」。讀完再回答 3 個問題！</p></div>
+  <div class="story" id="sty">${st.s.map((l,i)=>`<p data-i="${i}"><span class="en">${esc(l[0]).split(' ').map(w=>`<b class="sw">${w}</b>`).join(' ')}</span><small class="szh" hidden>${esc(l[1])}</small></p>`).join('')}</div>
+  <div class="acts"><button class="btn" id="all">🔊 整篇唸</button><button class="btn w" id="zh">中文</button><button class="btn r" id="go">回答問題 ▶</button></div></div>`,true);
+ $('quit').onclick=()=>{sCancel();menu()};
+ $('sty').onclick=e=>{const w=e.target.closest('.sw');if(w){sCancel();speak(w.textContent.replace(/[^A-Za-z0-9'-]/g,''));return}const p=e.target.closest('p');if(p){sCancel();speak(st.s[+p.dataset.i][0])}};
+ $('all').onclick=()=>{sCancel();const id=++tok;const ps=[...$('sty').children];st.s.forEach((l,i)=>say(l[0],{start:()=>{if(id!==tok)return;ps.forEach(p=>p.classList.toggle('on',p===ps[i]))},end:()=>{if(id===tok&&i===st.s.length-1)ps.forEach(p=>p.classList.remove('on'))}}))};
+ $('zh').onclick=()=>{zh=!zh;$('sty').querySelectorAll('.szh').forEach(s=>s.hidden=!zh)};
+ $('go').onclick=()=>{sCancel();R.list=st.q.map((qq,i)=>Object.assign(ngx(qq[2],st.e,qq[1],'st:'+st.id+i),{q:qq,st}));R.k=0;ask()}}
+NG.story={ask(x){const qq=x.q;
+ mc({talk:`<span class="en">${esc(qq[0])}</span><br><small>${esc(qq[1])}</small>`,top:`<div class="pic" style="font-size:56px">${x.st.e}</div>`,cls:'gramc',
+  ch:shuf([qq[2],...qq[3]]).map(a=>({a,h:esc(a)})),ans:qq[2],say:()=>speak(qq[0]),txt:qq[2]})}};
+
+/* 🏆 勇氣徽章 */
+const BADGES=[['🌱','勇敢起步','完成第一關',m=>(m.pl||[]).length,1],['🧭','探險家','玩過 3 個新遊戲',m=>(m.pl||[]).filter(k=>NEWG.includes(k)).length,3],
+ ['🔁','不放棄','把 5 個答錯過的字重新答對',m=>m.fixed||0,5],['🐢','慢慢聽','用慢速完成 1 關',m=>m.slow||0,1],['🎤','大聲唸','跟讀 10 個字',m=>m.echoN||0,10],
+ ['📅','每天都來','每日 5 題連續 3 天',m=>m.streak||0,3],['📒','貼紙收藏家','收集 30 張貼紙',m=>(m.st||[]).length,30],['⭐','三顆星','拿到 3 次三顆星',m=>m.three||0,3]];
+const newBadges=()=>{const m=me();m.bd=m.bd||[];const g=BADGES.filter(b=>b[3](m)>=b[4]&&!m.bd.includes(b[1]));g.forEach(b=>m.bd.push(b[1]));if(g.length)save();return g};
+function badges(){newBadges();const m=me();
+ view(`<div class="qtop"><button class="btn w" id="quit" aria-label="離開">✕</button><b class="sttl">🏆 勇氣徽章</b></div><div class="card"><div class="talk">${MASCOT}<p>敢試、敢再試，就能拿到徽章！你已經有 ${m.bd.length} 個了。</p></div>
+  <div class="badges">${BADGES.map(b=>{const v=Math.min(b[3](m),b[4]),ok=m.bd.includes(b[1]);return `<div class="bdg${ok?' ok':''}"><span class="be">${b[0]}</span><b>${b[1]}</b><span>${b[2]}</span><div class="pbar"><i style="width:${v/b[4]*100}%"></i></div><small>${ok?'拿到了！':v+' / '+b[4]}</small></div>`}).join('')}</div></div>`);
+ $('quit').onclick=menu;R={kind:'badge'}}
+
 /* ---- install on phone + offline ---- */
 let deferred=null;const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
