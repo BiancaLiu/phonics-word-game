@@ -146,6 +146,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 .pulse{animation:beat 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script src="/kids-games/cloud/config.js"></script><script src="/kids-games/cloud/cloud.js"></script>
 </head>
 <body>
 <header class="hero">
@@ -659,5 +660,6 @@ $('#rSpd').onclick = () => { const ks = Object.keys(SPD), i = ks.indexOf(set.rat
 paintSegs(); shelf(); fillVoices();
 }
 </script>
+<script>window.addEventListener("cloud-updated",()=>{try{paintCoins()}catch(e){}});</script>
 </body>
 </html>

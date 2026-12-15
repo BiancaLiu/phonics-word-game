@@ -357,6 +357,7 @@ main.play{padding-top:10px;padding-bottom:10px}
 .kkcard{display:block;font:600 34px "Fredoka","Noto Sans"}.mc small{display:block;font-size:16px}
 @media(max-width:600px){.keyw{font-size:34px}.keyw b{font-size:26px}.train{font-size:40px}.car{font-size:28px;padding:2px 10px}.magicw{font-size:40px}.tapgrid .ch{font-size:42px}.story p{font-size:20px}.linebox{gap:24px}.lnode{font-size:32px}.lnode.en{font-size:19px}}
 </style>
+<script src="/kids-games/cloud/config.js"></script><script src="/kids-games/cloud/cloud.js"></script>
 </head>
 <body>
 <header>
@@ -455,6 +456,9 @@ const nCh=()=>AGES[S.age].ch||4;
 let D={6:{coins:0,st:[]},8:{coins:0,st:[]},11:{coins:0,st:[]},12:{coins:0,st:[]},set:0,ph:'both',best:{}};
 try{Object.assign(D,JSON.parse(localStorage.getItem('phx2')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('phx2',JSON.stringify(D))}catch(e){}};
+/* 金幣雲端存檔（/kids-games/cloud/）從別台電腦帶回新的金幣時，重新讀進來 */
+function cloudReload(){try{Object.assign(D,JSON.parse(localStorage.getItem('phx2')||'{}'))}catch(e){}try{hud();if(!S.age)home()}catch(e){}}
+window.addEventListener('cloud-updated',cloudReload);window.addEventListener('storage',e=>{if(e.key==='phx2')cloudReload()});
 useMat(D.mat||'ph');
 let S={age:null,set:Math.min((D.sets&&D.sets[MAT])??(MAT==='ph'?D.set||0:0),SETS.length-1),i:0};
 function switchMat(k){useMat(k);D.mat=MAT;if(S.age){D.matBy=D.matBy||{};D.matBy[S.age]=MAT;if(MAT!=='ph'){D.lvBy=D.lvBy||{};D.lvBy[S.age]=MAT.slice(2)}}D.sets=D.sets||{};S.set=Math.min(D.sets[MAT]||0,SETS.length-1);S.i=0;save()}
