@@ -153,7 +153,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
   <div class="shelf" id="shelf"></div>
 
   <div class="setbox" id="setbox">
-    <div class="row"><span>朗讀速度</span><div class="seg" data-k="rate"><button type="button" data-v="slow">慢慢念</button><button type="button" data-v="normal">一般</button></div></div>
+    <div class="row"><span>朗讀速度</span><div class="seg" data-k="rate"><button type="button" data-v="vslow">很慢</button><button type="button" data-v="slow">慢</button><button type="button" data-v="normal">一般</button><button type="button" data-v="fast">快</button></div></div>
     <div class="row"><span>中文翻譯</span><div class="seg" data-k="zh"><button type="button" data-v="show">顯示</button><button type="button" data-v="read">顯示也念出來</button><button type="button" data-v="hide">只看英文</button></div></div>
     <div class="row"><span>翻頁</span><div class="seg" data-k="auto"><button type="button" data-v="on">念完自動翻</button><button type="button" data-v="off">自己翻</button></div></div>
     <div class="row vrow" hidden><span>英文聲音</span><select class="vsel" aria-label="英文聲音（美式）"></select><button type="button" class="vtry pill">試聽</button></div>
@@ -193,7 +193,8 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
       <h3>圖和聲音</h3>
       <ul>
         <li>圖全部是自己畫的原創角色，用程式畫，會輕輕動（雨會下、水草會搖）；系統設定「減少動態」時會停住。</li>
-        <li>英文是事先錄好的美式朗讀（開源 Kokoro 語音），每台手機、電腦聽起來都一樣，一整頁連著念；慢慢念會放慢一點播放。</li>
+        <li>英文是事先錄好的美式朗讀（開源 Kokoro 語音），每台手機、電腦聽起來都一樣，一整頁連著念。</li>
+        <li>速度分很慢、慢、一般、快四段，看書時上方的「速度」按一下就換，正在念也會馬上變。</li>
         <li>沒網路又還沒聽過的頁面，會改用裝置內建的美式語音；中文翻譯「念出來」用裝置內建的中文語音。</li>
       </ul>
     </section>
@@ -205,10 +206,11 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
     <button class="pill" id="rClose" type="button">回書架</button>
     <b id="rdT"></b>
     <span class="coins" style="padding:2px 10px 2px 4px;font-size:15px"><span class="coin" aria-hidden="true"></span><b id="coinR">0</b></span>
+    <button class="pill" id="rSpd" type="button">速度：一般</button>
     <button class="pill" id="rSet" type="button" aria-expanded="false" aria-controls="rOpts">設定</button>
   </div>
   <div class="ropts" id="rOpts" hidden>
-    <div class="row"><span>朗讀速度</span><div class="seg" data-k="rate"><button type="button" data-v="slow">慢慢念</button><button type="button" data-v="normal">一般</button></div></div>
+    <div class="row"><span>朗讀速度</span><div class="seg" data-k="rate"><button type="button" data-v="vslow">很慢</button><button type="button" data-v="slow">慢</button><button type="button" data-v="normal">一般</button><button type="button" data-v="fast">快</button></div></div>
     <div class="row"><span>中文翻譯</span><div class="seg" data-k="zh"><button type="button" data-v="show">顯示</button><button type="button" data-v="read">顯示也念出來</button><button type="button" data-v="hide">只看英文</button></div></div>
     <div class="row"><span>翻頁</span><div class="seg" data-k="auto"><button type="button" data-v="on">念完自動翻</button><button type="button" data-v="off">自己翻</button></div></div>
     <div class="row vrow" hidden><span>英文聲音</span><select class="vsel" aria-label="英文聲音（美式）"></select><button type="button" class="vtry pill">試聽</button></div>
@@ -516,7 +518,10 @@ function fillVoices() {
 if (synth) { synth.getVoices(); synth.onvoiceschanged = fillVoices; }
 document.addEventListener('change', e => { if (!e.target.matches('.vsel')) return; W('pb_voice', e.target.value); fillVoices(); hush(); utter('Hello! Let’s read a story together.', 'en-US'); });
 document.addEventListener('click', e => { if (!e.target.closest('.vtry')) return; unlock(); hush(); utter('Hello! Let’s read a story together.', 'en-US'); });
-const rateOf = lang => set.rate === 'slow' ? (lang === 'en-US' ? .78 : .85) : (lang === 'en-US' ? .95 : 1);
+/* 朗讀速度：錄好的音檔照倍數播放（聲調不變），裝置語音也照同樣比例 */
+const SPD = { vslow: .7, slow: .85, normal: 1, fast: 1.15 }, SPN = { vslow: '很慢', slow: '慢', normal: '一般', fast: '快' };
+const spd = () => SPD[set.rate] || 1;
+const rateOf = lang => (lang === 'en-US' ? .95 : 1) * spd();
 /* 念之前整理文字：彎引號換成一般符號，避免有些語音念出怪聲 */
 const clean = t => String(t).replace(/[“”]/g, ' ').replace(/[‘’]/g, "'"); /* 長度不變，字的位置才對得上 */
 const keep = [];
@@ -531,7 +536,7 @@ let audStop = null, audPrimed = false;
 function stopAud() { if (audStop) { const s = audStop; audStop = null; s(); } }
 function playClip(c, text, { onWord, onStart, done, marks }, fallback) {
   stopAud();
-  const sp = set.rate === 'slow' ? .8 : 1;
+  const sp = spd();
   let alive = true, raf = 0, guard = 0, lastCi = -1;
   const end = () => { alive = false; cancelAnimationFrame(raf); clearTimeout(guard); aud.onended = aud.onerror = aud.onplaying = null; };
   const fail = () => { if (!alive) return; end(); audStop = null; fallback(); };
@@ -609,10 +614,12 @@ function shelf() {
 document.addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (o) openBook(+o.dataset.open, o); });
 
 /* ---------- settings (shared by shelf and reader) ---------- */
-function paintSegs() { document.querySelectorAll('.seg').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', set[g.dataset.k] === b.dataset.v))); rd.classList.toggle('zh-hide', set.zh === 'hide'); }
+function paintSpd() { const b = $('#rSpd'); if (b) { b.textContent = '速度：' + (SPN[set.rate] || '一般'); b.setAttribute('aria-label', '朗讀速度，現在是' + (SPN[set.rate] || '一般') + '，按一下換'); } }
+function paintSegs() { paintSpd(); document.querySelectorAll('.seg').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', set[g.dataset.k] === b.dataset.v))); rd.classList.toggle('zh-hide', set.zh === 'hide'); }
 document.addEventListener('click', e => {
   const b = e.target.closest('.seg button'); if (!b) return;
   const k = b.closest('.seg').dataset.k; set[k] = b.dataset.v; W('pb_' + k, set[k]); paintSegs(); sfx('pop');
+  if (k === 'rate') { paintSpd(); if (audStop) { aud.defaultPlaybackRate = aud.playbackRate = spd(); return; } }
   if (book && mode === 'read' && playing && (k === 'rate' || k === 'zh')) readPage(0);
 });
 
@@ -724,7 +731,7 @@ const stopReading = () => { playing = false; hush(); paintPlay(); };
 enB.addEventListener('click', e => {
   const tw = e.target.closest('.tw'), w = e.target.closest('.w');
   if (tw) { stopReading(); showPop(tw.dataset.k, tw); return; }
-  if (w) { stopReading(); hidePop(); const t = w.textContent.replace(/[^A-Za-z’']/g, ''); if (t) { w.classList.add('on'); utter(t, 'en-US', { rate: set.rate === 'slow' ? .75 : .88, done: () => w.classList.remove('on') }); } }
+  if (w) { stopReading(); hidePop(); const t = w.textContent.replace(/[^A-Za-z’']/g, ''); if (t) { w.classList.add('on'); utter(t, 'en-US', { rate: .88 * spd(), done: () => w.classList.remove('on') }); } }
 });
 function showPop(k, at) {
   const d = WD[k]; if (!d) return;
@@ -735,7 +742,7 @@ function showPop(k, at) {
   let top = r.top - ph - 10; if (top < 8) top = r.bottom + 10;
   pop.style.top = Math.min(top, innerHeight - ph - 8) + 'px';
   pop.style.left = Math.max(8, Math.min(r.left + r.width / 2 - pw / 2, innerWidth - pw - 8)) + 'px';
-  const say = () => { hush(); const t = run; utter(word, 'en-US', { rate: set.rate === 'slow' ? .72 : .85, done: () => { if (t === run && set.zh === 'read') utter(d[0].split('（')[0], 'zh-TW'); } }); };
+  const say = () => { hush(); const t = run; utter(word, 'en-US', { rate: .85 * spd(), done: () => { if (t === run && set.zh === 'read') utter(d[0].split('（')[0], 'zh-TW'); } }); };
   $('#popSay').onclick = say; popFrom = at;
   $('#popX').onclick = hidePop;
   say(); sfx('pop'); $('#popSay').focus();
@@ -753,7 +760,7 @@ art.addEventListener('click', e => {
   const hr = h.getBoundingClientRect(), cx = e.clientX || hr.left + hr.width / 2, cy = e.clientY || hr.top + hr.height / 2;
   bub.style.left = Math.max(70, Math.min(cx - pr.left, pr.width - 70)) + 'px'; bub.style.top = Math.max(48, cy - pr.top) + 'px';
   bub.hidden = false; clearTimeout(bub._t); bub._t = setTimeout(() => bub.hidden = true, 2600);
-  sfx('pop'); utter(h.dataset.en, 'en-US', { rate: set.rate === 'slow' ? .75 : .88, done: () => { if (set.zh === 'read') utter(h.dataset.zh, 'zh-TW'); } });
+  sfx('pop'); utter(h.dataset.en, 'en-US', { rate: .88 * spd(), done: () => { if (set.zh === 'read') utter(h.dataset.zh, 'zh-TW'); } });
 });
 
 /* ---------- quiz ---------- */
@@ -795,7 +802,7 @@ function finish() {
     <p style="margin:0;font-weight:700">這本的單字，點一下再聽一次</p>
     <div class="wl">${book.words.map(k => `<button type="button" data-w="${esc(k)}"><b>${esc(k === 'monday' ? 'Monday' : k)}</b><span>${esc(WD[k][0])}　${esc(WD[k][1])}</span></button>`).join('')}</div>
     <div class="endb"><button type="button" id="eAgain">再讀一次</button>${bi < STORIES.length - 1 ? '<button type="button" id="eNext">下一本</button>' : ''}<button type="button" class="alt" id="eShelf">回書架</button></div></div>`;
-  $('#stage').querySelector('.wl').onclick = e => { const b = e.target.closest('[data-w]'); if (b) { hush(); const k = b.dataset.w; utter(k === 'monday' ? 'Monday' : k, 'en-US', { rate: set.rate === 'slow' ? .72 : .85 }); } };
+  $('#stage').querySelector('.wl').onclick = e => { const b = e.target.closest('[data-w]'); if (b) { hush(); const k = b.dataset.w; utter(k === 'monday' ? 'Monday' : k, 'en-US', { rate: .85 * spd() }); } };
   $('#eAgain').onclick = () => { pi = 0; mode = 'read'; playing = true; render(); readPage(0); };
   if ($('#eNext')) $('#eNext').onclick = () => openBook(bi + 1, opener);
   $('#eShelf').onclick = closeBook;
@@ -804,6 +811,8 @@ function finish() {
 }
 
 /* boot */
+$('#rSpd').onclick = () => { const ks = Object.keys(SPD), i = ks.indexOf(set.rate); set.rate = ks[(i + 1) % ks.length]; W('pb_rate', set.rate); paintSegs(); sfx('pop');
+  if (audStop) { aud.defaultPlaybackRate = aud.playbackRate = spd(); } else if (book && mode === 'read' && playing) readPage(0); };
 paintSegs(); shelf(); fillVoices();
 }
 </script>
