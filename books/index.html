@@ -43,6 +43,19 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:5px}.chips b{font:600 14px "Fredoka";background:light-dark(#fff4c2,#3d3824);border-radius:8px;padding:1px 8px}
 .go{margin-top:auto;background:var(--c);color:#fff;border-radius:16px;font-weight:900;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .go:active{transform:translateY(3px);box-shadow:none}
+.lvtabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.lvtabs button{border-radius:999px;padding:6px 16px;background:var(--card);border:2px solid var(--line);font-weight:700;line-height:1.25;text-align:left}
+.lvtabs button small{display:block;font-size:12.5px;color:var(--soft);font-weight:700}
+.lvtabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.lvtabs button[aria-selected=true] small{color:inherit;opacity:.8}
+.today{--c:#ef5a3c;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 22px;align-items:center;background:var(--card);border:3px solid var(--c);border-radius:26px;padding:14px;margin:0 0 26px;box-shadow:0 6px 0 var(--line)}
+@media(max-width:680px){.today{grid-template-columns:minmax(0,1fr)}}
+.today .cv{border-radius:18px;overflow:hidden;cursor:pointer;background:#fff;position:relative}.today .cv svg{display:block;width:100%;height:auto}
+.today .bd{display:flex;flex-direction:column;gap:8px;padding:4px 6px 6px}
+.today .k{align-self:flex-start;background:var(--c);color:#fff;border-radius:999px;padding:2px 12px;font-weight:900;font-size:14px}
+.today h3{margin:0;font:700 clamp(24px,3vw,30px)/1.12 "Andika","Fredoka",sans-serif}.today h3 span{display:block;font:700 16px "Noto Sans TC";color:var(--soft);margin-top:4px}
+.today .go{min-height:54px;margin-top:6px}
+.streak{font-weight:700;margin:0}.streak b{font:700 18px "Fredoka";color:var(--r)}
+.okday{font-weight:700;color:#2e8b4a;margin:0}
 .setbox{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 16px;display:grid;gap:10px;margin-top:20px}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.row>span{font-weight:700;min-width:5.5em}
 .seg{display:inline-flex;flex-wrap:wrap;background:light-dark(#f3ecdd,#312d46);border-radius:14px;padding:3px;gap:3px}
@@ -148,8 +161,11 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 </header>
 
 <main class="wrap">
-  <h2>書架</h2>
-  <p class="sub">三本各配一組網站單字：6 歲（Phonics 拼音）、8 歲（Our World 2）、11 歲（Our World 5）。</p>
+  <h2>選級別</h2>
+  <p class="sub">級別和單字樂園一樣，每一級的故事用那一級學過的單字寫。</p>
+  <div class="lvtabs" id="lvtabs" role="tablist" aria-label="級別"></div>
+  <section class="today" id="today" aria-label="今日繪本"></section>
+  <h2 id="shelfH">書架</h2>
   <div class="shelf" id="shelf"></div>
 
   <div class="setbox" id="setbox">
@@ -163,8 +179,10 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
   <div class="spec">
     <section>
       <h3>孩子怎麼讀</h3>
-      <div class="flow"><b>選書</b><b>聽故事、看圖</b><b>點字點圖</b><b>3 題小問題</b><b>拿金幣、複習單字</b></div>
+      <div class="flow"><b>選級別</b><b>讀今日繪本或自己選書</b><b>聽故事、看圖</b><b>點字點圖</b><b>3 題小問題</b><b>拿金幣、複習單字</b></div>
       <ul>
+        <li>分 4 個級別，和單字樂園的 6、8、11、12 歲一樣：6 歲用 Phonics 拼音字，8 歲用 Our World 1–4，11 歲用 Our World 5–6，12 歲是較長的故事加一題文法。</li>
+        <li>每天每個級別會推薦一本「今日繪本」，先挑還沒讀過的；讀完當天會記一天，看得到連續讀了幾天。</li>
         <li>每本 7～8 頁，每頁 1～3 句英文，美式發音（和遊戲同一套聲音設定）。</li>
         <li>念到哪一句、哪個字就亮起來，孩子可以跟著看字。</li>
         <li>紅色虛線的字是網站裡的單字：點一下聽發音，看中文、KK 音標和注音近似音。</li>
@@ -178,6 +196,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
         <li>每本書綁一個單元，故事裡至少出現 6 個該單元的字，有的出現兩次以上。</li>
         <li>單字的中文、音標直接用網站現有資料，不另外編一套。</li>
         <li>讀完會列出這本的單字，可以再點一次聽。</li>
+        <li>12 歲的書最後一題是文法題，練過去式等動詞形式。</li>
         <li>crane 在網站是「起重機」，故事裡是鳥「鶴」，單字卡兩個意思都寫。</li>
       </ul>
     </section>
@@ -230,6 +249,12 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 </div>
 <div class="pop" id="pop" hidden role="dialog" aria-label="單字卡"></div>
 
+<script src="kit.js"></script>
+<script src="words.js"></script>
+<script src="stories-6.js"></script>
+<script src="stories-8.js"></script>
+<script src="stories-11.js"></script>
+<script src="stories-12.js"></script>
 <script>
 {
 /* ---------- storage ---------- */
@@ -240,239 +265,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const set = { rate: S('pb_rate', 'normal'), zh: S('pb_zh', 'show'), auto: S('pb_auto', 'on') };
 
-/* ---------- word cards (from the Phonics site's own word data) ---------- */
-const WD = {
-  crab: ['螃蟹', '[kræb]', 'ㄎㄖㄝ*(ㄅ)'], frog: ['青蛙', '[frɑg]', 'ㄈㄖㄚ(ㄍ)'], cross: ['穿越、過（河、馬路）', '[krɔs]', 'ㄎㄖㄛ(ㄙ)'],
-  crane: ['鶴（也指起重機）', '[kren]', 'ㄎㄖㄟ(ㄣ)'], front: ['前面', '[frʌnt]', 'ㄈㄖㄜ(ㄣ)(ㄊ)'], brave: ['勇敢的', '[brev]', 'ㄅㄖㄟ(ㄈ*)'],
-  monday: ['星期一', '[ˋmʌndɪ]', 'ㄇㄜ(ㄣ) ㄉㄧ*'], rainy: ['下雨的', '[ˋrenɪ]', 'ㄖㄟ ㄋㄧ*'], bored: ['無聊的', '[bɔrd]', 'ㄅㄛㄦ(ㄉ)'],
-  'fly a kite': ['放風箏', '[flaɪ ə kaɪt]', 'ㄈㄌㄞ ／ ㄜ ／ ㄎㄞ(ㄊ)'], raincoat: ['雨衣', '[ˋrenˏkot]', 'ㄖㄟ(ㄣ) ㄎㄡ(ㄊ)'], boots: ['靴子', '[buts]', 'ㄅㄨ(ㄊ)(ㄙ)'],
-  umbrella: ['雨傘', '[əmˋbrɛlə]', 'ㄜ(ㄇ) ㄅㄖㄝ ㄌㄜ'], laughing: ['笑', '[ˋlæfɪŋ]', 'ㄌㄝ* ㄈㄧ*(ㄥ)'], sunny: ['晴朗的', '[ˋsʌnɪ]', 'ㄙㄜ ㄋㄧ*'],
-  windy: ['起風的', '[ˋwɪndɪ]', 'ㄨㄧ*(ㄣ) ㄉㄧ*'], surprised: ['驚訝的', '[sɚˋpraɪzd]', 'ㄙㄦ ㄆㄖㄞ(ㄗ*)(ㄉ)'], smiling: ['微笑', '[ˋsmaɪlɪŋ]', 'ㄙㄇㄞ ㄌㄧ*(ㄥ)'],
-  panda: ['熊貓', '[ˋpændə]', 'ㄆㄝ*(ㄣ) ㄉㄜ'],
-  'mimic octopus': ['擬態章魚', '[ˋmɪmɪk ˋɑktəˏpʊs]', 'ㄇㄧ* ㄇㄧ*(ㄎ) ／ ㄚ(ㄎ) ㄊㄜ ㄆㄨ*(ㄙ)'], camouflage: ['偽裝、掩護', '[ˋkæməˏflɑʒ]', 'ㄎㄝ* ㄇㄜ ㄈㄌㄚ(ㄖ)'],
-  predator: ['掠食者', '[ˋprɛdətɚ]', 'ㄆㄖㄝ ㄉㄜ ㄊㄦ'], prey: ['獵物', '[pre]', 'ㄆㄖㄟ'], hide: ['躲藏', '[haɪd]', 'ㄏㄞ(ㄉ)'],
-  trick: ['欺騙；招數', '[trɪk]', 'ㄊㄖㄧ*(ㄎ)'], imitate: ['模仿', '[ˋɪməˏtet]', 'ㄧ* ㄇㄜ ㄊㄟ(ㄊ)'], lionfish: ['獅子魚', '[ˋlaɪənˏfɪʃ]', 'ㄌㄞ ㄜ(ㄣ) ㄈㄧ*(ㄕ*)'],
-  poisonous: ['有毒的', '[ˋpɔɪzənəs]', 'ㄆㄛㄧ ㄗ*ㄜ ㄋㄜ(ㄙ)'], spine: ['棘刺', '[spaɪn]', 'ㄙㄆㄞ(ㄣ)'], frighten: ['嚇', '[ˋfraɪtṇ]', 'ㄈㄖㄞ ㄊㄜ(ㄣ)'],
-  escape: ['逃走', '[ɪˋskep]', 'ㄧ* ㄙㄎㄟ(ㄆ)'], copycat: ['模仿者', '[ˋkɑpɪˏkæt]', 'ㄎㄚ ㄆㄧ* ㄎㄝ*(ㄊ)']
-};
-
-/* ---------- drawing kit (all original, flat picture-book style) ---------- */
-const T = (x, y, s, inner, o = {}) => `<g transform="translate(${x} ${y}) scale(${o.f ? -s : s} ${s})${o.r ? ` rotate(${o.r})` : ''}"><g${o.c ? ` class="${o.c}"` : ''}${o.d ? ` style="animation-delay:${o.d}s"` : ''}>${inner}</g></g>`;
-const hot = (en, zh, inner) => `<g class="hot" tabindex="0" role="button" aria-label="${en}，${zh}" data-en="${en}" data-zh="${zh}">${inner}</g>`;
-const K = '#272241';
-const eye = (x, y, r = 3.6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${K}"/><circle cx="${x + r * .35}" cy="${y - r * .35}" r="${r * .34}" fill="#fff"/>`;
-const arcEye = (x, y, w = 4, up = 1) => `<path d="M${x - w} ${y} Q${x} ${y - w * up} ${x + w} ${y}" stroke="${K}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-const smile = (x, y, w = 6) => `<path d="M${x - w} ${y} Q${x} ${y + w * .9} ${x + w} ${y}" stroke="${K}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-const grin = (x, y, w = 7) => `<path d="M${x - w} ${y} Q${x} ${y + w * 1.4} ${x + w} ${y}Z" fill="#7a2e3a"/><path d="M${x - w * .5} ${y + w * .55} Q${x} ${y + w * .9} ${x + w * .5} ${y + w * .55}" fill="#ff8a9a"/>`;
-const frown = (x, y, w = 5) => `<path d="M${x - w} ${y + 3} Q${x} ${y - w * .5} ${x + w} ${y + 3}" stroke="${K}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-const flat = (x, y, w = 5) => `<path d="M${x - w} ${y} H${x + w}" stroke="${K}" stroke-width="2.4" stroke-linecap="round"/>`;
-const oh = (x, y, r = 3) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.3}" fill="#7a2e3a"/>`;
-const blush = (x, y, r = 5) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .6}" fill="#ff8a8a" opacity=".55"/>`;
-const drop = (x, y, s = 1, c = '#69c3ff') => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -6 C3 -1 4 1 4 3 A4 4 0 0 1 -4 3 C-4 1 -3 -1 0 -6Z" fill="${c}"/>`;
-const heart = (x, y, s = 1, d = 0) => T(x, y, s, `<path d="M0 6 C-12 -2 -9 -12 -3 -11 C-1 -11 0 -9 0 -8 C0 -9 1 -11 3 -11 C9 -12 12 -2 0 6Z" fill="#ff6b8a"/>`, { c: 'beat', d });
-const shadow = (rx = 30) => `<ellipse cx="0" cy="0" rx="${rx}" ry="5" fill="#000" opacity=".12"/>`;
-const bang = (x, y, s = 1, txt = '!') => T(x, y, s, `<path d="M0 -26 L7 -10 24 -14 12 0 24 14 7 10 0 26 -7 10 -24 14 -12 0 -24 -14 -7 -10Z" fill="#ffd23f" stroke="#e9a800" stroke-width="2"/><text y="7" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${txt.length > 1 ? 11 : 20}" fill="${K}">${txt}</text>`, { c: 'pulse' });
-const sun = (x, y, s = 1) => T(x, y, s, `<g class="spin">${Array.from({ length: 12 }, (_, i) => `<rect x="-3" y="-46" width="6" height="13" rx="3" fill="#ffb627" transform="rotate(${i * 30})"/>`).join('')}</g><circle r="29" fill="#ffd23f"/>${eye(-10, -4, 3.2)}${eye(10, -4, 3.2)}${smile(0, 7, 8)}${blush(-18, 6)}${blush(18, 6)}`);
-const cloud = (x, y, s = 1, f = '#fff', c = 'drift') => T(x, y, s, `<g fill="${f}"><circle cx="-22" cy="0" r="16"/><circle cx="0" cy="-10" r="22"/><circle cx="24" cy="-2" r="16"/><rect x="-38" y="-2" width="78" height="18" rx="9"/></g>`, { c });
-const rainDrops = (n, x0, x1, y0, y1, c = '#7cc6ff') => Array.from({ length: n }, (_, i) => { const x = x0 + ((i * 37) % (x1 - x0)), y = y0 + ((i * 53) % (y1 - y0)); return `<g class="fall" style="animation-delay:${((i * .17) % 1.1).toFixed(2)}s"><path d="M${x} ${y} l-3 9" stroke="${c}" stroke-width="3" stroke-linecap="round"/></g>`; }).join('');
-const flower = (x, y, c = '#ff8fb1') => `<g transform="translate(${x} ${y})"><path d="M0 0 V-12" stroke="#3e9b47" stroke-width="2"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${(4 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(-14 + 4 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="3.4" fill="${c}"/>`).join('')}<circle cx="0" cy="-14" r="2.4" fill="#ffd23f"/></g>`;
-const reed = (x, y, h = 50) => `<g transform="translate(${x} ${y})"><g class="sway"><path d="M0 0 Q-3 ${-h / 2} 2 ${-h}" stroke="#4f9e3a" stroke-width="3" fill="none"/><rect x="-1" y="${-h - 14}" width="7" height="18" rx="3.5" fill="#8a5a34"/></g></g>`;
-
-/* crab */
-const claw = `<path d="M-20 -22 Q-30 -26 -34 -34" stroke="#d2412a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-36 -32 Q-54 -40 -44 -60 Q-38 -56 -40 -48 Q-30 -54 -26 -44 Q-28 -34 -36 -32Z" fill="#ef5a3c"/>`;
-const clawUp = `<path d="M-20 -24 Q-30 -36 -30 -48" stroke="#d2412a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-30 -46 Q-50 -56 -40 -78 Q-34 -72 -36 -64 Q-26 -70 -22 -60 Q-22 -50 -30 -46Z" fill="#ef5a3c"/>`;
-function crab(m = 'happy') {
-  const legs = [-1, 1].map(sd => [0, 1, 2].map(i => `<path d="M${sd * 16} ${-12 + i * 3} q${sd * 12} -4 ${sd * (18 + i * 2)} ${10 - i * 1}" stroke="#d2412a" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('')).join('');
-  const c = m === 'brave' ? clawUp : claw;
-  return `${shadow(34)}${legs}<g>${c}</g><g transform="scale(-1 1)">${c}</g>
-  <path d="M-8 -30 L-11 -44 M8 -30 L11 -44" stroke="#d2412a" stroke-width="3.5" stroke-linecap="round"/>
-  <ellipse cx="0" cy="-18" rx="27" ry="17" fill="#ef5a3c"/><path d="M-24 -12 Q0 2 24 -12 Q0 -6 -24 -12Z" fill="#d2412a"/>
-  <circle cx="-11" cy="-46" r="7" fill="#fff"/><circle cx="11" cy="-46" r="7" fill="#fff"/>
-  ${eye(-10, -45, 3.6)}${eye(12, -45, 3.6)}
-  ${m === 'brave' ? `<path d="M-18 -56 L-5 -52 M18 -56 L5 -52" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>${smile(0, -16, 6)}` : m === 'oh' ? oh(0, -14, 3) : smile(0, -16, 7)}
-  ${blush(-15, -13, 4)}${blush(15, -13, 4)}`;
-}
-/* frog */
-function frog(m = 'happy') {
-  return `${shadow(30)}<ellipse cx="-20" cy="-3" rx="12" ry="5" fill="#3f9a33"/><ellipse cx="20" cy="-3" rx="12" ry="5" fill="#3f9a33"/>
-  <ellipse cx="0" cy="-22" rx="27" ry="21" fill="#63c24f"/><ellipse cx="0" cy="-16" rx="17" ry="12" fill="#c8ef9f"/>
-  <circle cx="-13" cy="-40" r="11" fill="#63c24f"/><circle cx="13" cy="-40" r="11" fill="#63c24f"/>
-  <circle cx="-13" cy="-41" r="7.5" fill="#fff"/><circle cx="13" cy="-41" r="7.5" fill="#fff"/>
-  ${m === 'scared' ? `<circle cx="-13" cy="-41" r="2" fill="${K}"/><circle cx="13" cy="-41" r="2" fill="${K}"/><path d="M-9 -24 q3 -3 6 0 t6 0 t6 0" stroke="${K}" stroke-width="2.2" fill="none"/>${drop(26, -44, 1.1)}` : `${eye(-12, -41, 3.8)}${eye(14, -41, 3.8)}${m === 'joy' ? grin(0, -27, 8) : smile(0, -27, 10)}`}
-  ${blush(-19, -26, 4)}${blush(19, -26, 4)}`;
-}
-/* crane (the bird) */
-function crane(p = 'stand') {
-  if (p === 'fly') return `<path d="M-6 -6 Q-60 -60 -90 -30 Q-50 -36 -14 4Z" fill="#fff" stroke="#d9d4cc" stroke-width="2"/><path d="M-90 -30 Q-78 -38 -66 -40 L-72 -26Z" fill="${K}"/><path d="M6 -6 Q60 -60 90 -30 Q50 -36 14 4Z" fill="#fff" stroke="#d9d4cc" stroke-width="2"/><path d="M90 -30 Q78 -38 66 -40 L72 -26Z" fill="${K}"/><ellipse cx="0" cy="0" rx="26" ry="12" fill="#fff" stroke="#d9d4cc" stroke-width="2"/><path d="M22 -4 L56 -10" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="58" cy="-11" r="8" fill="#fff"/><circle cx="58" cy="-17" r="4" fill="#e53935"/>${eye(60, -12, 2)}<path d="M64 -12 L84 -9 L64 -8Z" fill="#e0a43a"/><path d="M-24 2 L-58 8 M-24 4 L-58 12" stroke="${K}" stroke-width="2.5"/>`;
-  const head = p === 'bend' ? `<path d="M20 -100 Q60 -120 70 -80" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="70" cy="-76" r="11" fill="#fff"/><circle cx="68" cy="-85" r="5" fill="#e53935"/>${eye(73, -76, 2.6)}<path d="M76 -70 L92 -44 L70 -66Z" fill="#e0a43a"/>`
-    : `<path d="M20 -102 Q30 -140 40 -158" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="42" cy="-165" r="11" fill="#fff"/><circle cx="40" cy="-174" r="5" fill="#e53935"/>${p === 'ouch' ? `<path d="M42 -170 l6 6 M48 -170 l-6 6" stroke="${K}" stroke-width="2.2"/>${drop(36, -150, 1)}` : eye(45, -166, 2.8)}<path d="M52 -168 L82 ${p === 'ouch' ? -176 : -163} L52 -160Z" fill="#e0a43a"/>`;
-  const legs = p === 'ouch' ? `<path d="M-4 0 L2 -72 M14 -40 L10 -72" stroke="#555" stroke-width="3.5" stroke-linecap="round"/><path d="M14 -40 l14 4" stroke="#555" stroke-width="3.5" stroke-linecap="round"/>` : `<path d="M-6 0 L2 -72 M18 0 L10 -72" stroke="#555" stroke-width="3.5" stroke-linecap="round"/><path d="M-14 0 h16 M10 0 h16" stroke="#555" stroke-width="3" stroke-linecap="round"/>`;
-  return `${shadow(30)}${legs}<path d="M-28 -90 Q-58 -84 -60 -70 Q-40 -74 -22 -78Z" fill="${K}"/><ellipse cx="0" cy="-90" rx="36" ry="22" fill="#fff" stroke="#d9d4cc" stroke-width="2" transform="rotate(-8 0 -90)"/><path d="M-30 -92 Q-6 -104 18 -96" stroke="#d9d4cc" stroke-width="2" fill="none"/>${head}`;
-}
-function streamBg(far = true) {
-  return `<rect width="400" height="280" fill="#cfefff"/>${cloud(80, 50, .9)}${cloud(300, 36, .7)}
-  ${far ? '<path d="M0 132 Q40 104 80 124 Q120 96 170 122 Q220 100 260 124 Q310 98 350 120 Q380 108 400 118 V140 H0Z" fill="#7fc277"/>' : ''}
-  <rect y="132" width="400" height="44" fill="#9fd977"/>${flower(40, 160, '#ffcf3f')}${flower(330, 156)}${flower(360, 166, '#b68cff')}
-  <path d="M0 176 Q100 168 200 176 T400 174 V214 Q300 222 200 214 T0 216Z" fill="#5cc3f2"/>
-  <g class="drift"><path d="M40 192 q10 -4 20 0 M150 200 q10 -4 20 0 M260 190 q10 -4 20 0 M330 204 q10 -4 20 0" stroke="#d9f3ff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-  <path d="M0 214 Q100 222 200 214 T400 214 V280 H0Z" fill="#7cc456"/>${reed(18, 236, 54)}${reed(384, 240, 48)}${reed(30, 244, 40)}`;
-}
-/* panda */
-function panda(m = 'smiling', o = {}) {
-  const Wt = '#fdfbf7', L = '#d8d3cc';
-  const face = m === 'bored' ? `${flat(-10, -80, 4)}${flat(10, -80, 4)}${flat(0, -64, 5)}`
-    : m === 'laughing' ? `${arcEye(-10, -80, 4.5)}${arcEye(10, -80, 4.5)}${grin(0, -66, 8)}`
-    : m === 'surprised' ? `<circle cx="-10" cy="-81" r="4.4" fill="#fff"/><circle cx="10" cy="-81" r="4.4" fill="#fff"/><circle cx="-10" cy="-81" r="2.4" fill="${K}"/><circle cx="10" cy="-81" r="2.4" fill="${K}"/>${oh(0, -63, 4)}`
-    : `<circle cx="-10" cy="-80" r="3.6" fill="#fff"/><circle cx="10" cy="-80" r="3.6" fill="#fff"/><circle cx="-10" cy="-80" r="2" fill="${K}"/><circle cx="10" cy="-80" r="2" fill="${K}"/>${smile(0, -66, 6)}`;
-  const coat = o.coat ? `<path d="M-27 -58 Q0 -66 27 -58 L32 -8 Q0 0 -32 -8Z" fill="#ffd23f"/><path d="M0 -60 V-6" stroke="#e9a800" stroke-width="2"/><circle cx="-4" cy="-44" r="2.2" fill="#e9a800"/><circle cx="-4" cy="-28" r="2.2" fill="#e9a800"/>` : '';
-  const hood = o.coat ? `<circle cx="0" cy="-82" r="31" fill="#ffd23f"/>` : '';
-  const feet = o.boots ? `<rect x="-24" y="-16" width="20" height="18" rx="6" fill="#e53935"/><rect x="4" y="-16" width="20" height="18" rx="6" fill="#e53935"/>` : `<ellipse cx="-12" cy="-6" rx="11" ry="8" fill="${K}"/><ellipse cx="12" cy="-6" rx="11" ry="8" fill="${K}"/>`;
-  const arm = o.up ? `<ellipse cx="28" cy="-64" rx="7" ry="13" fill="${K}" transform="rotate(30 28 -64)"/>` : `<ellipse cx="27" cy="-42" rx="7" ry="13" fill="${K}" transform="rotate(-20 27 -42)"/>`;
-  const umb = o.umb ? umbShape : '';
-  return `${shadow(32)}${feet}<ellipse cx="0" cy="-34" rx="27" ry="32" fill="${Wt}" stroke="${L}" stroke-width="2"/>${coat}
-  <ellipse cx="-27" cy="-42" rx="7" ry="13" fill="${K}" transform="rotate(20 -27 -42)"/>${arm}
-  ${hood}<circle cx="-20" cy="-102" r="9" fill="${K}"/><circle cx="20" cy="-102" r="9" fill="${K}"/>
-  <circle cx="0" cy="-80" r="26" fill="${Wt}" stroke="${L}" stroke-width="2"/>
-  <ellipse cx="-10" cy="-80" rx="8" ry="10" fill="${K}" transform="rotate(25 -10 -80)"/><ellipse cx="10" cy="-80" rx="8" ry="10" fill="${K}" transform="rotate(-25 10 -80)"/>
-  ${face}<ellipse cx="0" cy="-71" rx="4.5" ry="3" fill="${K}"/>${blush(-17, -70, 4)}${blush(17, -70, 4)}${o.bow ? '<path d="M14 -104 l10 -6 v12z M14 -104 l-6 -8 l-2 12z" fill="#ff6b8a"/>' : ''}${o.apron ? '<path d="M-18 -50 H18 V-8 Q0 -2 -18 -8Z" fill="#ffb3c7"/>' : ''}${umb}`;
-}
-const umbShape = `<path d="M34 -50 V-128" stroke="#7a5230" stroke-width="3"/><path d="M34 -50 q0 8 -7 8" stroke="#7a5230" stroke-width="3" fill="none"/><path d="M-18 -126 Q34 -186 86 -126 Q73 -134 60 -126 Q47 -134 34 -126 Q21 -134 8 -126 Q-5 -134 -18 -126Z" fill="#3aa8f0"/><path d="M34 -170 Q20 -150 8 -126 M34 -170 Q48 -150 60 -126" stroke="#1d7fc4" stroke-width="2" fill="none"/>`;
-const kite = (x, y, s = 1) => T(x, y, s, `<path d="M0 -30 L20 0 L0 34 L-20 0Z" fill="#ef5a3c"/><path d="M0 -30 L20 0 L0 0Z" fill="#ffd23f"/><path d="M0 0 L-20 0 L0 34Z" fill="#3aa8f0"/><path d="M0 34 q-8 14 0 22 q8 10 0 20" stroke="#272241" stroke-width="2" fill="none"/><path d="M-4 48 l8 4 M-4 66 l8 4" stroke="#3fa34d" stroke-width="4" stroke-linecap="round"/>`, { c: 'bob' });
-function room(rain = true) {
-  return `<rect width="400" height="280" fill="#fdf1dc"/><rect y="214" width="400" height="66" fill="#e3b98a"/><path d="M0 214 H400" stroke="#c99863" stroke-width="3"/>
-  <rect x="40" y="44" width="150" height="112" rx="10" fill="${rain ? '#8ea6bd' : '#bfe6ff'}"/>
-  ${rain ? `<g>${cloud(90, 74, .7, '#c3ccd8', '')}${cloud(150, 70, .55, '#c3ccd8', '')}${rainDrops(14, 50, 182, 92, 140, '#e6f4ff')}</g>` : sun(150, 82, .6)}
-  <path d="M115 44 V156 M40 100 H190" stroke="#fff" stroke-width="6"/><rect x="40" y="44" width="150" height="112" rx="10" fill="none" stroke="#fff" stroke-width="7"/>
-  <rect x="32" y="154" width="166" height="10" rx="4" fill="#c99863"/>`;
-}
-const calendar = (x, y) => hot('Monday', '星期一', `<g transform="translate(${x} ${y})"><rect width="74" height="78" rx="8" fill="#fff" stroke="#e0cfb4" stroke-width="2"/><rect width="74" height="22" rx="8" fill="#ef5a3c"/><rect y="14" width="74" height="8" fill="#ef5a3c"/><text x="37" y="16" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="12" fill="#fff">MONDAY</text><text x="37" y="64" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="34" fill="${K}">1</text></g>`);
-function outside(w = 'rain') {
-  const sky = w === 'rain' ? '#9fb2c6' : '#bfe6ff';
-  return `<rect width="400" height="280" fill="${sky}"/>${w === 'rain' ? cloud(90, 46, 1.1, '#cdd5de') + cloud(280, 40, 1.3, '#cdd5de') : sun(340, 52, .9) + cloud(110, 48, .8)}
-  <path d="M0 150 Q60 120 120 146 Q190 116 260 144 Q330 118 400 140 V200 H0Z" fill="${w === 'rain' ? '#7ea877' : '#8fd16a'}"/>
-  <g transform="translate(36 120)"><rect width="70" height="70" fill="#ffe1b8"/><path d="M-10 4 L35 -32 L80 4Z" fill="#ef5a3c"/><rect x="26" y="34" width="20" height="36" rx="4" fill="#a8693a"/></g>
-  <rect y="196" width="400" height="84" fill="${w === 'rain' ? '#9cc58f' : '#a6dc7a'}"/>`;
-}
-const puddle = (x, y, w = 60) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w * .2}" fill="#7cb8de"/><ellipse cx="${x - w * .3}" cy="${y - 2}" rx="${w * .3}" ry="${w * .05}" fill="#bfe3f7"/>`;
-const rainbow = (x, y, r = 120) => `<g opacity=".9">${['#ef5a3c', '#ff9f43', '#ffd23f', '#5cc35a', '#3aa8f0', '#8a63d2'].map((c, i) => `<path d="M${x - r + i * 9} ${y} A${r - i * 9} ${r - i * 9} 0 0 1 ${x + r - i * 9} ${y}" stroke="${c}" stroke-width="9" fill="none"/>`).join('')}</g>`;
-const wind = (x, y) => `<g class="drift"><path d="M${x} ${y} h60 q14 0 14 -10 q0 -10 -10 -10 q-8 0 -8 8 M${x + 20} ${y + 18} h50 q12 0 12 8 q0 8 -8 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
-/* octopus */
-function octo(mode = 'normal') {
-  const C = mode === 'sand' ? '#e6cf96' : '#a3578a', D = mode === 'sand' ? '#d4b878' : '#874571';
-  if (mode === 'lion') {
-    const arms = Array.from({ length: 8 }, (_, i) => { const a = -170 + i * 22.8; return `<g transform="rotate(${a})"><path d="M0 0 L74 -7 L80 0 L74 7Z" fill="#7a3b1e"/>${[14, 30, 46, 62].map(t => `<rect x="${t}" y="-6" width="7" height="12" fill="#fff4e6"/>`).join('')}</g>`; }).join('');
-    return `${shadow(40)}<g transform="translate(0 -40)">${arms}</g><ellipse cx="0" cy="-58" rx="24" ry="28" fill="#7a3b1e"/>${[-74, -62, -50].map(y => `<path d="M-22 ${y} Q0 ${y - 6} 22 ${y}" stroke="#fff4e6" stroke-width="5" fill="none"/>`).join('')}<circle cx="-9" cy="-46" r="6" fill="#fff"/><circle cx="9" cy="-46" r="6" fill="#fff"/>${eye(-8, -46, 3)}${eye(10, -46, 3)}${smile(0, -36, 4)}`;
-  }
-  const arms = Array.from({ length: 8 }, (_, i) => { const sx = -21 + i * 6, ex = -52 + i * 14.8, cu = i < 4 ? -9 : 9; return `<path d="M${sx} -30 Q${(sx + ex) / 2} -6 ${ex} -6 q${cu} 0 ${cu * .6} -9" stroke="${D}" stroke-width="8.5" fill="none" stroke-linecap="round"/>`; }).join('');
-  const spots = mode === 'sand' ? `${[[-12, -66], [8, -72], [14, -54], [-16, -50], [2, -60]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#c9a964"/>`).join('')}` : '';
-  return `${shadow(46)}${arms}<ellipse cx="0" cy="-58" rx="27" ry="31" fill="${C}"/>${spots}<circle cx="-10" cy="-42" r="7" fill="#fff"/><circle cx="10" cy="-42" r="7" fill="#fff"/>${eye(-9, -42, 3.6)}${eye(11, -42, 3.6)}${mode === 'scared' ? oh(1, -30, 3) : smile(1, -31, 5)}${blush(-19, -32, 4)}${blush(21, -32, 4)}`;
-}
-function bigFish(m = 'hungry') {
-  return `<path d="M60 0 L102 -30 L96 0 L102 30Z" fill="#4d6582"/><path d="M-20 -34 Q10 -62 40 -34Z" fill="#4d6582"/>
-  <ellipse cx="0" cy="0" rx="72" ry="40" fill="#6a84a3"/><ellipse cx="6" cy="16" rx="50" ry="18" fill="#9fb4cc"/>
-  ${[[-10, -14], [14, -20], [30, -6], [-4, 6]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#557091"/>`).join('')}
-  ${m === 'scared' ? `<circle cx="-40" cy="-12" r="12" fill="#fff"/><circle cx="-42" cy="-12" r="4" fill="${K}"/><ellipse cx="-66" cy="12" rx="7" ry="9" fill="#5a2230"/>${drop(-28, -34, 1.6)}${drop(-14, -40, 1.2)}`
-    : `<circle cx="-40" cy="-12" r="10" fill="#fff"/>${eye(-43, -11, 5)}<path d="M-56 -22 L-30 -16" stroke="${K}" stroke-width="3" stroke-linecap="round"/><path d="M-72 4 Q-56 22 -40 10 L-48 6Z" fill="#5a2230"/><path d="M-66 8 l4 6 l3 -7 l4 6 l3 -7" stroke="#fff" stroke-width="2" fill="none"/>`}`;
-}
-function lionfish() {
-  const fan = Array.from({ length: 9 }, (_, i) => `<path d="M${-20 + i * 6} -12 L${-34 + i * 9} -46" stroke="#7a3b1e" stroke-width="3" stroke-linecap="round"/>`).join('') + Array.from({ length: 6 }, (_, i) => `<path d="M${-14 + i * 6} 12 L${-30 + i * 10} 40" stroke="#c1552a" stroke-width="3" stroke-linecap="round"/>`).join('');
-  return `${fan}<path d="M30 0 L50 -16 L50 16Z" fill="#c1552a"/><ellipse cx="0" cy="0" rx="34" ry="17" fill="#c1552a"/>${[-18, -8, 2, 12, 22].map(x => `<rect x="${x}" y="-17" width="5" height="34" fill="#fff4e6"/>`).join('')}<circle cx="-22" cy="-4" r="5" fill="#fff"/>${eye(-22, -4, 2.6)}`;
-}
-const smallFish = (x, y, s = 1, c = '#ffb43a', d = 0) => T(x, y, s, `<path d="M10 0 L20 -8 L20 8Z" fill="${c}"/><ellipse rx="13" ry="8" fill="${c}"/>${eye(-6, -1, 2)}`, { c: 'bob', d });
-function seaBg(sand = true) {
-  return `<rect width="400" height="280" fill="#1f7fbf"/><rect y="0" width="400" height="90" fill="#2a95d1"/>
-  <g opacity=".1" fill="#fff"><path d="M60 0 L110 0 L60 200 L20 200Z"/><path d="M220 0 L260 0 L240 200 L190 200Z"/></g>
-  ${sand ? '<path d="M0 222 Q80 204 170 220 Q260 236 330 216 Q370 206 400 214 V280 H0Z" fill="#f0d9a0"/>' : ''}
-  ${[[30, 240, '#3fae5a'], [372, 236, '#2f9a48'], [350, 244, '#4cc06a']].map(([x, y, c]) => `<g transform="translate(${x} ${y})"><g class="sway"><path d="M0 0 Q-12 -30 0 -60 Q12 -88 2 -110" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/></g></g>`).join('')}
-  <g transform="translate(76 236)"><path d="M0 0 V-34 M0 -22 L-14 -40 M0 -26 L14 -46 M14 -46 L22 -56" stroke="#ff7aa2" stroke-width="7" stroke-linecap="round"/></g>
-  ${[[120, 200], [250, 180], [320, 210], [180, 150]].map(([x, y], i) => `<g class="rise" style="animation-delay:${i * .8}s"><circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#d9f3ff" stroke-width="2"/></g>`).join('')}`;
-}
-const coral = (x, y) => hot('coral', '珊瑚', `<g transform="translate(${x} ${y})"><path d="M0 0 V-34 M0 -22 L-14 -40 M0 -26 L14 -46 M14 -46 L22 -56" stroke="#ff7aa2" stroke-width="7" stroke-linecap="round"/></g>`);
-
-/* ---------- stories ---------- */
-const STORIES = [
-  {
-    id: 'crab', c: '#c8432a', age: '6 歲', unit: 'Phonics Unit 2 · br cr fr', zhT: '勇敢的小螃蟹',
-    words: ['crab', 'frog', 'cross', 'crane', 'front', 'brave'],
-    pages: [
-      { en: ['The [Brave|brave] Little [Crab|crab]'], zh: ['勇敢的小螃蟹'],
-        art: () => streamBg() + hot('frog', '青蛙', T(272, 252, 1.4, frog('joy'), { c: 'bob', d: .4 })) + hot('crab', '螃蟹', T(150, 254, 1.5, crab('brave'), { c: 'bob' })) + heart(212, 150, 1.2) },
-      { en: ['This is [Crab|crab].', '[Crab|crab] is small and red.'], zh: ['這是小螃蟹。', '小螃蟹又小又紅。'],
-        art: () => streamBg() + hot('stone', '石頭', '<ellipse cx="300" cy="248" rx="34" ry="16" fill="#b9b2a6"/><ellipse cx="292" cy="242" rx="14" ry="5" fill="#d8d2c7"/>') + hot('crab', '螃蟹', T(190, 256, 1.9, crab('happy'), { c: 'bob' })) },
-      { en: ['This is [Frog|frog].', '[Frog|frog] is [Crab|crab]’s best friend.'], zh: ['這是青蛙。', '青蛙是小螃蟹最好的朋友。'],
-        art: () => streamBg() + hot('frog', '青蛙', T(240, 254, 1.8, frog('joy'), { c: 'bob' })) + hot('crab', '螃蟹', T(118, 256, 1.15, crab('happy'))) + heart(178, 140) + heart(300, 130, .8, .5) },
-      { en: ['“Let’s [cross] the stream!” says [Frog|frog].', '“We can play on the other side!”'], zh: ['「我們過小溪吧！」青蛙說。', '「我們可以去對岸玩！」'],
-        art: () => streamBg() + hot('stream', '小溪', '<path d="M0 176 Q100 168 200 176 T400 174 V214 Q300 222 200 214 T0 216Z" fill="transparent"/>') + hot('frog', '青蛙', T(140, 254, 1.35, frog('joy'), { c: 'bob' })) + hot('crab', '螃蟹', T(240, 256, 1.15, crab('happy'))) + `<path d="M192 232 Q200 196 196 150" stroke="#fff" stroke-width="5" stroke-dasharray="7 8" fill="none" stroke-linecap="round"/><path d="M186 160 l10 -12 l8 14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` },
-      { en: ['Oh no!', 'A big [crane] stands in [front] of them.'], zh: ['糟糕！', '一隻大鶴站在牠們的前面。'],
-        art: () => streamBg() + hot('crane', '鶴', T(250, 252, 1.15, crane('stand'), { f: 1 })) + hot('frog', '青蛙', T(88, 258, 1, frog('scared'), { c: 'shake' })) + hot('crab', '螃蟹', T(150, 260, .9, crab('oh'))) + bang(130, 160, 1) },
-      { en: ['The [crane] wants to eat [Frog|frog]!', '[Frog|frog] is so scared.'], zh: ['大鶴想吃掉青蛙！', '青蛙好害怕。'],
-        art: () => streamBg() + hot('crane', '鶴', T(250, 252, 1.15, crane('bend'), { f: 1 })) + hot('frog', '青蛙', T(116, 258, 1.25, frog('scared'), { c: 'shake' })) + hot('crab', '螃蟹', T(186, 262, .95, crab('oh'))) },
-      { en: ['[Crab|crab] is small, but [Crab|crab] is [brave].', 'Snap! [Crab|crab] pinches the [crane|crane]’s toe.', '“Ouch!” The [crane] flies away.'], zh: ['小螃蟹很小，可是小螃蟹很勇敢。', '喀嚓！小螃蟹夾住大鶴的腳趾。', '「哎喲！」大鶴飛走了。'],
-        art: () => streamBg() + hot('crane', '鶴', T(276, 248, 1.1, crane('ouch'), { f: 1 })) + hot('crab', '螃蟹', T(212, 258, 1.2, crab('brave'), { c: 'bob' })) + hot('frog', '青蛙', T(90, 256, 1, frog('happy'))) + bang(250, 200, 1, 'SNAP!') },
-      { en: ['“You are so [brave]!” says [Frog|frog].', 'Now they [cross] the stream together.'], zh: ['「你好勇敢！」青蛙說。', '現在牠們一起過小溪。'],
-        art: () => streamBg() + hot('crane', '鶴', T(340, 70, .55, crane('fly'), { c: 'bob' })) + '<ellipse cx="160" cy="200" rx="30" ry="10" fill="#b9b2a6"/><ellipse cx="250" cy="204" rx="30" ry="10" fill="#b9b2a6"/>' + hot('frog', '青蛙', T(160, 202, 1.1, frog('joy'), { c: 'bob' })) + hot('crab', '螃蟹', T(250, 206, 1, crab('happy'), { c: 'bob', d: .5 })) + heart(206, 120) + heart(120, 110, .7, .6) }
-    ],
-    quiz: [
-      { type: 'pic', q: 'Tap the crane.', z: '哪一個是 crane？', say: 'crane', opts: [['crane', () => T(48, 135, .7, crane('stand')), true], ['crab', () => T(60, 128, 1.05, crab('happy'))], ['frog', () => T(60, 128, 1.5, frog('happy'))]] },
-      { type: 'pic', q: 'Who is brave?', z: '誰很勇敢？', opts: [['crab', () => T(60, 128, 1.05, crab('brave')), true], ['frog', () => T(60, 128, 1.5, frog('scared'))], ['crane', () => T(48, 135, .7, crane('ouch'))]] },
-      { type: 'txt', q: 'What do Crab and Frog do at the end?', z: '最後，小螃蟹和青蛙做了什麼？', opts: [['They cross the stream.', '牠們一起過小溪。', true], ['They go to sleep.', '牠們去睡覺。'], ['They fly away.', '牠們飛走了。']] }
-    ]
-  },
-  {
-    id: 'pip', c: '#1f6fb2', age: '8 歲', unit: 'Our World 2 · 天氣、衣服、心情', zhT: '熊貓皮皮的下雨天',
-    words: ['monday', 'rainy', 'bored', 'fly a kite', 'raincoat', 'boots', 'umbrella', 'laughing', 'sunny', 'windy', 'surprised', 'smiling'],
-    pages: [
-      { en: ['Pip’s [Rainy|rainy] Day'], zh: ['熊貓皮皮的下雨天'],
-        art: () => outside('rain') + rainDrops(26, 10, 390, 10, 180) + puddle(200, 262, 70) + hot('panda', '熊貓', T(200, 258, 1.25, panda('smiling', { coat: 1, boots: 1, umb: 1 }), { c: 'bob' })) },
-      { en: ['It is [Monday|monday].', 'It is [rainy].'], zh: ['今天星期一。', '今天下雨。'],
-        art: () => room(true) + hot('window', '窗戶', '<rect x="40" y="44" width="150" height="112" fill="transparent"/>') + calendar(260, 60) + hot('panda', '熊貓', T(300, 262, .9, panda('smiling'))) },
-      { en: ['Pip the [panda] is [bored].', '“I can’t [fly a kite] today,” says Pip.'], zh: ['熊貓皮皮好無聊。', '「今天不能放風箏了。」皮皮說。'],
-        art: () => room(true) + hot('kite', '風箏', `<g transform="translate(330 150) rotate(-14)"><path d="M0 -30 L20 0 L0 34 L-20 0Z" fill="#ef5a3c"/><path d="M0 -30 L20 0 L0 0Z" fill="#ffd23f"/><path d="M0 0 L-20 0 L0 34Z" fill="#3aa8f0"/><path d="M0 34 q-6 14 0 30" stroke="${K}" stroke-width="2" fill="none"/></g>`) + hot('panda', '熊貓', T(220, 262, 1.2, panda('bored'))) + '<text x="262" y="132" font-family="Fredoka" font-size="22" fill="#8a7f9e">z z</text>' },
-      { en: ['Mom smiles.', '“Put on your [raincoat] and [boots]!”'], zh: ['媽媽笑了。', '「穿上雨衣和靴子吧！」'],
-        art: () => room(true) + hot('Mom', '媽媽', T(120, 262, 1.3, panda('smiling', { bow: 1, apron: 1 }))) + hot('raincoat', '雨衣', '<g transform="translate(200 150)"><path d="M-26 0 Q0 -10 26 0 L32 54 Q0 62 -32 54Z" fill="#ffd23f"/><path d="M-14 -4 Q0 -24 14 -4" fill="#ffd23f"/><path d="M0 -2 V56" stroke="#e9a800" stroke-width="2"/></g>') + hot('boots', '靴子', '<g transform="translate(230 248)"><rect x="-26" y="-22" width="20" height="24" rx="6" fill="#e53935"/><rect x="4" y="-22" width="20" height="24" rx="6" fill="#e53935"/></g>') + hot('panda', '熊貓', T(320, 262, 1, panda('surprised'))) },
-      { en: ['Pip takes a big [umbrella] and goes outside.'], zh: ['皮皮拿著一把大雨傘出門了。'],
-        art: () => outside('rain') + rainDrops(30, 10, 390, 10, 190) + hot('panda', '熊貓', T(220, 262, 1.25, panda('smiling', { coat: 1, boots: 1 }), { c: 'bob' })) + hot('umbrella', '雨傘', T(220, 262, 1.25, umbShape, { c: 'bob' })) },
-      { en: ['Splash! Splash!', 'Pip jumps in the puddles.', 'Pip is [laughing]!'], zh: ['啪嗒！啪嗒！', '皮皮在水坑裡跳來跳去。', '皮皮哈哈大笑！'],
-        art: () => outside('rain') + rainDrops(20, 10, 390, 10, 170) + hot('puddle', '水坑', puddle(200, 262, 90) + puddle(60, 246, 40) + puddle(346, 250, 44)) + [[150, 238], [250, 236], [170, 226], [232, 224]].map(([x, y], i) => `<g class="bob" style="animation-delay:${i * .2}s">${drop(x, y, 1.6, '#7cb8de')}</g>`).join('') + hot('panda', '熊貓', T(200, 236, 1.2, panda('laughing', { coat: 1, boots: 1, up: 1 }), { c: 'bob' })) },
-      { en: ['Then the rain stops.', 'It is [sunny] and [windy].', 'Pip is [surprised]. “Look! A rainbow!”'], zh: ['後來雨停了。', '出太陽了，也起風了。', '皮皮好驚訝。「看！是彩虹！」'],
-        art: () => outside('sun') + hot('rainbow', '彩虹', rainbow(262, 190, 112)) + hot('sunny', '晴朗的', '<circle cx="340" cy="52" r="46" fill="transparent"/>') + hot('windy', '起風的', wind(250, 110)) + hot('panda', '熊貓', T(200, 262, 1.2, panda('surprised', { coat: 1, boots: 1 }))) },
-      { en: ['“Now I can [fly a kite]!”', 'The kite goes up, up, up.', 'Pip is [smiling].'], zh: ['「現在我可以放風箏了！」', '風箏飛呀飛，飛得好高。', '皮皮笑瞇瞇。'],
-        art: () => outside('sun') + wind(60, 90) + `<path d="M196 196 Q260 150 302 104" stroke="${K}" stroke-width="1.6" fill="none"/>` + hot('kite', '風箏', kite(304, 76, 1.1)) + hot('panda', '熊貓', T(170, 262, 1.25, panda('smiling', { coat: 1, boots: 1, up: 1 }))) }
-    ],
-    quiz: [
-      { type: 'pic', q: 'Tap the umbrella.', z: '哪一個是 umbrella？', say: 'umbrella', opts: [['umbrella', () => `<g transform="translate(60 150) scale(.75)"><g transform="translate(-34 0)">${umbShape}</g></g>`, true], ['boots', () => '<g transform="translate(60 100) scale(2)"><rect x="-26" y="-22" width="20" height="24" rx="6" fill="#e53935"/><rect x="4" y="-22" width="20" height="24" rx="6" fill="#e53935"/></g>'], ['kite', () => kite(60, 46, 1.1)]] },
-      { type: 'pic', q: 'At the start, how does Pip feel?', z: '故事一開始，皮皮覺得怎麼樣？', opts: [['bored', () => T(60, 128, 1, panda('bored')), true], ['laughing', () => T(60, 128, 1, panda('laughing'))], ['surprised', () => T(60, 128, 1, panda('surprised'))]] },
-      { type: 'txt', q: 'What does Pip do when it is sunny and windy?', z: '出太陽又起風的時候，皮皮做了什麼？', opts: [['Pip flies a kite.', '皮皮放風箏。', true], ['Pip goes to bed.', '皮皮去睡覺。'], ['Pip eats lunch.', '皮皮吃午餐。']] }
-    ]
-  },
-  {
-    id: 'mimi', c: '#8a4fc4', age: '11 歲', unit: 'Our World 5 · Copycat Animals', zhT: '會模仿的章魚米米',
-    words: ['mimic octopus', 'camouflage', 'predator', 'prey', 'hide', 'trick', 'imitate', 'lionfish', 'poisonous', 'spine', 'frighten', 'escape', 'copycat'],
-    pages: [
-      { en: ['Mimi the [Copycat|copycat]'], zh: ['會模仿的章魚米米'],
-        art: () => seaBg() + T(110, 90, .7, lionfish(), { c: 'bob' }) + hot('mimic octopus', '擬態章魚', T(220, 238, 1.5, octo('normal'), { c: 'bob' })) + smallFish(320, 80, 1.1) + smallFish(350, 110, .8, '#ffd23f', .5) },
-      { en: ['In the warm, shallow sea lives Mimi, a [mimic octopus].'], zh: ['在溫暖的淺海裡，住著一隻擬態章魚，叫做米米。'],
-        art: () => seaBg() + coral(76, 236) + hot('mimic octopus', '擬態章魚', T(210, 240, 1.7, octo('normal'), { c: 'bob' })) + hot('fish', '魚', smallFish(320, 90, 1.1) + smallFish(350, 120, .8, '#ffd23f', .5)) },
-      { en: ['Mimi can change color to look just like the sand.', 'This is called [camouflage].'], zh: ['米米會變顏色，變得跟沙子一模一樣。', '這叫做偽裝。'],
-        art: () => seaBg() + hot('camouflage', '偽裝', T(200, 266, 1, octo('sand'))) + hot('sand', '沙子', '<path d="M0 250 H400 V280 H0Z" fill="transparent"/>') + '<text x="268" y="170" font-family="Fredoka" font-weight="700" font-size="30" fill="#fff" opacity=".85">?</text>' },
-      { en: ['One day, a big fish swims by.', 'It is a [predator], and it is looking for [prey].'], zh: ['有一天，一條大魚游過來。', '牠是掠食者，正在找獵物。'],
-        art: () => seaBg() + hot('predator', '掠食者', T(290, 120, 1, bigFish('hungry'), { c: 'bob' })) + hot('prey', '獵物', smallFish(70, 90, 1, '#ffb43a') + smallFish(100, 110, .8, '#ffd23f', .3) + smallFish(64, 130, .7, '#ff8fb1', .6)) + T(150, 252, .8, octo('sand')) },
-      { en: ['Mimi tries to [hide] behind a rock,', 'but the big fish sees Mimi!'], zh: ['米米想躲到石頭後面，', '可是大魚看見米米了！'],
-        art: () => seaBg() + hot('mimic octopus', '擬態章魚', T(150, 214, 1.1, octo('scared'), { c: 'shake' })) + hot('rock', '石頭', '<path d="M60 250 Q70 196 130 200 Q150 170 190 196 Q230 196 236 250Z" fill="#7c8a99"/><path d="M90 220 Q120 206 150 214" stroke="#95a3b2" stroke-width="5" fill="none" stroke-linecap="round"/>') + hot('predator', '掠食者', T(300, 120, 1, bigFish('hungry'))) + bang(238, 76, .9) },
-      { en: ['Quick! Mimi has a [trick].', 'Mimi spreads out all eight arms to [imitate] a [lionfish].'], zh: ['快！米米有一招。', '米米張開八隻腳，模仿獅子魚。'],
-        art: () => seaBg() + '<g opacity=".95"><circle cx="96" cy="74" r="56" fill="#fff"/><circle cx="160" cy="132" r="10" fill="#fff"/><circle cx="174" cy="152" r="6" fill="#fff"/></g>' + hot('lionfish', '獅子魚', T(96, 78, .9, lionfish())) + hot('mimic octopus', '擬態章魚', T(250, 214, 1.3, octo('lion'), { c: 'bob' })) },
-      { en: ['A [lionfish|lionfish] has [poisonous] [spines|spine].', 'Mimi’s fake [spines|spine] [frighten] the big fish.'], zh: ['獅子魚的棘刺有毒。', '米米裝出來的假棘刺，把大魚嚇壞了。'],
-        art: () => seaBg() + hot('spine', '棘刺', T(130, 214, 1.2, octo('lion'))) + hot('big fish', '大魚', T(300, 118, .95, bigFish('scared'), { c: 'shake' })) + bang(232, 60, .9, '!!') },
-      { en: ['The big fish swims away.', 'Mimi can [escape] to a safe cave.', '“Being a [copycat] keeps me safe!” says Mimi.'], zh: ['大魚游走了。', '米米可以逃到安全的洞穴裡。', '「當個模仿高手，讓我很安全！」米米說。'],
-        art: () => seaBg() + T(350, 70, .45, bigFish('scared'), { f: 1 }) + hot('cave', '洞穴', '<path d="M110 256 Q110 150 200 150 Q290 150 290 256Z" fill="#7c8a99"/><path d="M150 256 Q150 196 200 196 Q250 196 250 256Z" fill="#33465a"/>') + hot('mimic octopus', '擬態章魚', T(200, 258, 1, octo('normal'), { c: 'bob' })) + heart(300, 170) + heart(110, 120, .7, .6) }
-    ],
-    quiz: [
-      { type: 'pic', q: 'Tap the lionfish.', z: '哪一個是 lionfish？', say: 'lionfish', opts: [['lionfish', () => T(60, 70, 1.1, lionfish()), true], ['mimic octopus', () => T(60, 128, .95, octo('normal'))], ['predator', () => T(56, 70, .58, bigFish('hungry'))]] },
-      { type: 'txt', q: 'Changing color to look like the sand is called ___.', z: '變成跟沙子一樣的顏色，叫做什麼？', opts: [['camouflage', '偽裝', true], ['escape', '逃走'], ['predator', '掠食者']] },
-      { type: 'txt', q: 'Why does the big fish swim away?', z: '大魚為什麼游走了？', opts: [['Mimi’s fake spines frighten it.', '米米的假棘刺嚇到牠了。', true], ['It is full.', '牠吃飽了。'], ['It wants to sleep.', '牠想睡覺。']] }
-    ]
-  }
-];
+const STORIES = (window.STORIES || []).slice();
+const capW = k => ({ monday: 'Monday', mars: 'Mars' })[k] || k;
 
 /* ---------- parse marked sentences: [display|key] ---------- */
 function parse(s) {
@@ -529,7 +323,13 @@ let run = 0;
 /* 英文用事先錄好的音檔（audio/clips.json 對照表）；沒有對應音檔或播不出來才用裝置語音 */
 const nkey = t => String(t).replace(/[“”]/g, '').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
 const CLIPS = {};
-const clipsP = fetch('audio/clips.json').then(r => r.ok ? r.json() : null).then(j => { if (j && j.clips) Object.assign(CLIPS, j.clips); }).catch(() => {})
+const PACK = {}; let packWait = null;
+const unpack = o => { for (const [f, b] of Object.entries(o)) { const bin = atob(b), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); PACK[f] = URL.createObjectURL(new Blob([u], { type: 'audio/mpeg' })); } };
+const clipsP = fetch('audio/clips.json').then(r => r.ok ? r.json() : null).then(j => {
+  if (j && j.clips) Object.assign(CLIPS, j.clips);
+  /* 音檔也可以打包成幾個檔（預覽頁用），沒有打包就照常一個一個讀 */
+  if (j && j.packs) packWait = Promise.all(j.packs.map(u => fetch(u).then(r => r.json()).then(unpack))).catch(() => {}).then(() => { packWait = null; });
+}).catch(() => {})
   .then(() => { document.querySelectorAll('.vrow').forEach(r => r.hidden = Object.keys(CLIPS).length > 0); });
 const aud = new Audio(); aud.preload = 'auto';
 let audStop = null, audPrimed = false;
@@ -553,12 +353,12 @@ function playClip(c, text, { onWord, onStart, done, marks }, fallback) {
   aud.onplaying = () => { if (!alive) return; aud.onplaying = null; onStart && onStart(); tick(); };
   aud.onended = () => { if (!alive) return; end(); audStop = null; setTimeout(() => done && done(), 150); };
   aud.onerror = fail;
-  aud.src = 'audio/' + c.f; aud.defaultPlaybackRate = sp; aud.playbackRate = sp;
+  aud.src = PACK[c.f] || 'audio/' + c.f; aud.defaultPlaybackRate = sp; aud.playbackRate = sp;
   try { const pr = aud.play(); if (pr && pr.catch) pr.catch(fail); } catch (e) { fail(); return; }
   guard = setTimeout(() => { if (!alive) return; audStop(); audStop = null; done && done(); }, c.d / sp * 1000 + 8000);
 }
 function utter(text, lang, opts = {}) {
-  if (lang === 'en-US') { const c = CLIPS[nkey(text)]; if (c) return playClip(c, text, opts, () => speakTTS(text, lang, opts)); }
+  if (lang === 'en-US') { const c = CLIPS[nkey(text)]; if (c) { const go = () => playClip(c, text, opts, () => speakTTS(text, lang, opts)); if (packWait && !PACK[c.f]) { packWait.then(go); return; } return go(); } }
   return speakTTS(text, lang, opts);
 }
 /* speak one line with the device voice; onWord gets charIndex; done fires once */
@@ -596,21 +396,63 @@ const books = () => S('pb_books', {});
 const AGE = b => parseInt(b.age, 10);
 const coins = a => { const d = S('phx2', {}); return (d[a] && d[a].coins) || 0; };
 const addCoins = (a, n) => { const d = S('phx2', {}); d[a] = d[a] || { coins: 0, st: [] }; d[a].coins = (d[a].coins || 0) + n; W('phx2', d); };
-function paintCoins() { $('#coinN').textContent = [...new Set(STORIES.map(AGE))].map(a => a + ' 歲 ' + coins(a)).join('・'); if (book) $('#coinR').textContent = coins(AGE(book)); }
+/* 級別：和單字樂園一樣的四個年齡 */
+const LV = [
+  { a: 6, hero: '🐣', name: '小小探險家', sub: 'Phonics 拼音字' },
+  { a: 8, hero: '🦖', name: '單字勇士', sub: 'Our World 1–4' },
+  { a: 11, hero: '🦅', name: '英文達人', sub: 'Our World 5–6' },
+  { a: 12, hero: '🦉', name: '英文高手', sub: 'Our World 5 完整・文法' }];
+let lv = S('pb_lv', 6); if (!LV.some(x => x.a === lv)) lv = 6;
+const inLv = a => STORIES.map((b, i) => [b, i]).filter(([b]) => AGE(b) === a);
+/* 今日繪本：每天、每個級別挑一本，先挑還沒讀過的；同一天不會換 */
+const dkey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const hash = t => { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+function todayIdx(a) {
+  const day = dkey(), td = S('pb_today', {}), list = inLv(a); if (!list.length) return -1;
+  if (td.d === day && td[a] != null) { const j = STORIES.findIndex(b => b.id === td[a]); if (j >= 0) return j; }
+  const bk = books(), last = S('pb_last', {})[a];
+  let pool = list.filter(([b]) => !bk[b.id]);
+  if (!pool.length) { const m = Math.min(...list.map(([b]) => bk[b.id].n)); pool = list.filter(([b]) => bk[b.id].n === m); }
+  if (pool.length > 1) pool = pool.filter(([b]) => b.id !== last);
+  const [b, i] = pool[hash(day + ':' + a) % pool.length];
+  const nt = td.d === day ? td : { d: day }; nt[a] = b.id; W('pb_today', nt); W('pb_last', Object.assign(S('pb_last', {}), { [a]: b.id }));
+  return i;
+}
+function streak() {
+  const ds = new Set(S('pb_days', [])), d = new Date(); let n = 0;
+  if (!ds.has(dkey(d))) d.setDate(d.getDate() - 1);
+  while (ds.has(dkey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function paintCoins() { $('#coinN').textContent = (book ? AGE(book) : lv) + ' 歲金幣 ' + coins(book ? AGE(book) : lv); if (book) $('#coinR').textContent = coins(AGE(book)); }
+const ttl = b => b.pages[0].en[0].replace(/\[([^\]|]+)(\|[^\]]+)?\]/g, '$1');
 function shelf() {
-  const bk = books();
-  $('#shelf').innerHTML = STORIES.map((b, i) => {
-    const r = bk[b.id], t = b.pages[0].en[0].replace(/\[([^\]|]+)(\|[^\]]+)?\]/g, '$1');
+  const bk = books(), list = inLv(lv), L0 = LV.find(x => x.a === lv);
+  $('#lvtabs').innerHTML = LV.map(x => `<button type="button" role="tab" data-lv="${x.a}" aria-selected="${x.a === lv}"><span aria-hidden="true">${x.hero}</span> ${x.a} 歲・${x.name}<small>${x.sub}・${inLv(x.a).length} 本</small></button>`).join('');
+  const ti = todayIdx(lv), tb = STORIES[ti], tr = tb && bk[tb.id], doneToday = S('pb_days', []).includes(dkey()), st = streak();
+  const now = new Date(), wk = '日一二三四五六'[now.getDay()];
+  $('#today').style.setProperty('--c', tb ? tb.c : '#ef5a3c');
+  $('#today').innerHTML = tb ? `<div class="cv" data-open="${ti}" aria-hidden="true">${svgWrap(still(tb.pages[0].art()))}</div>
+    <div class="bd"><span class="k">今日繪本・${now.getMonth() + 1}/${now.getDate()}（${wk}）</span>
+    <h3>${esc(ttl(tb))}<span>${esc(tb.zhT)}</span></h3>
+    <div class="tags"><span class="tag age">${tb.age}</span><span class="tag">${esc(tb.unit)}</span>${tr ? `<span class="tag">讀過 ${tr.n} 次</span>` : '<span class="tag">新的一本</span>'}</div>
+    ${doneToday ? `<p class="okday">今天已經讀過了，很棒！明天會換一本。</p>` : ''}
+    <p class="streak">${st ? `已經連續讀 <b>${st}</b> 天${doneToday ? '' : '，今天讀一本就變 ' + (st + 1) + ' 天'}` : '每天讀一本，看看可以連續幾天！'}</p>
+    <button class="go" type="button" data-open="${ti}">開始聽今天的故事</button></div>` : '';
+  $('#shelfH').textContent = `${lv} 歲・${L0.name}的書架（${list.length} 本）`;
+  $('#shelf').innerHTML = list.map(([b, i]) => {
+    const r = bk[b.id];
     return `<article class="book" style="--c:${b.c}">
       <div class="cv" data-open="${i}" aria-hidden="true">${svgWrap(still(b.pages[0].art()))}${r ? `<span class="done">讀過 ${r.n} 次・${'★'.repeat(r.best)}${'☆'.repeat(3 - r.best)}</span>` : ''}</div>
-      <div class="bd"><h3>${esc(t)}<span>${esc(b.zhT)}</span></h3>
+      <div class="bd"><h3>${esc(ttl(b))}<span>${esc(b.zhT)}</span></h3>
       <div class="tags"><span class="tag age">${b.age}</span><span class="tag">${esc(b.unit)}</span></div>
-      <div class="chips" aria-label="這本的單字">${b.words.slice(0, 8).map(w => `<b>${esc(w === 'monday' ? 'Monday' : w)}</b>`).join('')}${b.words.length > 8 ? `<b>+${b.words.length - 8}</b>` : ''}</div>
+      <div class="chips" aria-label="這本的單字">${b.words.slice(0, 8).map(w => `<b>${esc(capW(w))}</b>`).join('')}${b.words.length > 8 ? `<b>+${b.words.length - 8}</b>` : ''}</div>
       <button class="go" type="button" data-open="${i}">開始聽故事</button></div></article>`;
   }).join('');
-  $('#heroArt').innerHTML = svgWrap(still(STORIES[0].pages[0].art()));
+  $('#heroArt').innerHTML = tb ? svgWrap(still(tb.pages[0].art())) : '';
   paintCoins();
 }
+document.addEventListener('click', e => { const t = e.target.closest('[data-lv]'); if (t) { lv = +t.dataset.lv; W('pb_lv', lv); sfx('pop'); shelf(); const n = document.querySelector(`[data-lv="${lv}"]`); if (n) n.focus(); } });
 document.addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (o) openBook(+o.dataset.open, o); });
 
 /* ---------- settings (shared by shelf and reader) ---------- */
@@ -735,7 +577,7 @@ enB.addEventListener('click', e => {
 });
 function showPop(k, at) {
   const d = WD[k]; if (!d) return;
-  const word = k === 'monday' ? 'Monday' : k;
+  const word = capW(k);
   pop.innerHTML = `<div class="wd">${esc(word)}</div><div class="ph">${esc(d[1])}</div><div class="zy">${esc(d[2])}</div><div class="mn">${esc(d[0])}</div><div class="pr"><button type="button" id="popSay">再聽一次</button><button type="button" id="popX" style="background:none">關閉</button></div>`;
   pop.hidden = false;
   const r = at.getBoundingClientRect(), ph = pop.offsetHeight, pw = pop.offsetWidth;
@@ -791,20 +633,21 @@ function showQ() {
   sayQ();
   $('#stage').querySelector('.opt').focus({ preventScroll: true });
 }
+function nextIdx() { const l = inLv(AGE(book)).map(x => x[1]), k = l.indexOf(bi); return k >= 0 && k < l.length - 1 ? l[k + 1] : -1; }
 function finish() {
   mode = 'end'; hush();
   const bk = books(), r = bk[book.id] || { n: 0, best: 0 }, first = r.n === 0;
   const gain = first ? 3 + firstOK * 2 : 1 + firstOK;
-  r.n++; r.best = Math.max(r.best, firstOK); bk[book.id] = r; W('pb_books', bk); addCoins(AGE(book), gain); paintCoins();
+  r.n++; r.best = Math.max(r.best, firstOK); bk[book.id] = r; W('pb_books', bk); { const ds = S('pb_days', []); if (!ds.includes(dkey())) { ds.push(dkey()); W('pb_days', ds.slice(-400)); } } addCoins(AGE(book), gain); paintCoins();
   $('#dots').innerHTML = '';
   $('#stage').innerHTML = `<div class="end"><h3 style="font:900 30px 'Noto Sans TC';margin:6px 0">讀完了！</h3><div class="stars" aria-label="${firstOK} 顆星">${'★'.repeat(firstOK)}${'☆'.repeat(3 - firstOK)}</div>
     <div class="gain"><span class="coin" aria-hidden="true"></span>+${gain} 金幣${first ? '' : '（重讀）'}<small style="font:700 15px 'Noto Sans TC'">　存到 ${AGE(book)} 歲</small></div>
     <p style="margin:0;font-weight:700">這本的單字，點一下再聽一次</p>
-    <div class="wl">${book.words.map(k => `<button type="button" data-w="${esc(k)}"><b>${esc(k === 'monday' ? 'Monday' : k)}</b><span>${esc(WD[k][0])}　${esc(WD[k][1])}</span></button>`).join('')}</div>
-    <div class="endb"><button type="button" id="eAgain">再讀一次</button>${bi < STORIES.length - 1 ? '<button type="button" id="eNext">下一本</button>' : ''}<button type="button" class="alt" id="eShelf">回書架</button></div></div>`;
-  $('#stage').querySelector('.wl').onclick = e => { const b = e.target.closest('[data-w]'); if (b) { hush(); const k = b.dataset.w; utter(k === 'monday' ? 'Monday' : k, 'en-US', { rate: .85 * spd() }); } };
+    <div class="wl">${book.words.map(k => `<button type="button" data-w="${esc(k)}"><b>${esc(capW(k))}</b><span>${esc(WD[k][0])}　${esc(WD[k][1])}</span></button>`).join('')}</div>
+    <div class="endb"><button type="button" id="eAgain">再讀一次</button>${nextIdx() >= 0 ? '<button type="button" id="eNext">下一本</button>' : ''}<button type="button" class="alt" id="eShelf">回書架</button></div></div>`;
+  $('#stage').querySelector('.wl').onclick = e => { const b = e.target.closest('[data-w]'); if (b) { hush(); const k = b.dataset.w; utter(capW(k), 'en-US', { rate: .85 * spd() }); } };
   $('#eAgain').onclick = () => { pi = 0; mode = 'read'; playing = true; render(); readPage(0); };
-  if ($('#eNext')) $('#eNext').onclick = () => openBook(bi + 1, opener);
+  if ($('#eNext')) $('#eNext').onclick = () => openBook(nextIdx(), opener);
   $('#eShelf').onclick = closeBook;
   $('#eAgain').focus({ preventScroll: true });
   sfx('win'); utter(firstOK === 3 ? 'Wonderful! You got them all!' : 'Good job! You finished the story!', 'en-US');
