@@ -261,7 +261,7 @@ main.play{padding-top:10px;padding-bottom:10px}
 @media(max-width:600px){.play .gramc{gap:6px}.play .gramc .ch{min-height:40px;padding:4px 8px;box-shadow:0 3px 0 var(--line)}}
 @media(max-height:700px){.play .lrn .pic{font-size:clamp(34px,calc(var(--avail) / 6.5),100px)!important}.play .lrn .zh{font-size:15px}.play .sent .s{font-size:16px}.play .mascot{width:44px;height:40px}.play .talk p{font-size:15px;padding:4px 10px}}
 @media(max-width:420px){header{flex-wrap:nowrap;gap:4px}header .pill{padding:5px 7px;font-size:13px;min-height:38px}}
-#kg-cloud-slot{min-width:0;margin-left:auto}#kg-cloud-slot:empty{display:none}
+#kg-cloud-slot{min-width:0}@media(max-width:1000px){header:has(#hWho:not([hidden])) #kg-cloud-slot{flex-basis:100%;display:flex;justify-content:flex-end}}#kg-cloud-slot:empty{display:none}
 @media(max-width:700px){header{flex-wrap:wrap}#kg-cloud-slot{flex-basis:100%;display:flex;justify-content:flex-end}}
 .ansrev{flex-wrap:wrap;justify-content:center;max-width:100%}.play .ansrev b{font-size:clamp(20px,3.6vh,34px)}.play .ansrev .az{font-size:14px}.play .ansrev .ae{font-size:clamp(22px,3.6vh,34px)}
 .play .answered .tiles,.play .answered #del{display:none}
