@@ -13,10 +13,16 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   const ok = url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!ok) return;
-  // 網頁本身：有網路就拿最新版，沒網路才用快取
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
-    e.respondWith(caches.open(CACHE).then(c => fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok) c.put(req, r.clone()); return r; })
-      .catch(() => c.match(req, { ignoreSearch: true }).then(h => h || c.match('index.html')))));
+    if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+    // 網路超過 1.5 秒沒回來就先用存好的版本（不會白畫面等很久），新版在背景存好
+    const net = caches.open(CACHE).then(c => fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok) c.put(req, r.clone()); return r; }));
+    const saved = () => caches.open(CACHE).then(c => c.match(req, { ignoreSearch: true }).then(h => h || c.match('index.html')));
+    e.respondWith(new Promise(res => {
+      let done = false; const give = r => { if (!done && r) { done = true; res(r); } };
+      net.then(give).catch(async () => { give((await saved()) || Response.error()); });
+      setTimeout(async () => { if (!done) give(await saved()); }, 1500);
+    }));
+    e.waitUntil(net.catch(() => {}));
     return;
   }
   e.respondWith(caches.open(CACHE).then(async c => {
