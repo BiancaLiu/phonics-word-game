@@ -463,6 +463,12 @@ useMat(D.mat||'ph');
 let S={age:null,set:Math.min((D.sets&&D.sets[MAT])??(MAT==='ph'?D.set||0:0),SETS.length-1),i:0};
 function switchMat(k){useMat(k);D.mat=MAT;if(S.age){D.matBy=D.matBy||{};D.matBy[S.age]=MAT;if(MAT!=='ph'){D.lvBy=D.lvBy||{};D.lvBy[S.age]=MAT.slice(2)}}D.sets=D.sets||{};S.set=Math.min(D.sets[MAT]||0,SETS.length-1);S.i=0;save()}
 const me=()=>D[S.age];
+/* 金幣不分年齡：一個孩子一個錢包。每個年齡的數字照舊存著（雲端合併要用），顯示和花費都用加起來的總數；
+   賺到的加在現在的年齡，花的時候先扣現在的年齡，不夠再扣其他年齡。 */
+const coinSum=()=>AGE_KEYS.reduce((n,a)=>n+Math.max(0,+((D[a]||{}).coins)||0),0);
+const W={get coins(){return coinSum()},set coins(v){let d=Math.round(v)-coinSum();const order=[S.age,...AGE_KEYS.filter(a=>a!==S.age)].filter(a=>D[a]);
+ if(d>0){D[order[0]].coins=(+D[order[0]].coins||0)+d;return}
+ for(const a of order){if(d>=0)break;const h=Math.max(0,+D[a].coins||0),t=Math.min(h,-d);D[a].coins=h-t;d+=t}}};
 const pool=()=>ALL.filter(x=>SETS[S.set].units.includes(x.u));
 /* rocket needs single words; sentence detective needs the word inside its sentence */
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -527,7 +533,7 @@ function mood(m){const el=document.querySelector('.mascot');if(!el)return;el.cla
 
 function hud(){
  const on=!!S.age;['hWho','hCoin','hBook'].forEach(id=>$(id).hidden=!on);
- if(on){$('hWho').textContent=AGES[S.age].hero+' '+S.age+' 歲';$('hCoin').textContent='🪙 '+me().coins;$('hBook').textContent='📒 '+haveCnt()+'/'+ALL.length}
+ if(on){$('hWho').textContent=AGES[S.age].hero+' '+S.age+' 歲';$('hCoin').textContent='🪙 '+W.coins;$('hBook').textContent='📒 '+haveCnt()+'/'+ALL.length}
 }
 $('hHome').onclick=()=>{stopTimer();stopRead();home()};
 $('hBook').onclick=()=>{stopTimer();stopRead();book()};
@@ -580,12 +586,13 @@ const view=(h,play)=>{$('stage').innerHTML=h;$('stage').classList.toggle('play',
 function home(){S.age=null;view(`
  <div class="brand">Phonics 單字樂園</div>
  <div class="welcome">${MASCOT}<p>嗨！我是 <b>Phoni</b>。<br>你幾歲呢？選一個開始玩吧！</p></div>
+ <p class="note" style="text-align:center;font-size:17px">🪙 你的金幣：<b>${W.coins}</b></p>
  <div class="hero">
-  ${AGE_KEYS.map(a=>`<button class="age a${a}" data-a="${a}"><span class="big">${AGES[a].hero}</span><b>${a} 歲</b><span>${AGES[a].name}</span><span class="mt">${AGES[a].ph?'Phonics · Our World 1–4':a==12?'Our World 5 完整・文法':'Our World 5–6'}</span><span>🪙 ${D[a].coins}　📒 ${D[a].st.length}</span></button>`).join('')}
+  ${AGE_KEYS.map(a=>`<button class="age a${a}" data-a="${a}"><span class="big">${AGES[a].hero}</span><b>${a} 歲</b><span>${AGES[a].name}</span><span class="mt">${AGES[a].ph?'Phonics · Our World 1–4':a==12?'Our World 5 完整・文法':'Our World 5–6'}</span><span>📒 ${D[a].st.length}</span></button>`).join('')}
  </div>
  <a class="bookbtn" href="books/"><span aria-hidden="true">📚</span><b>英文繪本小故事</b><span>看圖聽故事，用學過的單字</span></a>
  <div id="inst"></div>
- <p class="note">每個年齡的金幣和貼紙分開記錄，兄弟姊妹可以各玩各的。發音使用裝置內建的英文語音；沒聲音時請確認不是靜音模式。</p>`);
+ <p class="note">金幣不分年齡，選哪個年齡都用同一個錢包；貼紙照年齡分開記錄。發音使用裝置內建的英文語音；沒聲音時請確認不是靜音模式。</p>`);
  installTip();
  $('stage').querySelectorAll('.age').forEach(b=>b.onclick=()=>{enterAge(+b.dataset.a);speak("Let's play and learn!");menu()});
 }
@@ -596,7 +603,7 @@ function menu(){stopRead();if(R){clearTimeout(R.auto);R.gone=true;if(R.cleanup){
   ${ow?`<span class="seg lvls" role="group" aria-label="Our World 第幾冊">${A.lv.map(n=>`<button data-l="${n}" aria-pressed="${MAT==='ow'+n}">${OW[n].lb||n}${owReady(n)?'':'<small>準備中</small>'}</button>`).join('')}</span>`:''}</div>
  <div class="units" id="units">${SETS.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===S.set}"${s.cnt?'':' class="soon"'}>${esc(s.n)}<small>${esc(s.cnt?s.sub:'準備中')}</small></button>`).join('')}</div>
  ${empty?`<p class="soonmsg">📷 ${esc(matName(MAT))} ${esc(SETS[S.set].n)} 的單字還在準備中，先選其他課或 Phonics 玩玩看！</p>`:''}
- ${piggy()}<div class="games${empty?' off':''}">${gamesFor().map(g=>`<button class="game${g==='book'||g==='learn'?' star':''}${NEWG.includes(g)?' new':''}${isLocked(g)?' lock'+(me().coins>=unlockCost()?' can':''):''}" data-g="${g}"${isLocked(g)?` aria-label="${G[g].t}，還沒打開，要 ${unlockCost()} 枚金幣"`:''}>${isLocked(g)?`<span class="lk">🔒 ${unlockCost()}</span>`:''}<span class="ge">${G[g].e}</span><b>${G[g].t}</b><span>${g==='memory'?(S.age==6?'翻牌找出一樣的兩張':'把圖和英文字配成一對'):G[g].d}</span></button>`).join('')}</div>
+ ${piggy()}<div class="games${empty?' off':''}">${gamesFor().map(g=>`<button class="game${g==='book'||g==='learn'?' star':''}${NEWG.includes(g)?' new':''}${isLocked(g)?' lock'+(W.coins>=unlockCost()?' can':''):''}" data-g="${g}"${isLocked(g)?` aria-label="${G[g].t}，還沒打開，要 ${unlockCost()} 枚金幣"`:''}>${isLocked(g)?`<span class="lk">🔒 ${unlockCost()}</span>`:''}<span class="ge">${G[g].e}</span><b>${G[g].t}</b><span>${g==='memory'?(S.age==6?'翻牌找出一樣的兩張':'把圖和英文字配成一對'):G[g].d}</span></button>`).join('')}</div>
  <p class="keys">⌨️ 電腦鍵盤：1–4 選答案、空白鍵再聽一次、H 看答案、Enter 下一題</p>`);
  $('units').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set=+b.dataset.s;S.i=0;D.sets=D.sets||{};D.sets[MAT]=S.set;if(MAT==='ph')D.set=S.set;save();menu()};
  $('stage').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='ph'&&MAT!=='ph')switchMat('ph');else if(m==='ow'&&MAT==='ph'){const l=(D.lvBy||{})[S.age];switchMat('ow'+(A.lv.map(String).includes(String(l))?l:A.lv[0]))}menu()});
@@ -680,19 +687,19 @@ function opts(x,n){const same=shuf(ALL.filter(y=>y.u===x.u&&y.w!==x.w)),other=sh
 const unl=()=>{const m=me();m.un=m.un||[];return m.un};
 const isLocked=g=>NEWG.includes(g)&&!D.allOpen&&!unl().includes(g);
 const unlockCost=()=>30;
-function piggy(){const lk=gamesFor().filter(isLocked);if(!lk.length)return'';const c=unlockCost(),h=me().coins;
+function piggy(){const lk=gamesFor().filter(isLocked);if(!lk.length)return'';const c=unlockCost(),h=W.coins;
  return `<div class="piggy"><span>🐷 存錢筒 🪙 ${h}</span><div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${c}" aria-valuenow="${Math.min(h,c)}"><i style="width:${Math.min(100,h/c*100)}%"></i></div><span>${h>=c?'金幣夠了！點一個 🔒 遊戲，自己挑要打開哪一個':'再存 '+(c-h)+' 枚，就能挑一個新遊戲打開'}</span></div>`}
-function unlockAsk(g){const c=unlockCost(),have=me().coins,ok=have>=c;const d=document.createElement('div');d.className='modal';
+function unlockAsk(g){const c=unlockCost(),have=W.coins,ok=have>=c;const d=document.createElement('div');d.className='modal';
  d.innerHTML=`<div class="sheet" role="dialog" aria-label="打開新遊戲" style="text-align:center"><div style="font-size:64px">${G[g].e}</div><p style="font-size:21px;font-weight:900;margin:4px 0">${esc(G[g].t)}</p><p>${esc(G[g].d)}</p>
   ${ok?`<p style="font-weight:700">要用 🪙 ${c} 枚金幣打開這個遊戲嗎？</p><div class="acts"><button class="btn w" data-x="no">再想想</button><button class="btn r" data-x="yes">🔓 打開！</button></div>`
   :`<p style="font-weight:700">還差 🪙 ${c-have} 枚就能打開，多玩幾關就存到了！</p><div class="acts"><button class="btn" data-x="no">好</button></div>`}</div>`;
  document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('[data-x]');if(e.target!==d&&!b)return;d.remove();
-  if(b&&b.dataset.x==='yes'&&me().coins>=c&&isLocked(g)){me().coins-=c;unl().push(g);save();hud();sfx.coin();menu();alertMsg('打開了！「'+G[g].t+'」可以玩囉 🎉')}}}
+  if(b&&b.dataset.x==='yes'&&W.coins>=c&&isLocked(g)){W.coins-=c;unl().push(g);save();hud();sfx.coin();menu();alertMsg('打開了！「'+G[g].t+'」可以玩囉 🎉')}}}
 function warm(P,n){const have=new Set(me().st),k=shuf(P.filter(x=>have.has(x.k))).slice(0,2),rest=shuf(P.filter(x=>!k.includes(x)));return [...k,...rest].slice(0,n)}
 function start(kind){const A=AGES[S.age];if(kind==='echo'){echo();return}if(NGRUN[kind]){NGRUN[kind]();return}const P=poolFor(kind);R={kind,bins:P.bins,first:0,seq:0,bseq:0,list:kind==='daily'?P:warm(P,A.n),k:0,right:0,coins:0,newSt:[],miss:[]};if(!R.list.length){alertMsg('這一課沒有適合這個遊戲的單字，換個遊戲玩吧！');return}ask()}
 function top(k,n){const pct=n?k/n:0;return `<div class="qtop"><button class="btn w" id="quit" aria-label="離開">✕</button>
  <div class="track"><div class="dots"></div><span class="hero" style="left:calc(14px + (100% - 58px) * ${pct})">${AGES[S.age].hero}</span><span class="chest">🎁</span></div>
- <button class="btn w qspd" id="qspd" aria-label="發音速度，現在是${SPD[spd].t}">${SPD[spd].t}</button><span class="coin">🪙 ${me().coins}</span></div>`}
+ <button class="btn w qspd" id="qspd" aria-label="發音速度，現在是${SPD[spd].t}">${SPD[spd].t}</button><span class="coin">🪙 ${W.coins}</span></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#qspd');if(!b)return;const k=SPK[(SPK.indexOf(spd)+1)%3];setSpd(k);b.textContent=SPD[k].t;b.setAttribute('aria-label','發音速度，現在是'+SPD[k].t);
  const x=R&&R.x;if(x&&!R.rec&&R.say)R.say();else if(x&&!R.rec)speak(R.kind==='order'||R.kind==='sent'||R.kind==='gram'?x.s:x.w)});
 function shell(talk,body,x,rep){view(`${top(R.k,R.list.length)}<div class="card"><div class="talk">${MASCOT}<p>${talk}</p>${rep?'<button class="btn rep" id="rep" aria-label="再聽一次">🔊</button>':''}</div>${body}
@@ -755,12 +762,12 @@ function resolve(ok){
  const x=R.x;R.locked=true;mood(ok);const fb=$('fb');
  const perfect=ok&&!R.hinted&&!R.tries,real=!String(x.k).startsWith('ng:');
  if(real){const m=me();m.mi=m.mi||[];const i=m.mi.indexOf(x.k);if(!perfect&&i<0){m.mi.push(x.k);if(m.mi.length>60)m.mi.shift()}else if(perfect&&i>=0){m.mi.splice(i,1);m.fixed=(m.fixed||0)+1}}
- if(ok){R.right++;if(!R.tries)R.first=(R.first||0)+1;const c=perfect?2:1;R.coins+=c;me().coins+=c;sfx.ok();
+ if(ok){R.right++;if(!R.tries)R.first=(R.first||0)+1;const c=perfect?2:1;R.coins+=c;W.coins+=c;sfx.ok();
   fb.className='fb ok';fb.textContent=rnd(GOOD)+` +${c} 🪙`+(real&&perfect&&!me().st.includes(x.k)?'　得到新貼紙！':'');
   if(real&&perfect&&!me().st.includes(x.k)){me().st.push(x.k);R.newSt.push(x)}
   R.onOk&&R.onOk();
  }else{sfx.no();R.miss.push(x);fb.className='fb no';fb.innerHTML=`沒關係！答案是 <b class="en">${esc(x.w)}</b>`;R.onOk&&R.onOk()}
- save();hud();q('.coin').textContent='🪙 '+me().coins;
+ save();hud();q('.coin').textContent='🪙 '+W.coins;
  q('.card').classList.add('answered');
  fb.insertAdjacentHTML('beforeend',`<div class="ansrev ${ok?'ok':'no'}"><span class="ae">${x.e}</span><b class="en">${esc(x.w)}</b><span class="az">${esc(x.zh)}</span>${R.kind==='gram'||R.kind==='order'?'':phonHTML(x.w,null,'mini')}</div>`);
  const last=R.k+1>=R.list.length,text=R.txt||(R.kind==='sent'||R.kind==='gram'||R.kind==='order'?x.s:x.w);
@@ -822,7 +829,7 @@ function finish(extra){
  const bk=[S.age,MAT,S.set,R&&R.kind].join('|');D.best=D.best||{};const prev=D.best[bk];const sc=extra&&extra.label&&R.kind==='memory'?-R.moves:r;
  const m0=me();m0.pl=m0.pl||[];if(R&&R.kind&&!m0.pl.includes(R.kind))m0.pl.push(R.kind);if(spd==='slow')m0.slow=(m0.slow||0)+1;if(s===3)m0.three=(m0.three||0)+1;
  const endLine=R&&NG[R.kind]&&NG[R.kind].fin?NG[R.kind].fin():'',nb=newBadges();save();
- const better=prev!=null&&sc>prev,canUn=!!S.age&&gamesFor().some(isLocked)&&me().coins>=unlockCost();if(prev==null||sc>prev){D.best[bk]=sc;save()}
+ const better=prev!=null&&sc>prev,canUn=!!S.age&&gamesFor().some(isLocked)&&W.coins>=unlockCost();if(prev==null||sc>prev){D.best[bk]=sc;save()}
  const pb=better?`🏅 新紀錄！比上次${R.kind==='memory'?'少走 '+(-prev-(-sc))+' 步':'多對 '+(sc-prev)+' 題'}`:prev!=null?(R.kind==='memory'?`上次最少 ${-prev} 步，再挑戰看看！`:`上次最好答對 ${prev} 題，再挑戰看看！`):'第一次挑戰完成，給自己拍拍手 👏';
  view(`<div class="card endc"><div class="endL">
   <div class="talk">${MASCOT}<p>${s===3?'哇！你是單字小達人！':s===2?'好棒！再多練習會更厲害！':'你很勇敢，每一題都有試！多玩幾次就會囉！'}</p></div>
@@ -856,10 +863,10 @@ function memory(){
   b.classList.add('open');speak(b.dataset.w);open.push(b);
   if(open.length<2)return;R.moves++;const[a,c]=open;
   if(a.dataset.w===c.dataset.w){a.classList.replace('open','done');c.classList.replace('open','done');open=[];R.right++;R.k++;
-   const x=ALL.find(y=>y.w===a.dataset.w);const cc=R.peeks?1:2;R.coins+=cc;me().coins+=cc;
+   const x=ALL.find(y=>y.w===a.dataset.w);const cc=R.peeks?1:2;R.coins+=cc;W.coins+=cc;
    if(!R.peeks&&!me().st.includes(x.k)){me().st.push(x.k);R.newSt.push(x)}save();hud();
    sfx.ok();mood(true);$('fb').className='fb ok';$('fb').textContent=`${rnd(GOOD)} ${x.w} +${cc} 🪙`;
-   q('.coin').textContent='🪙 '+me().coins;q('.track .hero').style.left=`calc(14px + (100% - 58px) * ${R.k/words.length})`;
+   q('.coin').textContent='🪙 '+W.coins;q('.track .hero').style.left=`calc(14px + (100% - 58px) * ${R.k/words.length})`;
    if(R.k===words.length)setTimeout(()=>finish({n:words.length,r:R.moves<=words.length+2?words.length:R.moves<=words.length*2?Math.ceil(words.length*.7):Math.ceil(words.length*.4),label:`${R.moves} 步完成`}),900);
   }else{busy=true;setTimeout(()=>{a.classList.remove('open');c.classList.remove('open');open=[];busy=false},1000)}};
 }
@@ -871,18 +878,18 @@ function speed(){
  R={kind:'speed',list:P,k:0,right:0,coins:0,newSt:[],miss:[],tot:0};
  const next=()=>{const x=P[qi++%P.length];R.x=x;R.hinted=false;R.locked=false;
   $('sq').innerHTML=`<div class="pic">${x.e}</div><div class="zh">${esc(x.zh)}</div><div class="choices">${opts(x,nCh()).map(o=>`<button class="ch en" data-a="${esc(o.w)}">${esc(o.w)}</button>`).join('')}</div>`;speak(x.w)};
- view(`<div class="qtop"><button class="btn w" id="quit" aria-label="離開">✕</button><div style="flex:1"><div class="timer"><i id="tb" style="width:100%"></i></div></div><span class="coin">🪙 ${me().coins}</span></div>
+ view(`<div class="qtop"><button class="btn w" id="quit" aria-label="離開">✕</button><div style="flex:1"><div class="timer"><i id="tb" style="width:100%"></i></div></div><span class="coin">🪙 ${W.coins}</span></div>
   <div class="card"><div class="talk">${MASCOT}<p>聽發音、看圖，選出英文字！</p><button class="btn rep" id="rep" aria-label="再聽一次">🔊</button></div><div class="combo" id="cb"></div><div id="sq"></div>
   <div class="fb" id="fb"></div><div class="acts" id="ctl"><button class="btn y" id="hint">💡 看答案</button></div></div>`,true);
  $('quit').onclick=()=>{stopTimer();menu()};
  $('rep').onclick=()=>speak(R.x.w);
  $('hint').onclick=()=>{if(R.locked)return;R.hinted=true;q(`.ch[data-a="${R.x.w}"]`).classList.add('glow')};
  $('sq').onclick=e=>{const b=e.target.closest('.ch');if(!b||R.locked)return;R.locked=true;R.tot++;const x=R.x;
-  if(b.dataset.a===x.w){b.classList.add('ok');R.right++;combo++;const c=(R.hinted?0:1)+(combo>=3&&!R.hinted?1:0);R.coins+=c;me().coins+=c;
+  if(b.dataset.a===x.w){b.classList.add('ok');R.right++;combo++;const c=(R.hinted?0:1)+(combo>=3&&!R.hinted?1:0);R.coins+=c;W.coins+=c;
    if(!R.hinted&&!me().st.includes(x.k)){me().st.push(x.k);R.newSt.push(x)}
    sfx.ok();mood(true);$('cb').textContent=combo>=3?`🔥 ${combo} 連擊！`:'';$('fb').className='fb ok';$('fb').textContent=c?`+${c} 🪙`:'答對了！';speak(x.w,{r:1.1})}
   else{b.classList.add('no');q(`.ch[data-a="${x.w}"]`).classList.add('ok');combo=0;R.miss.push(x);sfx.no();mood(false);$('cb').textContent='';$('fb').className='fb no';$('fb').textContent='答案是 '+x.w;speak(x.w,{r:1.1})}
-  save();hud();q('.coin').textContent='🪙 '+me().coins;setTimeout(()=>{if(timer)next()},b.dataset.a===x.w?550:1100)};
+  save();hud();q('.coin').textContent='🪙 '+W.coins;setTimeout(()=>{if(timer)next()},b.dataset.a===x.w?550:1100)};
  next();
  const t0=Date.now();stopTimer();timer=setInterval(()=>{left=SEC-(Date.now()-t0)/1000;const tb=$('tb');if(!tb){stopTimer();return}tb.style.width=Math.max(0,left/SEC*100)+'%';
   if(left<=0){stopTimer();R.miss=[...new Map(R.miss.map(x=>[x.w,x])).values()];finish({n:Math.max(R.tot,1),r:R.right,label:`答對 ${R.right} 題`})}},100);
@@ -943,7 +950,7 @@ function echo(){const A=AGES[S.age],list=warm(pool().filter(x=>wc(x.w)<=3),Math.
     rec.onstop=()=>{R.rec=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(ch,{type:rec.mimeType||'audio/webm'}));const r=$('rec');if(r){r.textContent='🎙️ 再錄一次';r.classList.remove('on')}const m=$('mine');if(m){m.disabled=false;m.click()}};
     sCancel();rec.start();R.rec=true;$('rec').textContent='⏹ 錄好了';$('rec').classList.add('on');$('fb').className='fb';$('fb').textContent='🔴 錄音中…唸唸看！';stopT=setTimeout(()=>{try{rec.state==='recording'&&rec.stop()}catch(e){}},3500)};
    $('mine').onclick=()=>{if(!url)return;$('fb').textContent='這是你的聲音！再聽聽老師的 👂';const a=new Audio(url);a.onended=()=>setTimeout(()=>speak(x.w),300);a.play().catch(()=>{})}}
-  $('done').onclick=()=>{R.right++;R.coins++;me().coins++;me().echoN=(me().echoN||0)+1;save();hud();sfx.coin();mood(true);R.k++;if(R.k>=list.length){clean();finish({n:list.length,r:list.length,label:`唸了 ${list.length} 個字`})}else step()};
+  $('done').onclick=()=>{R.right++;R.coins++;W.coins++;me().echoN=(me().echoN||0)+1;save();hud();sfx.coin();mood(true);R.k++;if(R.k>=list.length){clean();finish({n:list.length,r:list.length,label:`唸了 ${list.length} 個字`})}else step()};
  };step();
 }
 /* 新遊戲資料：押韻字組、最小對比、魔法 e、母音組合、分類、音標例字、小故事（全部美式用字） */
@@ -1167,8 +1174,8 @@ function memPlay(L){$('quit').onclick=menu;let open=[],busy=false;const all=[...
   setTimeout(()=>{all.forEach(b=>{if(!b.classList.contains('done')&&!open.includes(b))b.classList.remove('open')});busy=false},3000)};
  $('mem').onclick=e=>{const b=e.target.closest('.mc');if(!b||busy||b.classList.contains('open')||b.classList.contains('done'))return;
   b.classList.add('open');speak(b.dataset.w);open.push(b);if(open.length<2)return;R.moves++;const[a,c]=open;
-  if(a.dataset.w===c.dataset.w){a.classList.replace('open','done');c.classList.replace('open','done');open=[];R.right++;R.k++;const cc=R.peeks?1:2;R.coins+=cc;me().coins+=cc;save();hud();
-   sfx.ok();mood(true);$('fb').className='fb ok';$('fb').textContent=`${rnd(GOOD)} +${cc} 🪙`;q('.coin').textContent='🪙 '+me().coins;q('.track .hero').style.left=`calc(14px + (100% - 58px) * ${R.k/L.length})`;
+  if(a.dataset.w===c.dataset.w){a.classList.replace('open','done');c.classList.replace('open','done');open=[];R.right++;R.k++;const cc=R.peeks?1:2;R.coins+=cc;W.coins+=cc;save();hud();
+   sfx.ok();mood(true);$('fb').className='fb ok';$('fb').textContent=`${rnd(GOOD)} +${cc} 🪙`;q('.coin').textContent='🪙 '+W.coins;q('.track .hero').style.left=`calc(14px + (100% - 58px) * ${R.k/L.length})`;
    if(R.k===L.length)setTimeout(()=>finish({n:L.length,r:R.moves<=L.length+2?L.length:R.moves<=L.length*2?Math.ceil(L.length*.7):Math.ceil(L.length*.4),label:`${R.moves} 步完成`}),900)}
   else{busy=true;setTimeout(()=>{a.classList.remove('open');c.classList.remove('open');open=[];busy=false},1000)}}}
 
@@ -1187,8 +1194,8 @@ function lines(){const A=AGES[S.age],L=warm(pool(),Math.min(A.pairs,5));if(L.len
  $('lc').onclick=e=>{const b=e.target.closest('.lnode');if(!b||b.disabled)return;$('lc').querySelectorAll('.sel').forEach(s=>s.classList.remove('sel'));b.classList.add('sel');sel=b};
  $('rc').onclick=e=>{const b=e.target.closest('.lnode');if(!b||b.disabled)return;speak(b.dataset.w);if(!sel){$('fb').className='fb';$('fb').textContent='先點左邊的圖喔 👈';return}
   if(b.dataset.w===sel.dataset.w){const w=b.dataset.w,x=L.find(y=>y.w===w),cc=wrongOn.has(w)?1:2;sel.disabled=b.disabled=true;sel.classList.remove('sel','glow');b.classList.remove('glow');sel.classList.add('ok','c'+(done.length%5));b.classList.add('ok','c'+(done.length%5));
-   done.push([sel,b]);sel=null;draw();R.right++;R.k++;R.coins+=cc;me().coins+=cc;if(cc===2&&!me().st.includes(x.k)){me().st.push(x.k);R.newSt.push(x)}save();hud();sfx.ok();mood(true);
-   $('fb').className='fb ok';$('fb').textContent=`${rnd(GOOD)} +${cc} 🪙`;q('.coin').textContent='🪙 '+me().coins;q('.track .hero').style.left=`calc(14px + (100% - 58px) * ${R.k/L.length})`;
+   done.push([sel,b]);sel=null;draw();R.right++;R.k++;R.coins+=cc;W.coins+=cc;if(cc===2&&!me().st.includes(x.k)){me().st.push(x.k);R.newSt.push(x)}save();hud();sfx.ok();mood(true);
+   $('fb').className='fb ok';$('fb').textContent=`${rnd(GOOD)} +${cc} 🪙`;q('.coin').textContent='🪙 '+W.coins;q('.track .hero').style.left=`calc(14px + (100% - 58px) * ${R.k/L.length})`;
    if(R.k===L.length)setTimeout(()=>{window.removeEventListener('resize',draw);finish({n:L.length,r:L.length-Math.min(wrongOn.size,L.length),label:`連好 ${L.length} 條線`})},900)}
   else{sfx.no();mood(false);wrongOn.add(sel.dataset.w);R.bad++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450);$('fb').className='fb no';$('fb').textContent=rnd(RETRY)}}}
 

@@ -393,9 +393,9 @@ const sfx = n => tone({ ok: [[660, .12], [880, .2]], no: [[220, .18, .1]], turn:
 const still = h => h.replace(/ tabindex="0" role="button" aria-label="[^"]*"/g, '').replace(/class="hot"/g, '');
 const svgWrap = (inner, live) => `<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg"${live ? '' : ' aria-hidden="true"'}>${inner}</svg>`;
 const books = () => S('pb_books', {});
-/* 金幣和單字樂園共用：存在 phx2 裡各年齡自己的金幣 */
+/* 金幣和單字樂園共用，不分年齡：讀完加在那一級的數字上，顯示時全部加起來 */
 const AGE = b => parseInt(b.age, 10);
-const coins = a => { const d = S('phx2', {}); return (d[a] && d[a].coins) || 0; };
+const coins = () => { const d = S('phx2', {}); return [6, 8, 11, 12].reduce((n, a) => n + Math.max(0, +((d[a] || {}).coins) || 0), 0); }; // 金幣不分年齡，顯示加起來的總數
 const addCoins = (a, n) => { const d = S('phx2', {}); d[a] = d[a] || { coins: 0, st: [] }; d[a].coins = (d[a].coins || 0) + n; W('phx2', d); };
 /* 級別：和單字樂園一樣的四個年齡 */
 const LV = [
@@ -425,7 +425,7 @@ function streak() {
   while (ds.has(dkey(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
-function paintCoins() { $('#coinN').textContent = (book ? AGE(book) : lv) + ' 歲金幣 ' + coins(book ? AGE(book) : lv); if (book) $('#coinR').textContent = coins(AGE(book)); }
+function paintCoins() { $('#coinN').textContent = '金幣 ' + coins(); if (book) $('#coinR').textContent = coins(); }
 const ttl = b => b.pages[0].en[0].replace(/\[([^\]|]+)(\|[^\]]+)?\]/g, '$1');
 function shelf() {
   const bk = books(), list = inLv(lv), L0 = LV.find(x => x.a === lv);
