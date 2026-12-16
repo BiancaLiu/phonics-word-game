@@ -469,9 +469,16 @@ const me=()=>D[S.age];
 /* 金幣不分年齡：一個孩子一個錢包。每個年齡的數字照舊存著（雲端合併要用），顯示和花費都用加起來的總數；
    賺到的加在現在的年齡，花的時候先扣現在的年齡，不夠再扣其他年齡。 */
 const coinSum=()=>AGE_KEYS.reduce((n,a)=>n+Math.max(0,+((D[a]||{}).coins)||0),0);
-const W={get coins(){return coinSum()},set coins(v){let d=Math.round(v)-coinSum();const order=[S.age,...AGE_KEYS.filter(a=>a!==S.age)].filter(a=>D[a]);
+/* 樂園、畫畫小鎮、水果的金幣（kg_coins）也算進來，各頁顯示同一個數字；Phonics 不夠花時，從樂園搬過來並記在帳本（雲端合併用） */
+const kgGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const kgNow=()=>Math.max(0,Math.trunc(+kgGet('kg_coins')||0));
+const W={get coins(){return coinSum()+kgNow()},set coins(v){let d=Math.round(v)-coinSum()-kgNow();const order=[S.age,...AGE_KEYS.filter(a=>a!==S.age)].filter(a=>D[a]);
  if(d>0){D[order[0]].coins=(+D[order[0]].coins||0)+d;return}
- for(const a of order){if(d>=0)break;const h=Math.max(0,+D[a].coins||0),t=Math.min(h,-d);D[a].coins=h-t;d+=t}}};
+ const mv={};let got=0; // 從別的年齡或樂園拿的錢，記成「搬到現在的年齡」，雲端合併時才算得對
+ for(const a of order){if(d>=0)break;const h=Math.max(0,+D[a].coins||0),t=Math.min(h,-d);D[a].coins=h-t;d+=t;if(a!==order[0]&&t>0){mv['ph:'+a]=-t;got+=t}}
+ const n=Math.min(kgNow(),-d);if(n>0){mv.coin=-n;got+=n}
+ if(got>0){try{const id='phx-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),L=kgGet('kg_ledger')||{};mv['ph:'+order[0]]=got;
+  L[id]={t:Date.now(),why:'phx',d:mv};localStorage.setItem('kg_ledger',JSON.stringify(L));if(n>0)localStorage.setItem('kg_coins',JSON.stringify(kgNow()-n))}catch(e){}}}};
 const pool=()=>ALL.filter(x=>SETS[S.set].units.includes(x.u));
 /* rocket needs single words; sentence detective needs the word inside its sentence */
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
