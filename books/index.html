@@ -206,8 +206,8 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
     <section>
       <h3>金幣</h3>
       <ul>
-        <li>第一次讀完一本：讀完 50 枚，5 題小問題第一次就答對每題再 5 枚，最多 75 枚。</li>
-        <li>重讀：讀完 5 枚，第一次就答對每題再 2 枚，最多 15 枚，避免一直刷同一本。</li>
+        <li>每讀完一本：讀完 50 枚，5 題小問題第一次就答對每題再 5 枚，最多 75 枚。</li>
+        <li>重讀也一樣可以拿金幣。</li>
         <li>金幣直接加到單字樂園裡那個年齡的金幣，可以拿去打開新遊戲。</li>
       </ul>
     </section>
@@ -669,7 +669,7 @@ function nextIdx() { const l = inLv(AGE(book)).map(x => x[1]), k = l.indexOf(bi)
 function finish() {
   mode = 'end'; hush();
   const bk = books(), r = bk[book.id] || { n: 0, best: 0 }, first = r.n === 0;
-  const gain = first ? 50 + firstOK * 5 : 5 + firstOK * 2;
+  const gain = 50 + firstOK * 5;
   r.n++; r.best = Math.max(r.best, firstOK); bk[book.id] = r; W('pb_books', bk); { const ds = S('pb_days', []); if (!ds.includes(dkey())) { ds.push(dkey()); W('pb_days', ds.slice(-400)); } } addCoins(AGE(book), gain); paintCoins();
   $('#dots').innerHTML = '';
   $('#stage').innerHTML = `<div class="end"><h3 style="font:900 30px 'Noto Sans TC';margin:6px 0">讀完了！</h3><div class="stars" aria-label="${firstOK} 顆星">${'★'.repeat(firstOK)}${'☆'.repeat(book.quiz.length - firstOK)}</div>
