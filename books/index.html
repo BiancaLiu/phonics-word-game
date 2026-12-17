@@ -54,6 +54,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 .today .k{align-self:flex-start;background:var(--c);color:#fff;border-radius:999px;padding:2px 12px;font-weight:900;font-size:14px}
 .today h3{margin:0;font:700 clamp(24px,3vw,30px)/1.12 "Andika","Fredoka",sans-serif}.today h3 span{display:block;font:700 16px "Noto Sans TC";color:var(--soft);margin-top:4px}
 .today .go{min-height:54px;margin-top:6px}
+.tag.new{background:#ef5a3c;color:#fff}
 .streak{font-weight:700;margin:0}.streak b{font:700 18px "Fredoka";color:var(--r)}
 .okday{font-weight:700;color:#2e8b4a;margin:0}
 .setbox{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 16px;display:grid;gap:10px;margin-top:20px}
@@ -139,6 +140,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 .fall{animation:fall 1.1s linear infinite}@keyframes fall{from{transform:translateY(-30px);opacity:0}15%{opacity:1}to{transform:translateY(60px);opacity:0}}
 .rise{animation:rise 3.2s ease-in infinite}@keyframes rise{from{transform:translateY(12px);opacity:0}30%{opacity:.9}to{transform:translateY(-50px);opacity:0}}
 .sway{animation:sway 3.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.spin-slow{animation:spin 9s linear infinite;transform-box:fill-box;transform-origin:center}
 .spin{animation:spin 18s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes spin{to{transform:rotate(360deg)}}
 .beat{animation:beat 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes beat{50%{transform:scale(1.2)}}
 .shake{animation:shk2 .5s ease-in-out infinite}@keyframes shk2{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
@@ -251,11 +253,19 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 <div class="pop" id="pop" hidden role="dialog" aria-label="單字卡"></div>
 
 <script src="kit.js"></script>
+<script src="kit2.js"></script>
 <script src="words.js"></script>
 <script src="stories-6.js"></script>
 <script src="stories-8.js"></script>
 <script src="stories-11.js"></script>
 <script src="stories-12.js"></script>
+<script src="new-6.js"></script>
+<script src="new-8.js"></script>
+<script src="new-11.js"></script>
+<script src="new-12.js"></script>
+<script src="ham.js"></script>
+<script src="biz.js"></script>
+<script src="wisdom.js"></script>
 <script>
 {
 /* ---------- storage ---------- */
@@ -404,12 +414,20 @@ const LV = [
   { a: 11, hero: '🦅', name: '英文達人', sub: 'Our World 5–6' },
   { a: 12, hero: '🦉', name: '英文高手', sub: 'Our World 5 完整・文法' }];
 let lv = S('pb_lv', 6); if (!LV.some(x => x.a === lv)) lv = 6;
-const inLv = a => STORIES.map((b, i) => [b, i]).filter(([b]) => AGE(b) === a);
-/* 今日繪本：每天、每個級別挑一本，先挑還沒讀過的；同一天不會換 */
-const dkey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+/* 每天開一本新書：書上有 day（第幾天），開放日 = BOOK_START + day - 1，還沒到那天的書不會出現 */
+const dkey0 = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const QDATE = (() => { if (!window.BOOK_PREVIEW) return ''; try { const v = new URLSearchParams(location.search).get('date'); return /^\d{4}-\d\d-\d\d$/.test(v || '') ? v : ''; } catch (e) { return ''; } })();
+const dkey = d => d ? dkey0(d) : (QDATE || dkey0(new Date()));
+const BOOK_START = window.BOOK_START || '2026-12-17';
+const openOn = b => { if (!b.day) return ''; const [y, m, d] = BOOK_START.split('-').map(Number); return dkey0(new Date(y, m - 1, d + b.day - 1)); };
+const isOpen = b => !b.day || openOn(b) <= dkey();
+const inLv = a => STORIES.map((b, i) => [b, i]).filter(([b]) => AGE(b) === a && isOpen(b));
+const soon = a => STORIES.filter(b => AGE(b) === a && !isOpen(b)).length;
+/* 今日繪本：當天開放的新書優先；沒有新書的日子，每個級別挑一本，先挑還沒讀過的；同一天不會換 */
 const hash = t => { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 function todayIdx(a) {
   const day = dkey(), td = S('pb_today', {}), list = inLv(a); if (!list.length) return -1;
+  const fresh = list.find(([b]) => openOn(b) === day); if (fresh) return fresh[1];
   if (td.d === day && td[a] != null) { const j = STORIES.findIndex(b => b.id === td[a]); if (j >= 0) return j; }
   const bk = books(), last = S('pb_last', {})[a];
   let pool = list.filter(([b]) => !bk[b.id]);
@@ -436,11 +454,11 @@ function shelf() {
   $('#today').innerHTML = tb ? `<div class="cv" data-open="${ti}" aria-hidden="true">${svgWrap(still(tb.pages[0].art()))}</div>
     <div class="bd"><span class="k">今日繪本・${now.getMonth() + 1}/${now.getDate()}（${wk}）</span>
     <h3>${esc(ttl(tb))}<span>${esc(tb.zhT)}</span></h3>
-    <div class="tags"><span class="tag age">${tb.age}</span><span class="tag">${esc(tb.unit)}</span>${tr ? `<span class="tag">讀過 ${tr.n} 次</span>` : '<span class="tag">新的一本</span>'}</div>
-    ${doneToday ? `<p class="okday">今天已經讀過了，很棒！明天會換一本。</p>` : ''}
+    <div class="tags"><span class="tag age">${tb.age}</span><span class="tag">${esc(tb.unit)}</span>${openOn(tb) === dkey() ? '<span class="tag new">今天的新書</span>' : ''}${tr ? `<span class="tag">讀過 ${tr.n} 次</span>` : (openOn(tb) === dkey() ? '' : '<span class="tag">還沒讀過</span>')}</div>
+    ${doneToday ? `<p class="okday">今天已經讀過了，很棒！明天${soon(lv) ? '會開一本新書' : '會換一本'}。</p>` : ''}
     <p class="streak">${st ? `已經連續讀 <b>${st}</b> 天${doneToday ? '' : '，今天讀一本就變 ' + (st + 1) + ' 天'}` : '每天讀一本，看看可以連續幾天！'}</p>
     <button class="go" type="button" data-open="${ti}">開始聽今天的故事</button></div>` : '';
-  $('#shelfH').textContent = `${lv} 歲・${L0.name}的書架（${list.length} 本）`;
+  $('#shelfH').textContent = `${lv} 歲・${L0.name}的書架（${list.length} 本${soon(lv) ? `，還有 ${soon(lv)} 本新書，每天開一本` : ''}）`;
   $('#shelf').innerHTML = list.map(([b, i]) => {
     const r = bk[b.id];
     return `<article class="book" style="--c:${b.c}">
@@ -594,6 +612,17 @@ let popFrom = null;
 function hidePop() { if (pop.hidden) return; const back = pop.contains(document.activeElement); pop.hidden = true; if (back && popFrom && popFrom.isConnected) popFrom.focus(); }
 document.addEventListener('pointerdown', e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.tw')) hidePop(); });
 
+/* 新書的小問題圖片：依實際大小置中放大，不會被切掉 */
+function fitOpts() {
+  $('#stage').querySelectorAll('.opts svg').forEach(sv => {
+    try {
+      const b = sv.firstElementChild.getBBox(); if (!b.width || !b.height) return;
+      const pad = 8, k = Math.max((b.width + pad * 2) / 120, (b.height + pad * 2) / 140, .55);
+      const W = 120 * k, H = 140 * k;
+      sv.setAttribute('viewBox', `${(b.x + b.width / 2 - W / 2).toFixed(1)} ${(b.y + b.height / 2 - H / 2).toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}`);
+    } catch (e) { }
+  });
+}
 /* tap a thing in the picture */
 art.addEventListener('click', e => {
   const h = e.target.closest('.hot'); if (!h) return;
@@ -616,8 +645,9 @@ function showQ() {
   $('#dots').innerHTML = book.quiz.map((_, i) => `<i class="${i === qi ? 'on' : ''}"></i>`).join('');
   $('#stage').innerHTML = `<div class="quiz"><div class="qn">小問題 ${qi + 1} / ${book.quiz.length}</div><h3>${esc(q.q)}</h3>${set.zh !== 'hide' ? `<p class="qz">${esc(q.z)}</p>` : ''}<button class="again" type="button" id="qAgain">再聽一次</button>
     <div class="opts ${q.type === 'txt' ? 'txto' : ''}">${opts.map(({ o, i }) => q.type === 'pic'
-      ? `<button class="opt" type="button" data-i="${i}" aria-label="${esc(o[0])}"><svg viewBox="0 0 120 140" aria-hidden="true">${o[1]()}</svg></button>`
+      ? `<button class="opt" type="button" data-i="${i}" aria-label="${esc(o[0])}"><svg viewBox="0 0 120 140" aria-hidden="true"><g>${o[1]()}</g></svg></button>`
       : `<button class="opt" type="button" data-i="${i}"><span class="ot">${esc(o[0])}</span>${set.zh !== 'hide' ? `<span class="oz">${esc(o[1])}</span>` : ''}</button>`).join('')}</div></div>`;
+  if (book.day) fitOpts();
   const sayQ = () => { hush(); const tok = run; utter(q.q.replace('___', 'blank'), 'en-US', { done: () => { if (tok === run && set.zh === 'read') utter(q.z, 'zh-TW'); } }); };
   $('#qAgain').onclick = sayQ;
   $('#stage').querySelector('.opts').onclick = e => {
