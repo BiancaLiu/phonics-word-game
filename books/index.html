@@ -182,7 +182,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
   <div class="spec">
     <section>
       <h3>孩子怎麼讀</h3>
-      <div class="flow"><b>選級別</b><b>讀今日繪本或自己選書</b><b>聽故事、看圖</b><b>點字點圖</b><b>3 題小問題</b><b>拿金幣、複習單字</b></div>
+      <div class="flow"><b>選級別</b><b>讀今日繪本或自己選書</b><b>聽故事、看圖</b><b>點字點圖</b><b>5 題小問題</b><b>拿金幣、複習單字</b></div>
       <ul>
         <li>分 4 個級別，和單字樂園的 6、8、11、12 歲一樣：6 歲用 Phonics 拼音字，8 歲用 Our World 1–4，11 歲用 Our World 5–6，12 歲是較長的故事加一題文法。</li>
         <li>每天每個級別會推薦一本「今日繪本」，先挑還沒讀過的；讀完當天會記一天，看得到連續讀了幾天。</li>
@@ -206,8 +206,8 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
     <section>
       <h3>金幣</h3>
       <ul>
-        <li>第一次讀完一本：讀完 3 枚，小問題第一次就答對每題再 2 枚，最多 9 枚。</li>
-        <li>重讀：讀完 1 枚，答對每題 1 枚，避免一直刷同一本。</li>
+        <li>第一次讀完一本：讀完 50 枚，5 題小問題第一次就答對每題再 5 枚，最多 75 枚。</li>
+        <li>重讀：讀完 5 枚，第一次就答對每題再 2 枚，最多 15 枚，避免一直刷同一本。</li>
         <li>金幣直接加到單字樂園裡那個年齡的金幣，可以拿去打開新遊戲。</li>
       </ul>
     </section>
@@ -266,6 +266,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 <script src="ham.js"></script>
 <script src="biz.js"></script>
 <script src="wisdom.js"></script>
+<script src="quiz-more.js"></script>
 <script>
 {
 /* ---------- storage ---------- */
@@ -462,7 +463,7 @@ function shelf() {
   $('#shelf').innerHTML = list.map(([b, i]) => {
     const r = bk[b.id];
     return `<article class="book" style="--c:${b.c}">
-      <div class="cv" data-open="${i}" aria-hidden="true">${svgWrap(still(b.pages[0].art()))}${r ? `<span class="done">讀過 ${r.n} 次・${'★'.repeat(r.best)}${'☆'.repeat(3 - r.best)}</span>` : ''}</div>
+      <div class="cv" data-open="${i}" aria-hidden="true">${svgWrap(still(b.pages[0].art()))}${r ? `<span class="done">讀過 ${r.n} 次・${'★'.repeat(r.best)}${'☆'.repeat(Math.max(0, b.quiz.length - r.best))}</span>` : ''}</div>
       <div class="bd"><h3>${esc(ttl(b))}<span>${esc(b.zhT)}</span></h3>
       <div class="tags"><span class="tag age">${b.age}</span><span class="tag">${esc(b.unit)}</span></div>
       <div class="chips" aria-label="這本的單字">${b.words.slice(0, 8).map(w => `<b>${esc(capW(w))}</b>`).join('')}${b.words.length > 8 ? `<b>+${b.words.length - 8}</b>` : ''}</div>
@@ -668,11 +669,11 @@ function nextIdx() { const l = inLv(AGE(book)).map(x => x[1]), k = l.indexOf(bi)
 function finish() {
   mode = 'end'; hush();
   const bk = books(), r = bk[book.id] || { n: 0, best: 0 }, first = r.n === 0;
-  const gain = first ? 3 + firstOK * 2 : 1 + firstOK;
+  const gain = first ? 50 + firstOK * 5 : 5 + firstOK * 2;
   r.n++; r.best = Math.max(r.best, firstOK); bk[book.id] = r; W('pb_books', bk); { const ds = S('pb_days', []); if (!ds.includes(dkey())) { ds.push(dkey()); W('pb_days', ds.slice(-400)); } } addCoins(AGE(book), gain); paintCoins();
   $('#dots').innerHTML = '';
-  $('#stage').innerHTML = `<div class="end"><h3 style="font:900 30px 'Noto Sans TC';margin:6px 0">讀完了！</h3><div class="stars" aria-label="${firstOK} 顆星">${'★'.repeat(firstOK)}${'☆'.repeat(3 - firstOK)}</div>
-    <div class="gain"><span class="coin" aria-hidden="true"></span>+${gain} 金幣${first ? '' : '（重讀）'}<small style="font:700 15px 'Noto Sans TC'">　存到 ${AGE(book)} 歲</small></div>
+  $('#stage').innerHTML = `<div class="end"><h3 style="font:900 30px 'Noto Sans TC';margin:6px 0">讀完了！</h3><div class="stars" aria-label="${firstOK} 顆星">${'★'.repeat(firstOK)}${'☆'.repeat(book.quiz.length - firstOK)}</div>
+    <div class="gain"><span class="coin" aria-hidden="true"></span>+${gain} 金幣${first ? '' : '（重讀）'}</div>
     <p style="margin:0;font-weight:700">這本的單字，點一下再聽一次</p>
     <div class="wl">${book.words.map(k => `<button type="button" data-w="${esc(k)}"><b>${esc(capW(k))}</b><span>${esc(WD[k][0])}　${esc(WD[k][1])}</span></button>`).join('')}</div>
     <div class="endb"><button type="button" id="eAgain">再讀一次</button>${nextIdx() >= 0 ? '<button type="button" id="eNext">下一本</button>' : ''}<button type="button" class="alt" id="eShelf">回書架</button></div></div>`;
