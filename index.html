@@ -832,7 +832,10 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---- end of round: treasure chest ---- */
+/* 拼字練習（拼字火箭、字母雨、打字、缺字母、音節拼拼樂）：每練完一回多拿 50 枚，重複練習也一樣 */
+const SPELL_KINDS=['rocket','rain','type','miss','sylb'],SPELL_BONUS=50;
 function finish(extra){
+ const spb=!extra&&R&&SPELL_KINDS.includes(R.kind)&&!R.spb;if(spb){R.spb=1;R.coins+=SPELL_BONUS;W.coins+=SPELL_BONUS;save();hud()}
  const n=extra?extra.n:R.list.length,r=extra?extra.r:R.right,f=extra?r:(R.first||0),ratio=n?(f+(r-f)*.5)/n:0,s=ratio>=.9?3:ratio>=.6?2:1;
  const firstLine=!extra&&r>f?`一次就答對 ${f} 題，再試一次又答對 ${r-f} 題`:'';
  const newSt=R?R.newSt:[],miss=R?R.miss:[],coins=R?R.coins:0;
@@ -847,7 +850,7 @@ function finish(extra){
   <div class="stars">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</div></div><div class="endR">
   <div class="word en score">${extra&&extra.label?extra.label:`${r} / ${n}`}</div>
   <div class="zh">這一關得到 🪙 ${coins} 枚金幣</div>
-  ${firstLine?`<p class="pb">${firstLine}</p>`:''}<p class="pb">${pb}</p>${endLine?`<p class="pb">${endLine}</p>`:''}${nb.map(b=>`<p class="pb">🏆 得到新徽章：${b[0]} ${b[1]}！</p>`).join('')}${canUn?'<p class="pb">🐷 金幣夠了！回選單挑一個新遊戲打開吧！</p>':''}
+  ${spb?`<p class="pb">✏️ 拼字練習完成一回，多拿 ${SPELL_BONUS} 枚金幣！</p>`:''}${firstLine?`<p class="pb">${firstLine}</p>`:''}<p class="pb">${pb}</p>${endLine?`<p class="pb">${endLine}</p>`:''}${nb.map(b=>`<p class="pb">🏆 得到新徽章：${b[0]} ${b[1]}！</p>`).join('')}${canUn?'<p class="pb">🐷 金幣夠了！回選單挑一個新遊戲打開吧！</p>':''}
   ${newSt.length?`<p class="gl">🎉 新貼紙</p><div class="got">${newSt.map(x=>`<button data-w="${esc(x.w)}">${x.e} ${esc(x.w)}</button>`).join('')}</div>`:''}
   ${miss.length?`<p class="gl">🔁 再複習一下</p><div class="got">${miss.map(x=>`<button data-w="${esc(x.w)}">${x.e} ${esc(x.w)}</button>`).join('')}</div>`:''}
   <div class="acts"><button class="btn r" id="redo">🔁 再玩一次</button><button class="btn b" id="back">🎮 換個遊戲</button></div>
