@@ -127,6 +127,8 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 .end .gain{display:inline-flex;align-items:center;gap:8px;font:700 22px "Fredoka";margin:4px 0 12px}
 .wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;text-align:left;margin:10px 0 16px}
 .wl button{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 12px;text-align:left;display:grid}
+.wl button.on{border-color:var(--r);box-shadow:0 0 0 3px light-dark(#ffd9cf,#5a2f3a)}
+.allw{display:inline-flex;align-items:center;gap:6px;font-size:17px;padding:8px 18px}
 .wl b{font:700 20px "Andika","Fredoka";color:var(--r)}.wl span{font-size:14px;color:var(--soft)}
 .endb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .endb button{border-radius:16px;padding:6px 20px;font-weight:900;font-size:17px;background:var(--y);color:#272241;box-shadow:0 4px 0 var(--y2)}
@@ -208,6 +210,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
       <ul>
         <li>每讀完一本：讀完 50 枚，5 題小問題第一次就答對每題再 5 枚，最多 75 枚。</li>
         <li>重讀也一樣可以拿金幣。</li>
+        <li>讀完會自動把這本的單字念一遍；再按「全部單字念一遍」聽到最後，多拿 5 枚（每讀完一次可以拿一次）。</li>
         <li>金幣直接加到單字樂園裡那個年齡的金幣，可以拿去打開新遊戲。</li>
       </ul>
     </section>
@@ -675,14 +678,34 @@ function finish() {
   $('#stage').innerHTML = `<div class="end"><h3 style="font:900 30px 'Noto Sans TC';margin:6px 0">讀完了！</h3><div class="stars" aria-label="${firstOK} 顆星">${'★'.repeat(firstOK)}${'☆'.repeat(book.quiz.length - firstOK)}</div>
     <div class="gain"><span class="coin" aria-hidden="true"></span>+${gain} 金幣${first ? '' : '（重讀）'}</div>
     <p style="margin:0;font-weight:700">這本的單字，點一下再聽一次</p>
+    <button class="again allw" type="button" id="eAll">🔊 全部單字念一遍<small>（聽完 +5 金幣）</small></button>
+    <div class="gain" id="eAllG" hidden><span class="coin" aria-hidden="true"></span>+5 金幣（聽完全部單字）</div>
     <div class="wl">${book.words.map(k => `<button type="button" data-w="${esc(k)}"><b>${esc(capW(k))}</b><span>${esc(WD[k][0])}　${esc(WD[k][1])}</span></button>`).join('')}</div>
     <div class="endb"><button type="button" id="eAgain">再讀一次</button>${nextIdx() >= 0 ? '<button type="button" id="eNext">下一本</button>' : ''}<button type="button" class="alt" id="eShelf">回書架</button></div></div>`;
-  $('#stage').querySelector('.wl').onclick = e => { const b = e.target.closest('[data-w]'); if (b) { hush(); const k = b.dataset.w; utter(capW(k), 'en-US', { rate: .85 * spd() }); } };
+  const wl = $('#stage').querySelector('.wl');
+  wl.onclick = e => { const b = e.target.closest('[data-w]'); if (b) { hush(); wl.querySelectorAll('.on').forEach(x => x.classList.remove('on')); const k = b.dataset.w; utter(capW(k), 'en-US', { rate: .85 * spd() }); } };
+  /* 全部單字依序念一遍，念到的字會框起來；被打斷就停 */
+  const playAll = then => {
+    hush(); const tok = run, bs = [...wl.querySelectorAll('[data-w]')];
+    const go = i => {
+      bs.forEach(x => x.classList.remove('on'));
+      if (tok !== run || mode !== 'end') return;
+      if (i >= bs.length) { then && then(); return; }
+      bs[i].classList.add('on'); bs[i].scrollIntoView({ block: 'nearest' });
+      utter(capW(bs[i].dataset.w), 'en-US', { rate: .85 * spd(), done: () => setTimeout(() => go(i + 1), 350) });
+    };
+    go(0);
+  };
+  let allGot = false; const bk2 = book;
+  $('#eAll').onclick = () => playAll(() => {
+    if (allGot || book !== bk2) return; allGot = true;
+    addCoins(AGE(book), 5); paintCoins(); $('#eAllG').hidden = false; $('#eAll').querySelector('small').textContent = '（這次已拿 5 金幣）'; sfx('ok');
+  });
   $('#eAgain').onclick = () => { pi = 0; mode = 'read'; playing = true; render(); readPage(0); };
   if ($('#eNext')) $('#eNext').onclick = () => openBook(nextIdx(), opener);
   $('#eShelf').onclick = closeBook;
   $('#eAgain').focus({ preventScroll: true });
-  sfx('win'); utter(firstOK === 3 ? 'Wonderful! You got them all!' : 'Good job! You finished the story!', 'en-US');
+  sfx('win'); { const tok = run; utter(firstOK === book.quiz.length ? 'Wonderful! You got them all!' : 'Good job! You finished the story!', 'en-US', { done: () => { if (tok === run) setTimeout(() => { if (tok === run) playAll(); }, 500); } }); }
 }
 
 /* boot */
