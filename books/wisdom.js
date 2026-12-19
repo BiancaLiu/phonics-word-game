@@ -1,4 +1,4 @@
-/* 猶太智慧故事繪本：每個級別一本，day 10 開放。全部改寫自公版的傳統故事：
+/* 猶太智慧故事繪本：每個級別一本，day 9 開放。全部改寫自公版的傳統故事：
    6 歲：猶太民間故事〈本來可能更糟〉；8 歲：《塔木德》何尼與角豆樹（Taanit 23a）；
    11 歲：《塔木德》屋頂上的希列爾（Yoma 35b）；12 歲：《塔木德》單腳站著學（Shabbat 31a）。
    重點：知足感恩、為未來種樹、熱愛學習、耐心與尊重。 */
@@ -49,7 +49,7 @@
 
   (window.STORIES = window.STORIES || []).push(
     {
-      id: 'wis6', day: 10, c: '#8a63d2', age: '6 歲', unit: 'Phonics · Unit 2 cr / Unit 5 sm sn st / Unit 7 ch', zhT: '小房子變大了',
+      id: 'wis6', day: 9, c: '#8a63d2', age: '6 歲', unit: 'Phonics · Unit 2 cr / Unit 5 sm sn st / Unit 7 ch', zhT: '小房子變大了',
       words: ['crib', 'chick', 'bench', 'stove', 'smell', 'snore', 'smile'],
       pages: [
         { en: ['The Small House'], zh: ['小房子變大了（改寫自猶太民間故事〈本來可能更糟〉）'],
@@ -78,7 +78,7 @@
       ]
     },
     {
-      id: 'wis8', day: 10, c: '#3e8a3a', age: '8 歲', unit: 'Our World 2 · Unit 2 / 5 / 6 / 8', zhT: '何尼和角豆樹',
+      id: 'wis8', day: 9, c: '#3e8a3a', age: '8 歲', unit: 'Our World 2 · Unit 2 / 5 / 6 / 8', zhT: '何尼和角豆樹',
       words: ['hot', 'sunny', 'farmer', 'surprised', 'tired', 'get up', 'every day'],
       pages: [
         { en: ['Honi and the Carob Tree'], zh: ['何尼和角豆樹（改寫自猶太經典《塔木德》的故事）'],
@@ -107,7 +107,7 @@
       ]
     },
     {
-      id: 'wis11', day: 10, c: '#3b6fb5', age: '11 歲', unit: 'Our World 5 · Unit 1 / 3 / 5', zhT: '屋頂上的希列爾',
+      id: 'wis11', day: 9, c: '#3b6fb5', age: '11 歲', unit: 'Our World 5 · Unit 1 / 3 / 5', zhT: '屋頂上的希列爾',
       words: ['share', 'blizzard', 'shelter', 'practice', 'generation', 'pass down', 'tradition', 'community'],
       pages: [
         { en: ['Hillel on the Roof'], zh: ['屋頂上的希列爾（改寫自猶太經典《塔木德》的故事）'],
@@ -138,7 +138,7 @@
       ]
     },
     {
-      id: 'wis12', day: 10, c: '#b5793f', age: '12 歲', unit: 'Our World 5 · Unit 4 / 5 / 9', zhT: '單腳站著學',
+      id: 'wis12', day: 9, c: '#b5793f', age: '12 歲', unit: 'Our World 5 · Unit 4 / 5 / 9', zhT: '單腳站著學',
       words: ['debate', 'tradition', 'respectful', 'culture', 'think of', 'community'],
       pages: [
         { en: ['Learning on One Foot'], zh: ['單腳站著學（改寫自猶太經典《塔木德》的故事）'],

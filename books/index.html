@@ -55,6 +55,8 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 .today h3{margin:0;font:700 clamp(24px,3vw,30px)/1.12 "Andika","Fredoka",sans-serif}.today h3 span{display:block;font:700 16px "Noto Sans TC";color:var(--soft);margin-top:4px}
 .today .go{min-height:54px;margin-top:6px}
 .tag.new{background:#ef5a3c;color:#fff}
+.tag.xm{background:#2e8b57;color:#fff}.tag.bb{background:light-dark(#fde3ea,#4a2f3a)}
+.xh{grid-column:1/-1;margin:6px 0 -6px;font:900 22px "Noto Sans TC";display:flex;align-items:center;gap:8px}.xh small{font:700 14px "Noto Sans TC";color:var(--soft)}
 .streak{font-weight:700;margin:0}.streak b{font:700 18px "Fredoka";color:var(--r)}
 .okday{font-weight:700;color:#2e8b4a;margin:0}
 .setbox{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 16px;display:grid;gap:10px;margin-top:20px}
@@ -190,6 +192,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
         <li>每天每個級別會推薦一本「今日繪本」，先挑還沒讀過的；讀完當天會記一天，看得到連續讀了幾天。</li>
         <li>每本 7～8 頁，每頁 1～3 句英文，美式發音（和遊戲同一套聲音設定）。</li>
         <li>念到哪一句、哪個字就亮起來，孩子可以跟著看字。</li>
+        <li>12 月有聖誕節繪本專區，每個級別 5 本；12/1 到 12/25 的今日繪本會先挑還沒讀過的聖誕書。粉圓系列（每個級別 3 本）已經全部上架。</li>
         <li>紅色虛線的字是網站裡的單字：點一下聽發音，看中文、KK 音標和注音近似音。</li>
         <li>點圖裡的東西會說出它的英文名字。</li>
         <li>可以念完自動翻頁，也可以自己翻；手機可以左右滑。</li>
@@ -269,6 +272,10 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 <script src="ham.js"></script>
 <script src="biz.js"></script>
 <script src="wisdom.js"></script>
+<script src="xmas-6.js"></script>
+<script src="xmas-8.js"></script>
+<script src="xmas-11.js"></script>
+<script src="xmas-12.js"></script>
 <script src="quiz-more.js"></script>
 <script>
 {
@@ -425,12 +432,20 @@ const dkey = d => d ? dkey0(d) : (QDATE || dkey0(new Date()));
 const BOOK_START = window.BOOK_START || '2026-12-17';
 const openOn = b => { if (!b.day) return ''; const [y, m, d] = BOOK_START.split('-').map(Number); return dkey0(new Date(y, m - 1, d + b.day - 1)); };
 const isOpen = b => !b.day || openOn(b) <= dkey();
+/* 聖誕節：12/1–1/6 書架上面有聖誕節專區；12/1–12/25 今日繪本先挑還沒讀過的聖誕書 */
+const XMAS_ON = d => { const md = d.slice(5); return md >= '12-01' || md <= '01-06'; };
+const XMAS_PUSH = d => { const md = d.slice(5); return md >= '12-01' && md <= '12-25'; };
 const inLv = a => STORIES.map((b, i) => [b, i]).filter(([b]) => AGE(b) === a && isOpen(b));
 const soon = a => STORIES.filter(b => AGE(b) === a && !isOpen(b)).length;
 /* 今日繪本：當天開放的新書優先；沒有新書的日子，每個級別挑一本，先挑還沒讀過的；同一天不會換 */
 const hash = t => { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 function todayIdx(a) {
   const day = dkey(), td = S('pb_today', {}), list = inLv(a); if (!list.length) return -1;
+  if (XMAS_PUSH(day)) {
+    if (td.d === day && td[a] != null) { const j = STORIES.findIndex(b => b.id === td[a]); if (j >= 0 && STORIES[j].xmas) return j; }
+    const bk0 = books(), xs = list.filter(([b]) => b.xmas && !bk0[b.id]);
+    if (xs.length) { const [b, i] = xs[hash(day + ':x' + a) % xs.length]; const nt = td.d === day ? td : { d: day }; nt[a] = b.id; W('pb_today', nt); return i; }
+  }
   const fresh = list.find(([b]) => openOn(b) === day); if (fresh) return fresh[1];
   if (td.d === day && td[a] != null) { const j = STORIES.findIndex(b => b.id === td[a]); if (j >= 0) return j; }
   const bk = books(), last = S('pb_last', {})[a];
@@ -458,20 +473,22 @@ function shelf() {
   $('#today').innerHTML = tb ? `<div class="cv" data-open="${ti}" aria-hidden="true">${svgWrap(still(tb.pages[0].art()))}</div>
     <div class="bd"><span class="k">今日繪本・${now.getMonth() + 1}/${now.getDate()}（${wk}）</span>
     <h3>${esc(ttl(tb))}<span>${esc(tb.zhT)}</span></h3>
-    <div class="tags"><span class="tag age">${tb.age}</span><span class="tag">${esc(tb.unit)}</span>${openOn(tb) === dkey() ? '<span class="tag new">今天的新書</span>' : ''}${tr ? `<span class="tag">讀過 ${tr.n} 次</span>` : (openOn(tb) === dkey() ? '' : '<span class="tag">還沒讀過</span>')}</div>
+    <div class="tags"><span class="tag age">${tb.age}</span>${tb.xmas ? '<span class="tag xm">🎄 聖誕節</span>' : ''}<span class="tag">${esc(tb.unit)}</span>${openOn(tb) === dkey() ? '<span class="tag new">今天的新書</span>' : ''}${tr ? `<span class="tag">讀過 ${tr.n} 次</span>` : (openOn(tb) === dkey() ? '' : '<span class="tag">還沒讀過</span>')}</div>
     ${doneToday ? `<p class="okday">今天已經讀過了，很棒！明天${soon(lv) ? '會開一本新書' : '會換一本'}。</p>` : ''}
     <p class="streak">${st ? `已經連續讀 <b>${st}</b> 天${doneToday ? '' : '，今天讀一本就變 ' + (st + 1) + ' 天'}` : '每天讀一本，看看可以連續幾天！'}</p>
     <button class="go" type="button" data-open="${ti}">開始聽今天的故事</button></div>` : '';
   $('#shelfH').textContent = `${lv} 歲・${L0.name}的書架（${list.length} 本${soon(lv) ? `，還有 ${soon(lv)} 本新書，每天開一本` : ''}）`;
-  $('#shelf').innerHTML = list.map(([b, i]) => {
+  const xmOn = XMAS_ON(dkey()), xl = xmOn ? list.filter(([b]) => b.xmas) : [], rest = xmOn ? list.filter(([b]) => !b.xmas) : list;
+  const card = ([b, i]) => {
     const r = bk[b.id];
     return `<article class="book" style="--c:${b.c}">
       <div class="cv" data-open="${i}" aria-hidden="true">${svgWrap(still(b.pages[0].art()))}${r ? `<span class="done">讀過 ${r.n} 次・${'★'.repeat(r.best)}${'☆'.repeat(Math.max(0, b.quiz.length - r.best))}</span>` : ''}</div>
       <div class="bd"><h3>${esc(ttl(b))}<span>${esc(b.zhT)}</span></h3>
-      <div class="tags"><span class="tag age">${b.age}</span><span class="tag">${esc(b.unit)}</span></div>
+      <div class="tags"><span class="tag age">${b.age}</span>${b.xmas ? '<span class="tag xm">🎄 聖誕節</span>' : ''}${b.boba ? '<span class="tag bb">🐹 粉圓系列</span>' : ''}${openOn(b) === dkey() ? '<span class="tag new">今天的新書</span>' : ''}<span class="tag">${esc(b.unit)}</span></div>
       <div class="chips" aria-label="這本的單字">${b.words.slice(0, 8).map(w => `<b>${esc(capW(w))}</b>`).join('')}${b.words.length > 8 ? `<b>+${b.words.length - 8}</b>` : ''}</div>
       <button class="go" type="button" data-open="${i}">開始聽故事</button></div></article>`;
-  }).join('');
+  };
+  $('#shelf').innerHTML = xl.length ? `<h3 class="xh">🎄 聖誕節繪本 <small>${xl.length} 本・讀過 ${xl.filter(([b]) => bk[b.id]).length} 本</small></h3>${xl.map(card).join('')}<h3 class="xh">📚 全部的書</h3>${rest.map(card).join('')}` : list.map(card).join('');
   $('#heroArt').innerHTML = tb ? svgWrap(still(tb.pages[0].art())) : '';
   paintCoins();
 }
@@ -651,7 +668,7 @@ function showQ() {
     <div class="opts ${q.type === 'txt' ? 'txto' : ''}">${opts.map(({ o, i }) => q.type === 'pic'
       ? `<button class="opt" type="button" data-i="${i}" aria-label="${esc(o[0])}"><svg viewBox="0 0 120 140" aria-hidden="true"><g>${o[1]()}</g></svg></button>`
       : `<button class="opt" type="button" data-i="${i}"><span class="ot">${esc(o[0])}</span>${set.zh !== 'hide' ? `<span class="oz">${esc(o[1])}</span>` : ''}</button>`).join('')}</div></div>`;
-  if (book.day) fitOpts();
+  if (book.day || book.fit || book.xmas) fitOpts();
   const sayQ = () => { hush(); const tok = run; utter(q.q.replace('___', 'blank'), 'en-US', { done: () => { if (tok === run && set.zh === 'read') utter(q.z, 'zh-TW'); } }); };
   $('#qAgain').onclick = sayQ;
   $('#stage').querySelector('.opts').onclick = e => {

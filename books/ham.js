@@ -1,4 +1,4 @@
-/* 粉圓系列（三線鼠／侏儒倉鼠，主人莉莉）：每個級別第 8、11、12 天各一本。照顧方式照獸醫常見建議：白天讓牠睡、實心轉輪、厚墊料、沙浴不洗水、磨牙木、新鮮的水、少量蔬菜、不給甜食 */
+/* 粉圓系列（三線鼠／侏儒倉鼠，主人莉莉）：每個級別 3 本，2026-12-19 起全部上架（不用等日子）。照顧方式照獸醫常見建議：白天讓牠睡、實心轉輪、厚墊料、沙浴不洗水、磨牙木、新鮮的水、少量蔬菜、不給甜食 */
 (() => {
   /* 正面的小倉鼠，腳在 (0,0)；o.c 毛色、o.cheeks 塞滿的臉頰、o.item 捧著的東西、o.stripe 頭上那條深色線 */
   const hamster = (m = 'happy', o = {}) => {
@@ -65,7 +65,7 @@
 
   (window.STORIES = window.STORIES || []).push(
     {
-      id: 'ham6', day: 8, c: '#d58a9a', age: '6 歲', unit: 'Phonics · Unit 5 sm sn st sw / Unit 8 th wh', zhT: '小倉鼠粉圓',
+      id: 'ham6', fit: 1, boba: 1, c: '#d58a9a', age: '6 歲', unit: 'Phonics · Unit 5 sm sn st sw / Unit 8 th wh', zhT: '小倉鼠粉圓',
       words: ['white', 'wheel', 'smell', 'snack', 'teeth', 'bath', 'slide', 'smile'],
       pages: [
         { en: ['Boba the Hamster'], zh: ['小倉鼠粉圓'],
@@ -94,7 +94,7 @@
       ]
     },
     {
-      id: 'ham8', day: 8, c: '#e0a43a', age: '8 歲', unit: 'Our World 2 · Unit 5 Day by Day', zhT: '粉圓忙碌的夜晚',
+      id: 'ham8', fit: 1, boba: 1, c: '#e0a43a', age: '8 歲', unit: 'Our World 2 · Unit 5 Day by Day', zhT: '粉圓忙碌的夜晚',
       words: ['in the morning', 'every day', 'in the evening', 'hungry', 'thirsty', 'carrots', 'climb', 'at night', 'under', 'big teeth', 'tired', 'vet', 'always', 'never'],
       pages: [
         { en: ['Boba’s Busy Night'], zh: ['粉圓忙碌的夜晚'],
@@ -125,7 +125,7 @@
       ]
     },
     {
-      id: 'ham11', day: 8, c: '#a8894a', age: '11 歲', unit: 'Our World 5 · Unit 2 Copycat Animals', zhT: '粉圓的求生妙招',
+      id: 'ham11', fit: 1, boba: 1, c: '#a8894a', age: '11 歲', unit: 'Our World 5 · Unit 2 Copycat Animals', zhT: '粉圓的求生妙招',
       words: ['stripe', 'prey', 'hunt', 'hide', 'predator', 'escape', 'store', 'supplies', 'shelter', 'frighten'],
       pages: [
         { en: ['Boba’s Wild Tricks'], zh: ['粉圓的求生妙招'],
@@ -154,7 +154,7 @@
       ]
     },
     {
-      id: 'ham12', day: 8, c: '#7a8ab8', age: '12 歲', unit: 'Our World 5 · Unit 2 Copycat Animals', zhT: '粉圓上科展',
+      id: 'ham12', fit: 1, boba: 1, c: '#7a8ab8', age: '12 歲', unit: 'Our World 5 · Unit 2 Copycat Animals', zhT: '粉圓上科展',
       words: ['species', 'predict', 'data', 'camouflage', 'predator', 'characteristic', 'adapt', 'environment', 'share', 'discover'],
       pages: [
         { en: ['Boba and the Science Fair'], zh: ['粉圓上科展'],
@@ -183,7 +183,7 @@
     ,
     /* ── 粉圓系列第 2 集：第 11 天 ── */
     {
-      id: 'boba6a', day: 11, c: '#4fb39a', age: '6 歲', unit: 'Phonics Unit 7 · sh ch', zhT: '粉圓的新家',
+      id: 'boba6a', fit: 1, boba: 1, c: '#4fb39a', age: '6 歲', unit: 'Phonics Unit 7 · sh ch', zhT: '粉圓的新家',
       words: ['shop', 'branch', 'shape', 'brush', 'catch', 'chin'],
       pages: [
         { en: ['Boba’s New Home'], zh: ['粉圓的新家'],
@@ -212,7 +212,7 @@
       ]
     },
     {
-      id: 'boba8a', day: 11, c: '#e07a5f', age: '8 歲', unit: 'Our World 2 · Unit 4 Inside Our House', zhT: '粉圓去哪裡了？',
+      id: 'boba8a', fit: 1, boba: 1, c: '#e07a5f', age: '8 歲', unit: 'Our World 2 · Unit 4 Inside Our House', zhT: '粉圓去哪裡了？',
       words: ['under', 'armchair', 'behind', 'bookcase', 'next to', 'refrigerator', 'stairs', 'worried', 'rug', 'between', 'in front of', 'above'],
       pages: [
         { en: ['Where Is Boba?'], zh: ['粉圓去哪裡了？'],
@@ -243,7 +243,7 @@
       ]
     },
     {
-      id: 'boba11a', day: 11, c: '#5a7fb0', age: '11 歲', unit: 'Our World 5 · Unit 1 Extreme Weather', zhT: '颱風夜的粉圓',
+      id: 'boba11a', fit: 1, boba: 1, c: '#5a7fb0', age: '11 歲', unit: 'Our World 5 · Unit 1 Extreme Weather', zhT: '颱風夜的粉圓',
       words: ['predict', 'tropical storm', 'be prepared for', 'supplies', 'store', 'howl', 'go off', 'flashlight', 'shelter', 'emergency'],
       pages: [
         { en: ['Boba and the Typhoon'], zh: ['粉圓和颱風'],
@@ -272,7 +272,7 @@
       ]
     },
     {
-      id: 'boba12a', day: 11, c: '#c0603a', age: '12 歲', unit: 'Our World 5 · Unit 4 Life Out There', zhT: '粉圓能住在火星嗎？',
+      id: 'boba12a', fit: 1, boba: 1, c: '#c0603a', age: '12 歲', unit: 'Our World 5 · Unit 4 Life Out There', zhT: '粉圓能住在火星嗎？',
       words: ['debate', 'mars', 'think of', 'atmosphere', 'oxygen', 'data', 'solar system', 'space station', 'astronaut', 'planet'],
       pages: [
         { en: ['Could Boba Live on Mars?'], zh: ['粉圓能住在火星上嗎？'],
@@ -305,7 +305,7 @@
     ,
     /* ── 粉圓系列第 3 集：第 12 天 ── */
     {
-      id: 'boba6b', day: 12, c: '#e58aa8', age: '6 歲', unit: 'Phonics Unit 3 · gl pl sl', zhT: '粉圓的小盤子',
+      id: 'boba6b', fit: 1, boba: 1, c: '#e58aa8', age: '6 歲', unit: 'Phonics Unit 3 · gl pl sl', zhT: '粉圓的小盤子',
       words: ['plate', 'slice', 'plum', 'plant', 'slide'],
       pages: [
         { en: ['Boba’s Little Plate'], zh: ['粉圓的小盤子'],
@@ -334,7 +334,7 @@
       ]
     },
     {
-      id: 'boba8b', day: 12, c: '#8a63d2', age: '8 歲', unit: 'Our World 2 · Unit 6 How Are You?', zhT: '粉圓今天好嗎？',
+      id: 'boba8b', fit: 1, boba: 1, c: '#8a63d2', age: '8 歲', unit: 'Our World 2 · Unit 6 How Are You?', zhT: '粉圓今天好嗎？',
       words: ['yawning', 'hungry', 'scared', 'worried', 'bored', 'surprised', 'tired', 'smiling'],
       pages: [
         { en: ['How Is Boba Today?'], zh: ['粉圓今天好嗎？'],
@@ -363,7 +363,7 @@
       ]
     },
     {
-      id: 'boba11b', day: 12, c: '#b5602a', age: '11 歲', unit: 'Our World 5 · Unit 3 Music in Our World', zhT: '給粉圓的輕柔音樂',
+      id: 'boba11b', fit: 1, boba: 1, c: '#b5602a', age: '11 歲', unit: 'Our World 5 · Unit 3 Music in Our World', zhT: '給粉圓的輕柔音樂',
       words: ['violin', 'perform', 'concert', 'practice', 'frighten', 'melody', 'beat', 'note', 'rhythm', 'musician'],
       pages: [
         { en: ['Quiet Music for Boba'], zh: ['給粉圓的輕柔音樂'],
@@ -392,7 +392,7 @@
       ]
     },
     {
-      id: 'boba12b', day: 12, c: '#3e8f6a', age: '12 歲', unit: 'Our World 5 · Unit 9 Cool Vacations', zhT: '誰來照顧粉圓？',
+      id: 'boba12b', fit: 1, boba: 1, c: '#3e8f6a', age: '12 歲', unit: 'Our World 5 · Unit 9 Cool Vacations', zhT: '誰來照顧粉圓？',
       words: ['camping', 'tent', 'hike', 'would rather', 'nearby', 'guide', 'comfort', 'relax', 'take pictures of', 'get tired of'],
       pages: [
         { en: ['Who Will Take Care of Boba?'], zh: ['誰來照顧粉圓？'],

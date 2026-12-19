@@ -1,4 +1,4 @@
-/* 商業思維繪本：每個級別一本，day 9 開放。重點：存錢、訂價、算成本、聽顧客需要、誠實找錢、重複使用材料、口碑和信任 */
+/* 商業思維繪本：每個級別一本，day 8 開放。重點：存錢、訂價、算成本、聽顧客需要、誠實找錢、重複使用材料、口碑和信任 */
 (() => {
   const coin = (x, y, s = 1) => T(x, y, s, `<circle r="10" fill="#ffd23f" stroke="#e9a800" stroke-width="2.5"/><path d="M-3 -4 h6 M-3 0 h6 M-3 4 h6" stroke="#e9a800" stroke-width="1.6"/>`);
   const coins = (x, y, n = 3, s = 1) => R2(n).map(i => coin(x + (i % 3) * 12 * s, y - Math.floor(i / 3) * 6 * s - (i % 2) * 3, s)).join('');
@@ -23,7 +23,7 @@
 
   (window.STORIES = window.STORIES || []).push(
     {
-      id: 'biz6', day: 9, c: '#e9a800', age: '6 歲', unit: 'Phonics · Unit 4 dr pr tr / Unit 6 ng nk', zhT: '小雞的李子店',
+      id: 'biz6', day: 8, c: '#e9a800', age: '6 歲', unit: 'Phonics · Unit 4 dr pr tr / Unit 6 ng nk', zhT: '小雞的李子店',
       words: ['bank', 'plum', 'sweet', 'shop', 'price', 'print', 'snack', 'smile'],
       pages: [
         { en: ['Chick’s Plum Shop'], zh: ['小雞的李子店'],
@@ -52,7 +52,7 @@
       ]
     },
     {
-      id: 'biz8', day: 9, c: '#ef8a3a', age: '8 歲', unit: 'Our World 2 · Unit 9 Let’s Eat!', zhT: '球場邊的水果杯',
+      id: 'biz8', day: 8, c: '#ef8a3a', age: '8 歲', unit: 'Our World 2 · Unit 9 Let’s Eat!', zhT: '球場邊的水果杯',
       words: ['hot', 'sunny', 'play soccer', 'thirsty', 'hungry', 'snacks', 'grapes', 'mangoes', 'yogurt', 'every day', 'always'],
       pages: [
         { en: ['Zoe’s Fruit Cups'], zh: ['柔伊的水果杯'],
@@ -79,7 +79,7 @@
       ]
     },
     {
-      id: 'biz11', day: 9, c: '#3e9b47', age: '11 歲', unit: 'Our World 5 · Unit 8 Reduce, Reuse, Recycle', zhT: '舊罐子變小盆栽',
+      id: 'biz11', day: 8, c: '#3e9b47', age: '11 歲', unit: 'Our World 5 · Unit 8 Reduce, Reuse, Recycle', zhT: '舊罐子變小盆栽',
       words: ['reuse', 'junk', 'material', 'cardboard', 'tool', 'choose', 'choice', 'design', 'handcrafted', 'plenty of'],
       pages: [
         { en: ['The Can Garden Shop'], zh: ['舊罐子盆栽店'],
@@ -106,7 +106,7 @@
       ]
     },
     {
-      id: 'biz12', day: 9, c: '#2e8b8f', age: '12 歲', unit: 'Our World 5 · Unit 9 Cool Vacations', zhT: '阿姨的單車導覽',
+      id: 'biz12', day: 8, c: '#2e8b8f', age: '12 歲', unit: 'Our World 5 · Unit 9 Cool Vacations', zhT: '阿姨的單車導覽',
       words: ['tourist', 'local', 'take a tour', 'guide', 'trail', 'bridge', 'relax', 'recommend', 'community', 'future'],
       pages: [
         { en: ['Aunt May’s Bike Tours'], zh: ['梅阿姨的單車導覽'],
