@@ -149,6 +149,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 .beat{animation:beat 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes beat{50%{transform:scale(1.2)}}
 .shake{animation:shk2 .5s ease-in-out infinite}@keyframes shk2{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
 .flap{animation:flap .6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes flap{to{transform:scaleY(.6)}}
+.blinkL{animation:blinkL 1.6s steps(1) infinite}@keyframes blinkL{0%,45%{opacity:1}50%,95%{opacity:.12}}
 .pulse{animation:beat 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -261,6 +262,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 <script src="kit.js"></script>
 <script src="kit2.js"></script>
 <script src="words.js"></script>
+<script src="words_boba.js"></script>
 <script src="stories-6.js"></script>
 <script src="stories-8.js"></script>
 <script src="stories-11.js"></script>
@@ -270,6 +272,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 <script src="new-11.js"></script>
 <script src="new-12.js"></script>
 <script src="ham.js"></script>
+<script src="boba-quest.js"></script>
 <script src="biz.js"></script>
 <script src="wisdom.js"></script>
 <script src="xmas-6.js"></script>
@@ -288,7 +291,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const set = { rate: S('pb_rate', 'normal'), zh: S('pb_zh', 'show'), auto: S('pb_auto', 'on') };
 
 const STORIES = (window.STORIES || []).slice();
-const capW = k => ({ monday: 'Monday', mars: 'Mars' })[k] || k;
+const capW = k => ({ monday: 'Monday', mars: 'Mars', 'morse code': 'Morse code' })[k] || k;
 
 /* ---------- parse marked sentences: [display|key] ---------- */
 function parse(s) {
