@@ -1,5 +1,5 @@
 // 離線快取：網頁本身先用快取、背景更新；Google 字型第一次載入後也存起來
-const CACHE = 'phonics-v19';
+const CACHE = 'phonics-v20';
 const CORE = ['./', 'index.html', 'books/', 'books/index.html', 'books/kit.js', 'books/kit2.js', 'books/words.js', 'books/stories-6.js', 'books/stories-8.js', 'books/stories-11.js', 'books/stories-12.js', 'books/new-6.js', 'books/new-8.js', 'books/new-11.js', 'books/new-12.js', 'books/ham.js', 'books/boba-quest.js', 'books/words_boba.js', 'books/biz.js', 'books/wisdom.js', 'books/xmas-6.js', 'books/xmas-8.js', 'books/xmas-11.js', 'books/xmas-12.js', 'books/quiz-more.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
