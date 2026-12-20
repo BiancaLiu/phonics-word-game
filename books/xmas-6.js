@@ -213,7 +213,7 @@
       pages: [
         { en: ['Boba’s Christmas [Gift|gift]'], zh: ['粉圓的聖誕禮物'],
           art: () => xRoom({ wall: '#e3f4ee', winX: 260 }) + xtree(362, 252, .6, { balls: 1, lights: 1, lit: 1, star: 1 }) + cage(162, 262, 1, hot('tube', '紙筒', ctube(40, -18, 1, { bow: 1 })) + hot('hamster', '倉鼠', B(-70, -18, 1.1, 'joy'))) + sparkle(40, 70, .7) },
-        { en: ['It is the day before Christmas.', 'Boba sleeps in her little house. Shh!'], zh: ['今天是聖誕節的前一天。', '粉圓在她的小房子裡睡覺。噓！'],
+        { en: ['It is the day before Christmas.', 'Boba sleeps in its little house. Shh!'], zh: ['今天是聖誕節的前一天。', '粉圓在牠的小房子裡睡覺。噓！'],
           art: () => xRoom({ wall: '#e3f4ee', winX: 260, win: 'day' }) + cage(170, 262, 1, hot('house', '小房子', hHouse(-40, -18, 1.6)) + hot('hamster', '倉鼠', B(-40, -18, .7, 'sleep')) + hamWheel(90, -18, .8) + waterBottle(130, -60, .9)) + zzz(150, 120, 1.2) },
         { en: ['Lily makes a [gift] for Boba.', 'She uses a [cardboard] [tube].'], zh: ['莉莉做了一份禮物給粉圓。', '她用一個紙筒。'],
           art: () => xRoom({ wall: '#e3f4ee', win: false }) + table(250, 262, 1.5) + hot('tube', '紙筒', ctube(250, 175, 1.1)) + hot('cardboard', '紙板', `<g transform="translate(330 150) rotate(-6)"><rect x="-26" y="-20" width="52" height="40" fill="#d9a066"/><path d="M-20 -8 H20 M-20 4 H14" stroke="#b07a42" stroke-width="2"/></g>`) + hot('Lily', '莉莉', T(100, 262, 1.25, lily('joy', { arm: 'point' }))) },
@@ -225,7 +225,7 @@
           art: () => night('#2e3a5a') + hot('night', '晚上', '<rect x="300" y="44" width="130" height="100" fill="transparent"/>') + cage(170, 262, 1, ctube(50, -18, 1.2) + hot('sniff', '聞', B(-40, -18, 1.1, 'surprised')) + `<path d="M-10 -50 q8 -6 16 0 M-8 -38 q8 -6 16 0" stroke="#ffd23f" stroke-width="2.5" fill="none"/>`) + bang(110, 70, .8, '?') },
         { en: ['Boba runs in the [tube].', 'In and out, in and out!'], zh: ['粉圓在紙筒裡跑。', '跑進去、跑出來，跑進去、跑出來！'],
           art: () => night('#2e3a5a') + cage(170, 262, 1, hot('tube', '紙筒', ctube(0, -18, 1.4)) + hot('hamster', '倉鼠', T(90, -18, .9, boba('joy'), { c: 'bob' })) + `<path d="M-120 -50 h30 M-124 -36 h34 M120 -60 h14 M120 -44 h18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`) },
-        { en: ['She finds the [seed|seed]s!', 'She puts them in her cheeks.'], zh: ['她找到種子了！', '她把種子塞進臉頰裡。'],
+        { en: ['It finds the [seed|seed]s!', 'It puts them in its cheeks.'], zh: ['牠找到種子了！', '牠把種子塞進臉頰裡。'],
           art: () => night('#2e3a5a') + hot('hamster', '倉鼠', B(200, 250, 2.3, 'joy', { cheeks: 1 })) + hot('seed', '種子', seed(90, 236, 2) + seed(110, 250, 2) + seed(310, 240, 2)) + sparkle(300, 110, .7) },
         { en: ['In the morning, the [tube] has little [teeth] marks.', 'Lily gives a [whisper]: “Merry Christmas, Boba!”'], zh: ['早上，紙筒上有小小的牙齒印。', '莉莉小聲地說：「粉圓，聖誕快樂！」'],
           art: () => xRoom({ wall: '#e3f4ee', winX: 260, win: 'day' }) + cage(220, 262, .95, hot('teeth', '牙齒', ctube(40, -18, 1.2, { marks: 1 })) + hHouse(-90, -18, 1.4) + B(-90, -18, .6, 'sleep')) + zzz(150, 120, 1) + hot('whisper', '悄悄話', T(54, 262, 1.1, lily('happy', { arm: 'wave' })) + say(80, 74, 'Merry Christmas!', { s: 11, tail: -20 })) + heart(330, 70, .8) }
@@ -235,7 +235,7 @@
         { type: 'pic', q: 'What does Lily hide in the tube?', z: '莉莉在紙筒裡藏了什麼？', opts: [['seeds', () => seed(40, 70, 3) + seed(70, 84, 3) + seed(56, 104, 3), true], ['candy', () => candy(60, 80, 1.4)], ['glitter', () => glitter(60, 80, 18, 70, 60)]] },
         { type: 'txt', q: 'When does Boba wake up?', z: '粉圓什麼時候醒來？', opts: [['at night', '晚上', true], ['in the morning', '早上'], ['at lunch', '中午']] },
         { type: 'txt', q: 'Why is there no glue on the tube?', z: '為什麼紙筒上不用膠水？', opts: [['Boba will chew it.', '因為粉圓會咬它。', true], ['Lily has no time.', '因為莉莉沒有時間。'], ['Boba likes red.', '因為粉圓喜歡紅色。']] },
-        { type: 'pic', q: 'Where does Boba sleep in the day?', z: '粉圓白天睡在哪裡？', opts: [['her little house', () => hHouse(60, 110, 1.4) + T(60, 110, .5, boba('sleep')), true], ['a big tree', () => xtree(60, 134, .6)], ['a gift box', () => giftBox(60, 120, 1, '#e53935', '#ffd23f')]] }
+        { type: 'pic', q: 'Where does Boba sleep in the day?', z: '粉圓白天睡在哪裡？', opts: [['its little house', () => hHouse(60, 110, 1.4) + T(60, 110, .5, boba('sleep')), true], ['a big tree', () => xtree(60, 134, .6)], ['a gift box', () => giftBox(60, 120, 1, '#e53935', '#ffd23f')]] }
       ]
     }
   );

@@ -407,13 +407,13 @@ true
 "z": "粉圓白天睡在哪裡？",
 "opts": [
 [
-"In her little house.",
-"在她的小房子裡。",
+"In its little house.",
+"在牠的小房子裡。",
 true
 ],
 [
-"On her wheel.",
-"在她的滾輪上。"
+"On its wheel.",
+"在牠的滾輪上。"
 ],
 [
 "On the slide.",
@@ -426,12 +426,12 @@ true
 "z": "粉圓為什麼咬木棒？",
 "opts": [
 [
-"To keep her teeth short.",
+"To keep its teeth short.",
 "讓牙齒保持短短的。",
 true
 ],
 [
-"To make her teeth white.",
+"To make its teeth white.",
 "讓牙齒變白。"
 ],
 [
@@ -483,21 +483,21 @@ true
 ],
 "boba6b": [
 {
-"q": "What does Boba do after her snack?",
+"q": "What does Boba do after its snack?",
 "z": "吃完點心後，粉圓做什麼？",
 "opts": [
 [
-"She goes down her slide.",
-"她溜滑梯。",
+"It goes down its slide.",
+"牠溜滑梯。",
 true
 ],
 [
-"She takes a bath.",
-"她洗澡。"
+"It takes a bath.",
+"牠洗澡。"
 ],
 [
-"She eats some cake.",
-"她吃蛋糕。"
+"It eats some cake.",
+"牠吃蛋糕。"
 ]
 ]
 },
@@ -1643,21 +1643,21 @@ true
 ],
 "boba11a": [
 {
-"q": "What was Boba doing when Lily checked on her?",
+"q": "What was Boba doing when Lily checked on it?",
 "z": "莉莉去看粉圓時，粉圓在做什麼？",
 "opts": [
 [
-"She was asleep in her house.",
-"她在小房子裡睡覺。",
+"It was asleep in its house.",
+"牠在小房子裡睡覺。",
 true
 ],
 [
-"She was running on her wheel.",
-"她在滾輪上跑步。"
+"It was running on its wheel.",
+"牠在滾輪上跑步。"
 ],
 [
-"She was hiding under the bed.",
-"她躲在床底下。"
+"It was hiding under the bed.",
+"牠躲在床底下。"
 ]
 ]
 },
@@ -2247,7 +2247,7 @@ true
 "z": "莉莉為什麼請陳奶奶只清理髒的角落？",
 "opts": [
 [
-"Boba feels comfort from her own smell.",
+"Boba feels comfort from its own smell.",
 "粉圓聞到自己的味道會覺得安心。",
 true
 ],
