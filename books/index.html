@@ -168,6 +168,8 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 .end{grid-column:1/-1;max-width:780px;margin:0 auto;text-align:center}
 .end .stars{font-size:46px;color:var(--y2);letter-spacing:6px}
 .end .gain{display:inline-flex;align-items:center;gap:8px;font:700 22px "Fredoka";margin:4px 0 12px}
+.end .gain[hidden],.allh[hidden]{display:none}
+.allh{margin:4px 0 12px;font-weight:700;color:var(--soft)}
 .wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;text-align:left;margin:10px 0 16px}
 .wl button{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 12px;text-align:left;display:grid}
 .wl button.on{border-color:var(--r);box-shadow:0 0 0 3px light-dark(#ffd9cf,#5a2f3a)}
@@ -871,11 +873,15 @@ function finish() {
     <div class="gain"><span class="coin" aria-hidden="true"></span>+${gain} 金幣${first ? '' : '（重讀）'}</div>
     <p style="margin:0;font-weight:700">這本的單字，點一下再聽一次</p>
     <button class="again allw" type="button" id="eAll">🔊 全部單字念一遍<small>（聽完 +5 金幣）</small></button>
+    <p class="allh" id="eAllH" aria-live="polite"></p>
     <div class="gain" id="eAllG" hidden><span class="coin" aria-hidden="true"></span>+5 金幣（聽完全部單字）</div>
     <div class="wl">${book.words.map(k => `<button type="button" data-w="${esc(k)}"><b>${esc(capW(k))}</b><span>${esc(WD[k][0])}　${esc(WD[k][1])}</span></button>`).join('')}</div>
     <div class="endb"><button type="button" id="eAgain">再讀一次</button>${nextIdx() >= 0 ? '<button type="button" id="eNext">下一本</button>' : ''}<button type="button" class="alt" id="eShelf">${ser ? '回系列' : '回書架'}</button></div></div>`;
   const wl = $('#stage').querySelector('.wl');
-  wl.onclick = e => { const b = e.target.closest('[data-w]'); if (b) { hush(); wl.querySelectorAll('.on').forEach(x => x.classList.remove('on')); const k = b.dataset.w; utter(capW(k), 'en-US', { rate: .85 * spd() }); } };
+  /* 還沒拿到 5 金幣以前，告訴孩子要做什麼；真的加了金幣才顯示「+5 金幣」 */
+  let allGot = false, earning = false; const bk2 = book, hint = t => { if (!allGot) $('#eAllH').textContent = t; };
+  hint(`按「全部單字念一遍」，聽完 ${book.words.length} 個單字，就能拿 5 枚金幣。`);
+  wl.onclick = e => { const b = e.target.closest('[data-w]'); if (b) { if (earning) { earning = false; hint('剛剛沒有聽完。再按一次「全部單字念一遍」，聽到最後就能拿 5 枚金幣。'); } hush(); wl.querySelectorAll('.on').forEach(x => x.classList.remove('on')); const k = b.dataset.w; utter(capW(k), 'en-US', { rate: .85 * spd() }); } };
   /* 全部單字依序念一遍，念到的字會框起來；被打斷就停 */
   const playAll = then => {
     hush(); const tok = run, bs = [...wl.querySelectorAll('[data-w]')];
@@ -883,16 +889,16 @@ function finish() {
       bs.forEach(x => x.classList.remove('on'));
       if (tok !== run || mode !== 'end') return;
       if (i >= bs.length) { then && then(); return; }
+      if (earning) hint(`正在念第 ${i + 1} 個，共 ${bs.length} 個，聽到最後就能拿 5 枚金幣。`);
       bs[i].classList.add('on'); bs[i].scrollIntoView({ block: 'nearest' });
       utter(capW(bs[i].dataset.w), 'en-US', { rate: .85 * spd(), done: () => setTimeout(() => go(i + 1), 350) });
     };
     go(0);
   };
-  let allGot = false; const bk2 = book;
-  $('#eAll').onclick = () => playAll(() => {
-    if (allGot || book !== bk2) return; allGot = true;
-    addCoins(AGE(book), 5); paintCoins(); $('#eAllG').hidden = false; $('#eAll').querySelector('small').textContent = '（這次已拿 5 金幣）'; sfx('ok');
-  });
+  $('#eAll').onclick = () => { earning = !allGot; playAll(() => {
+    earning = false; if (allGot || book !== bk2) return; allGot = true;
+    addCoins(AGE(book), 5); paintCoins(); $('#eAllH').hidden = true; $('#eAllG').hidden = false; $('#eAll').querySelector('small').textContent = '（這次已拿 5 金幣）'; sfx('ok');
+  }); };
   $('#eAgain').onclick = () => { heardP = new Set(); pi = 0; mode = 'read'; playing = true; render(); readPage(0); };
   if ($('#eNext')) $('#eNext').onclick = () => openBook(nextIdx(), opener);
   $('#eShelf').onclick = closeBook;
