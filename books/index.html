@@ -77,6 +77,16 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 .sbook .sd{margin:0;font-size:15px;color:var(--soft)}
 .sbar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:2px solid var(--line);margin-bottom:16px}
 .sbar b{flex:1;font:900 18px "Noto Sans TC";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 還沒打開的下一季 */
+.lkc .cv{cursor:default}.lkc .cv>svg{filter:grayscale(1) blur(2px);opacity:.5}
+.lkc .lk{position:absolute;left:50%;top:calc(50% - 17px);translate:-50% -50%;width:74px;height:74px;border-radius:50%;background:#272241;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.sbook.lkc .lk svg{width:40px;height:40px}.lkc .lk.nudge{animation:shk .4s}.lkc .rib{background:#5e5876}
+.lkn{margin:0;font-weight:900;font-size:18px}.lkn b{font:700 26px/1 "Fredoka";color:var(--r);padding:0 3px}
+.lkb{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.lkb i{display:block;height:100%;background:var(--g);border-radius:9px}
+.lks{margin:0;font-weight:700;font-size:14.5px;color:var(--soft)}
+.seaup{margin:4px 0 14px;padding:10px 16px;border-radius:18px;background:light-dark(#e8f8e6,#203a26);font-weight:900;font-size:21px}
+.sealeft{margin:0 0 12px;font-weight:700}
+.pabtn{background:var(--y);color:#272241;border-radius:14px;padding:6px 16px;font-weight:900;margin:4px 8px 6px 0}.pabtn.alt{background:light-dark(#f3ecdd,#312d46);color:var(--ink)}
 @media(max-width:600px){.sbook{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}.sbook .cv{border-radius:21px 0 0 21px}.sbook .cv svg{height:100%}.sbook .sd{display:none}.sbook .bd{padding:12px}.sbook h3{font-size:19px}.sbook .go{font-size:16px}}
 .sback{background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 18px;font-weight:900;flex:none}
 .shead{--c:#ef5a3c;display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:16px 22px;align-items:center;margin-bottom:22px}
@@ -253,12 +263,13 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 
   <h2 id="paH">給家長</h2>
   <div class="spec" id="pa">
+    <section id="paSea"></section>
     <section>
       <h3>孩子怎麼讀</h3>
       <div class="flow"><b>選級別</b><b>讀今日繪本或自己選書</b><b>聽故事、看圖</b><b>點字點圖</b><b>5 題小問題</b><b>拿金幣、複習單字</b></div>
       <ul>
         <li>分 4 個級別，和單字樂園的 6、8、11、12 歲一樣：6 歲用 Phonics 拼音字，8 歲用 Our World 1–4，11 歲用 Our World 5–6，12 歲是較長的故事加一題文法。</li>
-        <li>粉圓的故事自己一格，和 4 個級別並排：粉圓大冒險一季一個封面，照集數看；粉圓的生活小故事另外一個封面。粉圓那一格的今日繪本，會照順序推薦還沒讀過的下一集。</li>
+        <li>粉圓的故事自己一格，和 4 個級別並排：粉圓大冒險一季一個封面，照集數看，看完一季才會打開下一季；粉圓的生活小故事另外一個封面。粉圓那一格的今日繪本，會照順序推薦還沒讀過的下一集。</li>
         <li>每天每個級別會推薦一本「今日繪本」，先挑還沒讀過的；讀完當天會記一天，看得到連續讀了幾天。</li>
         <li>每本 7～8 頁，每頁 1～3 句英文，美式發音（和遊戲同一套聲音設定）。</li>
         <li>念到哪一句、哪個字就亮起來，孩子可以跟著看字。</li>
@@ -521,7 +532,7 @@ const isOpen = b => !b.day || openOn(b) <= dkey();
 const XMAS_ON = d => { const md = d.slice(5); return md >= '12-01' || md <= '01-06'; };
 const XMAS_PUSH = d => { const md = d.slice(5); return md >= '12-01' && md <= '12-25'; };
 const ofLv = (b, a) => a === BO ? isBoba(b) : AGE(b) === a && !isBoba(b);
-const inLv = a => STORIES.map((b, i) => [b, i]).filter(([b]) => ofLv(b, a) && isOpen(b));
+const inLv = a => { const t = a === BO ? topSea() : 0; return STORIES.map((b, i) => [b, i]).filter(([b]) => ofLv(b, a) && isOpen(b) && !(t && isQuest(b) && seasonOf(b) > t)); };
 const soon = a => STORIES.filter(b => ofLv(b, a) && !isOpen(b)).length;
 /* 今日繪本：當天開放的新書優先；沒有新書的日子，每個級別挑一本，先挑還沒讀過的；連載照集數；同一天不會換 */
 const hash = t => { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -541,7 +552,7 @@ function todayIdx(a) {
     if (xs.length) { const [b, i] = xs[hash(day + ':x' + a) % xs.length]; const nt = td.d === day ? td : { d: day }; nt[K] = b.id; W('pb_today', nt); return i; }
   }
   const fresh = list.find(([b]) => openOn(b) === day); if (fresh) return fresh[1];
-  if (td.d === day && td[K] != null) { const j = STORIES.findIndex(b => b.id === td[K]); if (j >= 0 && ofLv(STORIES[j], a)) return j; }
+  if (td.d === day && td[K] != null) { const j = STORIES.findIndex(b => b.id === td[K]); if (j >= 0 && ofLv(STORIES[j], a) && !seaLocked(STORIES[j])) return j; }
   const bk = books(), last = S('pb_last', {})[K];
   let pool = list.filter(([b]) => !bk[b.id]);
   if (a === BO) { /* 粉圓：先照順序看大冒險的下一集，看完換生活小故事，全部看過再從讀最少次的開始 */
@@ -586,6 +597,27 @@ const serBooks = s => s.sea ? serBooks(s.of).filter(([b]) => seasonOf(b) === s.s
 /* 粉圓大冒險一季一個封面：quest1、quest2…，書還是同一個連載，讀完一季的最後一集會接下一季 */
 const SEAS = {};
 const seasons = () => { const q = SERIES.find(s => s.serial), l = serBooks(q); return [...new Set(l.map(([b]) => seasonOf(b)))].map(n => SEAS[n] = SEAS[n] || { ...q, k: q.k + n, of: q, sea: n, zh: `${q.zh} 第 ${n} 季`, pos: n === 2 || n === 3 ? 'xMidYMax' : q.pos, d: seasonName(l.find(([b]) => seasonOf(b) === n)[0]), is: () => false }); };
+/* ---------- 一季一季打開 ----------
+   粉圓大冒險不會一次全部出現：前一季每一集都讀過，下一季才打開。加新的一季不用改這裡，照 series 的季數排。
+   - 已經讀過後面幾季的孩子不會被鎖回去：讀過任何一集的那一季，和它前面的每一季，都是打開的
+   - 記在 pb_books 的 '_sea'：{ n: 0, best: 第幾季 }，打開過的季數；跟讀書紀錄一起存進帳號，每台裝置取最大的。
+     n 一定是 0，不算讀過的書，也不影響金幣 */
+const SEAK = '_sea', isQuest = b => /^bq\d*$/.test(b.series || '');
+const seaAll = n => STORIES.filter(b => isQuest(b) && seasonOf(b) === n); /* 還沒到開放日的集數也算，全部讀完才算看完 */
+function topSea(bk = books()) {
+  const l = seasons().map(s => s.sea), kept = +(bk[SEAK] || {}).best || 0; let k = 0;
+  l.forEach((n, i) => { if (n <= kept || seaAll(n).some(b => bk[b.id])) k = i; });
+  while (k < l.length - 1 && seaAll(l[k]).every(b => bk[b.id])) k++;
+  return l[k] || 0;
+}
+const seaLocked = b => isQuest(b) && seasonOf(b) > topSea();
+/* 下一個還沒打開的季，還差幾集；全部打開了就是 null */
+function seaNext(bk = books()) {
+  const top = topSea(bk), s = seasons().find(x => x.sea > top); if (!s) return null;
+  const all = seaAll(top), left = all.filter(b => !bk[b.id]).length;
+  return { s, top, all: all.length, left, nx: serBooks(seasons().find(x => x.sea === top)).find(([b]) => !bk[b.id]) };
+}
+const seaOpenTo = n => { const bk = books(); bk[SEAK] = { n: 0, best: Math.max(n, +(bk[SEAK] || {}).best || 0) }; W('pb_books', bk); };
 const serBy = k => seasons().find(s => s.k === k) || STORIES.map(serOf).find(x => x && x.k === k);
 const grouped = b => { const s = serOf(b); return s && serBooks(s).length > 1 ? s : null; };
 /* 這個孩子接下來要讀的範圍：連載是整套，其他是這一級的那幾本 */
@@ -595,7 +627,8 @@ function paintCoins() { $('#coinN').textContent = '金幣 ' + coins(); if (book)
 const ttl = b => b.pages[0].en[0].replace(/\[([^\]|]+)(\|[^\]]+)?\]/g, '$1');
 function serCard(s) {
   const bk = books(), all = serBooks(s), bo = lv === BO, mine = s.sea ? all : bo ? serMine(s, lvA) : all.filter(([b]) => AGE(b) === lv), u = s.sea ? '集' : '本', rd1 = l => l.filter(([b]) => bk[b.id]).length;
-  const tags = (s.k === 'xmas' && XMAS_ON(dkey()) ? '<span class="tag xm">現在是聖誕季</span>' : '') + (mine.some(([b]) => openOn(b) === dkey()) ? '<span class="tag new">今天有新書</span>' : '');
+  const fresh = s.sea && s.sea !== seasons()[0].sea && !rd1(all); /* 剛打開、還沒開始看的一季 */
+  const tags = (fresh ? '<span class="tag new">🎉 打開了</span>' : '') + (s.k === 'xmas' && XMAS_ON(dkey()) ? '<span class="tag xm">現在是聖誕季</span>' : '') + (mine.some(([b]) => openOn(b) === dkey()) ? '<span class="tag new">今天有新書</span>' : '');
   return `<article class="book sbook" style="--c:${s.c}"><div class="cv" data-ser="${esc(s.k)}" aria-hidden="true">${svgWrap(still(mine[0][0].pages[0].art())).replace('<svg ', '<svg preserveAspectRatio="' + (s.pos || 'xMidYMid') + ' slice" ')}<span class="rib">${s.ic} ${s.sea ? `第 ${s.sea} 季` : `${bo ? '小故事' : '系列'}・${all.length} 本`}</span></div>
     <div class="bd"><h3>${s.sea ? `Season ${s.sea}<span>第 ${s.sea} 季${s.d ? '・' + esc(s.d) : ''}</span>` : `${esc(s.en || s.zh)}${s.en ? `<span>${esc(s.zh)}</span>` : ''}`}</h3>
     ${tags ? `<div class="tags">${tags}</div>` : ''}
@@ -603,8 +636,33 @@ function serCard(s) {
     <p class="cnt">${bo ? `讀過 ${rd1(all)} / ${all.length} ${u}` : `共 ${all.length} 本・讀過 ${rd1(all)} 本`}${mine.length < all.length ? `<small>${bo ? lvA : lv} 歲有 ${mine.length} 本，讀過 ${rd1(mine)} 本</small>` : ''}</p>
     <button class="go" type="button" data-ser="${esc(s.k)}">${s.sea ? `看第 ${s.sea} 季` : bo ? '看小故事' : '打開整個系列'}</button></div></article>`;
 }
+/* 下一季的封面：上鎖，告訴孩子還差幾集，按鈕直接接著讀 */
+function lockCard(x) {
+  const { s, top, all, left, nx } = x, b0 = serBooks(s)[0][0];
+  return `<article class="book sbook lkc" style="--c:${s.c}"><div class="cv" data-lock aria-hidden="true">${svgWrap(still(b0.pages[0].art())).replace('<svg ', '<svg preserveAspectRatio="' + (s.pos || 'xMidYMid') + ' slice" ')}<span class="lk"><svg viewBox="0 0 40 40"><path d="M12 19v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="7" y="18" width="26" height="18" rx="5" fill="#ffd23f"/><circle cx="20" cy="26" r="3" fill="#272241"/><path d="M20 27v4" stroke="#272241" stroke-width="3" stroke-linecap="round"/></svg></span><span class="rib">${s.ic} 第 ${s.sea} 季</span></div>
+    <div class="bd"><h3>Season ${s.sea}<span>第 ${s.sea} 季${s.d ? '・' + esc(s.d) : ''}</span></h3>
+    <p class="lkn">${left <= 3 ? '只差' : '再看'}<b>${left}</b>集就打開</p>
+    <div class="lkb" aria-hidden="true"><i style="width:${Math.round((all - left) / all * 100)}%"></i></div>
+    <p class="lks">第 ${top} 季看了 ${all - left} / ${all} 集</p>
+    ${nx ? `<button class="go" type="button" data-open="${nx[1]}">看第 ${top} 季第 ${nx[0].ep} 集</button>` : ''}</div></article>`;
+}
+document.addEventListener('click', e => { const t = e.target.closest('[data-lock]'); if (!t) return; sfx('no'); const k = t.querySelector('.lk'); k.classList.remove('nudge'); void k.offsetWidth; k.classList.add('nudge'); });
+/* 給家長：現在打開到第幾季；大人可以先打開下一季（按兩次才算） */
+let paAsk = false;
+function paSea() {
+  const l = seasons(), top = topSea(), x = seaNext(), cur = l.find(s => s.sea === top); if (!cur) return;
+  $('#paSea').innerHTML = `<h3>粉圓一季一季打開</h3><ul><li>粉圓大冒險一季全部看完，下一季才會打開。每一集讀到最後、答完小問題，就算看過。</li><li>已經打開或看過的，不會再鎖起來。每個孩子分開算，登入後換裝置也一樣。</li><li>現在打開到<b>第 ${top} 季${cur.d ? '・' + esc(cur.d) : ''}</b>${x ? `，再看 ${x.left} 集會打開第 ${x.s.sea} 季。` : '，全部都打開了。'}</li></ul>`
+    + (!x ? '' : paAsk ? `<p style="margin:6px 0;font-weight:700">要現在打開第 ${x.s.sea} 季嗎？打開後就不會再鎖回去。</p><button type="button" class="pabtn" data-pasea="yes">打開第 ${x.s.sea} 季</button><button type="button" class="pabtn alt" data-pasea="no">先不要</button>`
+      : `<button type="button" class="pabtn" data-pasea="ask">👪 我是大人，先打開第 ${x.s.sea} 季</button>`);
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-pasea]'); if (!t) return; const a = t.dataset.pasea; sfx('pop');
+  if (a === 'yes') { const x = seaNext(); if (x) seaOpenTo(x.s.sea); }
+  paAsk = a === 'ask'; if (a === 'yes') shelf(); else paSea();
+  const f = $('#paSea').querySelector('.pabtn'); if (f) f.focus({ preventScroll: true });
+});
 function serView() {
-  const s = ser, bk = books(), all = serBooks(s), A = lv === BO ? lvA : lv, mine = serMine(s, A), nxS = s.sea && seasons().find(x => x.sea > s.sea), nx = mine.find(([b]) => !bk[b.id]), got = all.filter(([b]) => bk[b.id]).length;
+  const s = ser, bk = books(), all = serBooks(s), A = lv === BO ? lvA : lv, mine = serMine(s, A), nxS = s.sea && seasons().find(x => x.sea > s.sea && x.sea <= topSea()), lkx = s.sea && seaNext(), nx = mine.find(([b]) => !bk[b.id]), got = all.filter(([b]) => bk[b.id]).length;
   const groups = [];
   const put = (key, name, x) => { let g = groups.find(y => y.key === key); if (!g) groups.push(g = { key, name, l: [] }); g.l.push(x); };
   all.forEach(x => { if (s.serial) { const n = seasonOf(x[0]), t = seasonName(x[0]); put(n, `第 ${n} 季${t ? '・' + t : ''}`, x); } else { const L1 = LV.find(y => y.a === AGE(x[0])); put(L1.a, `${L1.hero} ${L1.a} 歲・${L1.name}`, x); } });
@@ -617,6 +675,7 @@ function serView() {
   $('#ser').innerHTML = `<div class="sbar"><button type="button" class="sback" id="serBack">← 回書架</button><b>${s.ic} ${esc(s.zh)}</b></div>
     <div class="shead" style="--c:${s.c}"><div class="cv" aria-hidden="true">${svgWrap(still((nx || mine[0])[0].pages[0].art()))}</div><div><h2>${s.en ? `<i lang="en">${esc(s.en)}</i>` : ''}${esc(s.zh)}</h2>${s.d ? `<p>${esc(s.d)}</p>` : ''}
       <p style="font-weight:900">共 ${all.length} ${s.sea ? '集' : '本'}・讀過 ${got} ${s.sea ? '集' : '本'}</p>
+      ${lkx && lkx.top === s.sea ? `<p>再看 <b>${lkx.left}</b> 集，第 ${lkx.s.sea} 季就會打開。</p>` : ''}
       ${nx ? `<button class="go" type="button" data-open="${nx[1]}">${started ? '接著讀' : '從這本開始'}：${s.serial ? `第 ${nxG.key} 季第 ${nx[0].ep} 集 ` : ''}${esc(nx[0].zhT)}</button>` : `<p class="okday">${mine.length < all.length ? '這一級的' : ''}全部讀完了，好厲害！想再讀哪一本都可以。</p>${nxS ? `<button class="go" type="button" data-ser="${esc(nxS.k)}">接著看：第 ${nxS.sea} 季 ${esc(nxS.d)}</button>` : ''}`}</div></div>
     ${groups.map(g => (s.sea ? '' : `<h3 class="xh">${esc(g.name)} <small>${g.l.length} 本・讀過 ${g.l.filter(([b]) => bk[b.id]).length} 本</small></h3>`) + `<div class="eps" style="margin-top:14px">${g.l.map(ep).join('')}</div>`).join('')}
     <p style="text-align:center"><button type="button" class="sback" id="serBack2">← 回書架</button></p>`;
@@ -626,20 +685,27 @@ function serView() {
 const hist = (f, st, u) => { try { history[f](st, '', u); } catch (e) {} };
 const here = () => location.pathname + location.search;
 function showSer(k) {
-  const s = serBy(k); if (!s || !serBooks(s).length) return false;
+  let s = serBy(k); if (!s || !serBooks(s).length) return false;
+  if (s.serial && !s.sea) { const x = STORIES[todayIdx(BO)], n = x && isQuest(x) ? seasonOf(x) : topSea(); s = seasons().find(y => y.sea === n); } /* 舊網址 #series-quest：到正在看的那一季 */
+  if (s.sea > topSea()) { lv = BO; return false; } /* 還沒打開的季：留在粉圓的書架 */
   if (lv !== BO && isBoba(serBooks(s)[0][0])) lv = BO; /* 從網址或上一頁直接進粉圓的系列，回書架時就在粉圓那一格 */
   if (!ser) shelfY = window.scrollY; ser = s; shelf(); window.scrollTo(0, 0); return true;
 }
-function openSer(k) { const was = ser; let st = null; try { st = history.state; } catch (e) {} if (!showSer(k)) return; hist(was ? 'replaceState' : 'pushState', was && st && st.root ? { ser: k, root: 1 } : { ser: k }, here() + '#series-' + encodeURIComponent(k)); sfx('pop'); $('#serBack').focus({ preventScroll: true }); }
+function openSer(k) { const was = ser; let st = null; try { st = history.state; } catch (e) {} if (!showSer(k)) { shelf(); return; } hist(was ? 'replaceState' : 'pushState', was && st && st.root ? { ser: k, root: 1 } : { ser: k }, here() + '#series-' + encodeURIComponent(k)); sfx('pop'); $('#serBack').focus({ preventScroll: true }); }
 function leaveSer() { const k = ser && ser.k; ser = null; shelf(); window.scrollTo(0, shelfY); const g = [...document.querySelectorAll('.go[data-ser]')].find(x => x.dataset.ser === k); if (g) g.focus({ preventScroll: true }); }
 function closeSer() { sfx('pop'); let st = null; try { st = history.state; } catch (e) {} leaveSer(); if (st && st.ser && !st.root) { try { history.back(); } catch (e) {} } else hist('replaceState', null, here()); }
 window.addEventListener('popstate', e => {
   const k = e.state && e.state.ser;
   if (book && ser && !k) { const s = ser.k; closeBook(); hist('pushState', { ser: s }, here() + '#series-' + encodeURIComponent(s)); return; } /* 正在看書時按上一頁：先關書，留在系列 */
-  if (k) { if (!ser || ser.k !== k) showSer(k); } else if (ser) leaveSer();
+  if (k) { if ((!ser || ser.k !== k) && !showSer(k)) { if (ser) leaveSer(); else shelf(); } } else if (ser) leaveSer();
 });
 document.addEventListener('click', e => { const t = e.target.closest('[data-ser]'); if (t) openSer(t.dataset.ser); });
+let bkSeen = null; const bkRaw = () => { try { return localStorage.getItem('pb_books'); } catch (e) { return null; } };
+/* 別台裝置的紀錄同步進來時，書架跟著更新（正在看書就等關書再更新） */
+const bkWatch = () => { if (!book && bkRaw() !== bkSeen) shelf(); };
+setInterval(bkWatch, 1500); window.addEventListener('storage', bkWatch); window.addEventListener('cloud-updated', bkWatch);
 function shelf() {
+  bkSeen = bkRaw(); paSea();
   $('#home').hidden = $('#paH').hidden = $('#pa').hidden = $('header.hero').hidden = !!ser; $('#ser').hidden = !ser;
   $('#rClose').textContent = ser ? '回系列' : '回書架';
   if (ser) { $('#today').innerHTML = $('#shelf').innerHTML = ''; serView(); paintCoins(); return; }
@@ -647,8 +713,8 @@ function shelf() {
   const bk = books(), list = inLv(lv), bo = lv === BO, L0 = LV.find(x => x.a === lv), seenK = 'pb_boba_seen' + todayKey('');
   if (bo && !S(seenK, 0)) W(seenK, 1);
   $('#lvtabs').innerHTML = LV.map(x => `<button type="button" role="tab" data-lv="${x.a}" aria-selected="${x.a === lv}" aria-label="${x.a} 歲・${x.name}"><span class="fc" aria-hidden="true">${x.hero}</span> <span>${x.a} 歲<span class="nm">・${x.name}</span></span><small>${x.sub}・${inLv(x.a).length} 本</small></button>`).join('')
-    + `<button type="button" role="tab" class="bo" data-lv="${BO}" aria-selected="${bo}" aria-label="粉圓的故事"><span class="fc">${BOFACE}</span> <span>粉圓<span class="nm">的故事</span></span><small>大冒險 ${seasons().length} 季・${inLv(BO).length} 本</small></button>`;
-  $('#lvnow').innerHTML = bo ? `<b>粉圓的故事</b>　大冒險 ${seasons().length} 季和生活小故事` : `<b>${lv} 歲・${L0.name}</b>　${L0.sub}`;
+    + `<button type="button" role="tab" class="bo" data-lv="${BO}" aria-selected="${bo}" aria-label="粉圓的故事"><span class="fc">${BOFACE}</span> <span>粉圓<span class="nm">的故事</span></span><small>大冒險第 ${topSea()} 季・${inLv(BO).length} 本</small></button>`;
+  $('#lvnow').innerHTML = bo ? `<b>粉圓的故事</b>　大冒險打開到第 ${topSea()} 季，還有生活小故事` : `<b>${lv} 歲・${L0.name}</b>　${L0.sub}`;
   const ti = todayIdx(lv), tb = STORIES[ti], tr = tb && bk[tb.id], doneToday = S('pb_days', []).includes(dkey()), st = streak();
   const now = new Date(), wk = '日一二三四五六'[now.getDay()];
   $('#today').style.setProperty('--c', tb ? tb.c : '#ef5a3c');
@@ -675,8 +741,8 @@ function shelf() {
   /* 以前在年齡書架看過書的孩子，還沒打開過粉圓那一格時，告訴他粉圓搬到哪裡 */
   const moved = !bo && !S(seenK, 0) && (LV0 != null || Object.keys(bk).length) ? `<div class="moved">${BOFACE}<span>粉圓搬家了！粉圓的故事都在「粉圓」那一格。</span><button type="button" data-lv="${BO}">去找粉圓</button></div>` : '';
   if (bo) {
-    const sea = seasons(), oth = sers.filter(s => !s.serial), n = sea.reduce((t, s) => t + serBooks(s).length, 0);
-    $('#shelf').innerHTML = `<h3 class="xh">🧭 粉圓大冒險 <small>${sea.length} 季・${n} 集</small></h3>${sea.map(serCard).join('')}`
+    const top = topSea(), sea = seasons().filter(s => s.sea <= top), lk = seaNext(), oth = sers.filter(s => !s.serial), n = sea.reduce((t, s) => t + serBooks(s).length, 0);
+    $('#shelf').innerHTML = `<h3 class="xh">🧭 粉圓大冒險 <small>打開了 ${sea.length} 季・${n} 集</small></h3>${sea.map(serCard).join('')}${lk ? lockCard(lk) : ''}`
       + (oth.length || rest.length ? `<h3 class="xh">🐹 生活小故事 <small>${list.length - n} 本，一本一個故事</small></h3>${oth.map(serCard).join('')}${rest.map(card).join('')}` : '');
   } else $('#shelf').innerHTML = moved + (sers.length ? `<h3 class="xh">📚 系列 <small>${sers.length} 個系列，點進去看整套</small></h3>${sers.map(serCard).join('')}${rest.length ? `<h3 class="xh">📖 單本故事 <small>${rest.length} 本</small></h3>${rest.map(card).join('')}` : ''}` : list.map(card).join(''));
   $('#heroArt').innerHTML = tb ? svgWrap(still(tb.pages[0].art())) : '';
@@ -740,6 +806,7 @@ function turnSoon(ms) {
 }
 function clearMarks() { [enB, zhB].forEach(b => b.querySelectorAll('.on').forEach(x => x.classList.remove('on'))); }
 function openBook(i, from) {
+  if (!STORIES[i] || seaLocked(STORIES[i])) return;
   unlock(); opener = from; bi = i; book = STORIES[i]; pi = 0; mode = 'read'; heardP = new Set();
   rd.hidden = false; document.body.style.overflow = 'hidden'; $('#rdT').textContent = book.pages[0].en[0].replace(/\[([^\]|]+)(\|[^\]]+)?\]/g, '$1');
   txtEl.querySelector('#nosp').hidden = !!synth || Object.keys(CLIPS).length > 0; items = []; paintSegs(); paintCoins(); $('header').inert = $('main').inert = true;
@@ -921,21 +988,31 @@ function showQ() {
   $('#stage').querySelector('.opt').focus({ preventScroll: true });
 }
 /* 下一本：系列裡的書接同系列（連載接下一集），單本的書接單本 */
-function nextIdx() { const s = grouped(book), l = (s ? serMine(s, AGE(book)) : inLv(AGE(book)).filter(([b]) => !grouped(b))).map(x => x[1]), k = l.indexOf(bi); return k >= 0 && k < l.length - 1 ? l[k + 1] : -1; }
+function nextIdx() {
+  const s = grouped(book), l = (s ? serMine(s, AGE(book)) : inLv(AGE(book)).filter(([b]) => !grouped(b))).map(x => x[1]), k = l.indexOf(bi), n = k >= 0 && k < l.length - 1 ? l[k + 1] : -1;
+  if (n < 0 || !seaLocked(STORIES[n])) return n;
+  const x = seaNext(); return x && x.nx ? x.nx[1] : -1; /* 下一季還沒打開：回到這一季最前面還沒看的那一集 */
+}
 function finish() {
   mode = 'end'; hush();
   const bk = books(), r = bk[book.id] || { n: 0, best: 0 }, first = r.n === 0;
   const gain = 50 + firstOK * 5;
-  r.n++; r.best = Math.max(r.best, firstOK); bk[book.id] = r; W('pb_books', bk); { const ds = S('pb_days', []); if (!ds.includes(dkey())) { ds.push(dkey()); W('pb_days', ds.slice(-400)); } } addCoins(AGE(book), gain); paintCoins();
+  const top0 = topSea(bk);
+  r.n++; r.best = Math.max(r.best, firstOK); bk[book.id] = r;
+  const top1 = isQuest(book) ? topSea(bk) : top0, up = top1 > top0 && seasons().find(s => s.sea === top1), lkx = isQuest(book) && seaNext(bk);
+  if (up) bk[SEAK] = { n: 0, best: Math.max(top1, +(bk[SEAK] || {}).best || 0) }; /* 記下打開過的季 */
+  W('pb_books', bk); { const ds = S('pb_days', []); if (!ds.includes(dkey())) { ds.push(dkey()); W('pb_days', ds.slice(-400)); } } addCoins(AGE(book), gain); paintCoins();
+  const nxI = up ? serBooks(up)[0][1] : nextIdx();
   $('#dots').innerHTML = '';
   $('#stage').innerHTML = `<div class="end"><h3 style="font:900 30px 'Noto Sans TC';margin:6px 0">讀完了！</h3><div class="stars" aria-label="${firstOK} 顆星">${'★'.repeat(firstOK)}${'☆'.repeat(book.quiz.length - firstOK)}</div>
     <div class="gain"><span class="coin" aria-hidden="true"></span>+${gain} 金幣${first ? '' : '（重讀）'}</div>
+    ${up ? `<p class="seaup">🎉 第 ${up.sea} 季${up.d ? '「' + esc(up.d) + '」' : ''}打開了！</p>` : lkx && lkx.top === seasonOf(book) ? `<p class="sealeft">再看 ${lkx.left} 集，第 ${lkx.s.sea} 季就會打開。</p>` : ''}
     <p style="margin:0;font-weight:700">這本的單字，點一下再聽一次</p>
     <button class="again allw" type="button" id="eAll">🔊 全部單字念一遍<small>（聽完 +5 金幣）</small></button>
     <p class="allh" id="eAllH" aria-live="polite"></p>
     <div class="gain" id="eAllG" hidden><span class="coin" aria-hidden="true"></span>+5 金幣（聽完全部單字）</div>
     <div class="wl">${book.words.map(k => `<button type="button" data-w="${esc(k)}"><b>${esc(capW(k))}</b><span>${esc(WD[k][0])}　${esc(WD[k][1])}</span></button>`).join('')}</div>
-    <div class="endb"><button type="button" id="eAgain">再讀一次</button>${nextIdx() >= 0 ? '<button type="button" id="eNext">下一本</button>' : ''}<button type="button" class="alt" id="eShelf">${ser ? '回系列' : '回書架'}</button></div></div>`;
+    <div class="endb"><button type="button" id="eAgain">再讀一次</button>${nxI >= 0 ? `<button type="button" id="eNext">${up ? `看第 ${up.sea} 季` : '下一本'}</button>` : ''}<button type="button" class="alt" id="eShelf">${ser ? '回系列' : '回書架'}</button></div></div>`;
   const wl = $('#stage').querySelector('.wl');
   /* 還沒拿到 5 金幣以前，告訴孩子要做什麼；真的加了金幣才顯示「+5 金幣」 */
   let allGot = false, earning = false; const bk2 = book, hint = t => { if (!allGot) $('#eAllH').textContent = t; };
@@ -959,7 +1036,7 @@ function finish() {
     addCoins(AGE(book), 5); paintCoins(); $('#eAllH').hidden = true; $('#eAllG').hidden = false; $('#eAll').querySelector('small').textContent = '（這次已拿 5 金幣）'; sfx('ok');
   }); };
   $('#eAgain').onclick = () => { heardP = new Set(); pi = 0; mode = 'read'; playing = true; render(); readPage(0); };
-  if ($('#eNext')) $('#eNext').onclick = () => openBook(nextIdx(), opener);
+  if ($('#eNext')) $('#eNext').onclick = () => openBook(nxI, opener);
   $('#eShelf').onclick = closeBook;
   $('#eAgain').focus({ preventScroll: true });
   sfx('win'); { const tok = run; utter(firstOK === book.quiz.length ? 'Wonderful! You got them all!' : 'Good job! You finished the story!', 'en-US', { done: () => { if (tok === run) setTimeout(() => { if (tok === run) playAll(); }, 500); } }); }
