@@ -51,6 +51,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 .lvtabs .fc{display:inline-block;vertical-align:middle;width:26px;height:26px;line-height:26px;text-align:center}.lvtabs .fc+span{vertical-align:middle}.lvtabs .fc svg{display:block;width:100%;height:100%}
 .lvtabs button.bo{border-color:light-dark(#f2b3c6,#8a4a60)}.lvtabs button.bo[aria-selected=true]{background:#c2577a;color:#fff;border-color:#c2577a}
 .lvnow{display:none}
+.lvtabs{scroll-margin-top:92px} /* 捲到選單時，右上角固定的帳號按鈕不會蓋住粉圓那一格 */
 @media(max-width:1000px){
 .lvtabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:8px}
 .lvtabs button{display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:18px;padding:8px 2px;font-size:15.5px;text-align:center;white-space:nowrap}
