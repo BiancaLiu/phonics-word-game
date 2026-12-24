@@ -99,6 +99,8 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 /* reader */
 .rd{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
 .rd[hidden]{display:none}
+/* 設定列藏起來時，其他排不能往上遞補，不然文字一長，下面的按鈕會被擠出螢幕 */
+.rd>.rbar{grid-row:1}.rd>.ropts{grid-row:2}.rd>.stage{grid-row:3}.rd>.rfoot{grid-row:4}
 .rbar{display:flex;align-items:center;gap:8px;padding:8px max(2vw,10px);border-bottom:2px solid var(--line)}
 .rbar b{flex:1;font:700 18px "Andika","Fredoka";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rb2{display:contents}
@@ -144,6 +146,13 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 .rnav .nb{width:58px;height:58px;border-radius:50%;background:light-dark(#f3ecdd,#312d46);font:700 28px/1 "Fredoka"}
 .rnav .nb:disabled{opacity:.35;cursor:default}
 .rnav .play{min-width:150px;height:58px;border-radius:999px;background:var(--y);color:#272241;font-weight:900;font-size:19px;box-shadow:0 4px 0 var(--y2);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.nx-label{display:none}
+.rnav .nb.rdy{width:auto;min-width:132px;padding:0 18px;border-radius:999px;background:var(--r);color:#fff;font:900 19px/1 "Noto Sans TC","Fredoka",sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.2);display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.zhbar{scroll-margin-bottom:12px}
+.rnav .nb.rdy .nx-label{display:inline}.rnav .nb.rdy .nx-ar{font:700 26px/1 "Fredoka"}
+.rnav .nb[hidden],.rnav .play[hidden]{display:none}
+@media(max-width:820px),(max-aspect-ratio:1/1){.stage{align-content:start}}
+@media(max-width:430px){.rnav{gap:9px}.rnav .play{min-width:112px;padding:0 12px}.rnav .nb.rdy{min-width:116px;padding:0 14px}}
 .rnav .nb.hint{animation:hint 1s ease-in-out infinite}
 @keyframes hint{50%{transform:scale(1.12)}}
 .dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--r);width:22px;border-radius:9px}
@@ -295,12 +304,12 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
     <div class="pic" id="pic"><div id="art"></div><div class="bub" id="bub" hidden></div><p class="tip">點圖裡的東西，聽聽英文怎麼說</p></div>
     <div class="txt" id="txt"><div class="en" id="en" lang="en-US"></div><div class="zh" id="zh" lang="zh-Hant"></div><div class="zhbar" id="zhbar" aria-hidden="true"><i></i></div><p class="nosp" id="nosp" hidden>這個瀏覽器不能朗讀，可以自己看圖讀字。</p></div>
   </div>
-  <div>
+  <div class="rfoot">
     <div class="dots" id="dots" aria-hidden="true"></div>
     <nav class="rnav" aria-label="翻頁">
       <button class="nb" id="prev" type="button" aria-label="上一頁">&lsaquo;</button>
       <button class="play" id="play" type="button"></button>
-      <button class="nb" id="next" type="button" aria-label="下一頁">&rsaquo;</button>
+      <button class="nb" id="next" type="button" aria-label="下一頁"><span class="nx-label">下一步</span><span class="nx-ar" aria-hidden="true">&rsaquo;</span></button>
     </nav>
   </div>
 </div>
@@ -312,6 +321,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 <script src="words_boba.js"></script>
 <script src="words_boba2.js"></script>
 <script src="words_boba3.js"></script>
+<script src="words_boba4.js"></script>
 <script src="stories-6.js"></script>
 <script src="stories-8.js"></script>
 <script src="stories-11.js"></script>
@@ -324,6 +334,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 <script src="boba-quest.js"></script>
 <script src="boba-quest2.js"></script>
 <script src="boba-quest3.js"></script>
+<script src="boba-quest4.js"></script>
 <script src="biz.js"></script>
 <script src="wisdom.js"></script>
 <script src="xmas-6.js"></script>
@@ -660,8 +671,16 @@ const readMs = () => { if (set.zh === 'hide' || set.zh === 'both') return 1300; 
 function paintWait() {
   const w = mode === 'read' && !zhReady(); rd.classList.toggle('wait', w && set.zh !== 'hide');
   $('#next').classList.toggle('lock', w); $('#next').setAttribute('aria-disabled', w);
+  paintNext();
 }
-function reveal() { if (heardP.has(pi)) return; heardP.add(pi); freeAt = Date.now() + 1000; paintWait(); if (set.zh !== 'both' && set.zh !== 'hide') try { zhB.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+/* 中文出現後，箭頭變成「下一步」大按鈕（最後一頁是「做題目」）；跟 freeAt 同時開放，看得到就按得動 */
+let nextT = 0;
+function paintNext() {
+  clearTimeout(nextT); const left = listenFirst() ? freeAt - Date.now() : 0, on = mode === 'read' && zhReady();
+  $('#next').classList.toggle('rdy', on && left <= 0);
+  if (on && left > 0) nextT = setTimeout(paintNext, left + 10);
+}
+function reveal() { if (heardP.has(pi)) return; heardP.add(pi); freeAt = Date.now() + 1000; paintWait(); if (set.zh !== 'both' && set.zh !== 'hide') try { const bar = $('#zhbar'); (bar && set.auto === 'on' && zhB.offsetHeight < $('#stage').clientHeight - 40 ? bar : zhB).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
 function barOff() { const b = $('#zhbar') || txtEl.querySelector('#zhbar'); b.classList.remove('on'); }
 function barRun(all, left) { const b = $('#zhbar'); if (!b) return; b.classList.toggle('on', all > 1500); const i = b.firstElementChild; i.style.transition = 'none'; i.style.width = (1 - left / all) * 100 + '%'; void i.offsetWidth; i.style.transition = `width ${left}ms linear`; i.style.width = '100%'; }
 /* 還沒念完就按下一頁：不翻頁，提醒先聽；停住的話就接著念 */
@@ -701,6 +720,7 @@ function render() {
   $('#dots').innerHTML = book.pages.map((_, i) => `<i class="${i === pi ? 'on' : ''}"></i>`).join('') + '<i></i>';
   $('#prev').disabled = pi === 0; $('#next').disabled = false; $('#next').classList.remove('hint');
   $('#next').setAttribute('aria-label', pi === book.pages.length - 1 ? '小問題' : '下一頁');
+  $('#next .nx-label').textContent = pi === book.pages.length - 1 ? '做題目' : '下一步';
   $('#prev').hidden = $('#next').hidden = $('#play').hidden = false;
   barOff(); paintWait(); paintPlay();
 }
