@@ -101,6 +101,12 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 .rd[hidden]{display:none}
 .rbar{display:flex;align-items:center;gap:8px;padding:8px max(2vw,10px);border-bottom:2px solid var(--line)}
 .rbar b{flex:1;font:700 18px "Andika","Fredoka";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb2{display:contents}
+/* 右上角固定的帳號按鈕（kids-games/cloud）：--acct 是它佔的寬度，窄螢幕把金幣、速度、設定放到第二排 */
+.rbar.acct{padding-right:calc(var(--acct) + max(2vw,10px))}
+.rbar.acct.two{flex-wrap:wrap;row-gap:12px;padding-right:max(2vw,10px)}
+.rbar.acct.two #rdT{margin-right:var(--acct);min-width:0;flex:1 1 0}
+.rbar.acct.two .rb2{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1 0 100%}
 .pill{background:light-dark(#f3ecdd,#312d46);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
 .ropts{padding:8px max(2vw,10px);display:grid;gap:8px;border-bottom:2px solid var(--line);background:var(--card)}
 .ropts[hidden]{display:none}
@@ -273,9 +279,9 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
   <div class="rbar">
     <button class="pill" id="rClose" type="button">回書架</button>
     <b id="rdT"></b>
-    <span class="coins" style="padding:2px 10px 2px 4px;font-size:15px"><span class="coin" aria-hidden="true"></span><b id="coinR">0</b></span>
+    <span class="rb2"><span class="coins" style="padding:2px 10px 2px 4px;font-size:15px"><span class="coin" aria-hidden="true"></span><b id="coinR">0</b></span>
     <button class="pill" id="rSpd" type="button">速度：一般</button>
-    <button class="pill" id="rSet" type="button" aria-expanded="false" aria-controls="rOpts">設定</button>
+    <button class="pill" id="rSet" type="button" aria-expanded="false" aria-controls="rOpts">設定</button></span>
   </div>
   <div class="ropts" id="rOpts" hidden>
     <div class="row"><span>朗讀速度</span><div class="seg" data-k="rate"><button type="button" data-v="vslow">很慢</button><button type="button" data-v="slow">慢</button><button type="button" data-v="normal">一般</button><button type="button" data-v="fast">快</button></div></div>
@@ -483,23 +489,31 @@ const XMAS_ON = d => { const md = d.slice(5); return md >= '12-01' || md <= '01-
 const XMAS_PUSH = d => { const md = d.slice(5); return md >= '12-01' && md <= '12-25'; };
 const inLv = a => STORIES.map((b, i) => [b, i]).filter(([b]) => AGE(b) === a && isOpen(b));
 const soon = a => STORIES.filter(b => AGE(b) === a && !isOpen(b)).length;
-/* 今日繪本：當天開放的新書優先；沒有新書的日子，每個級別挑一本，先挑還沒讀過的；同一天不會換 */
+/* 今日繪本：當天開放的新書優先；沒有新書的日子，每個級別挑一本，先挑還沒讀過的；連載照集數；同一天不會換 */
 const hash = t => { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+/* 連載（粉圓大冒險）抽到哪一集都改成這個孩子還沒讀過的最前面那一集，不會跳集；全部讀過就從讀最少次的最前面開始 */
+function inOrder(x) {
+  const s = grouped(x[0]); if (!s || !s.serial) return x;
+  const bk = books(), l = serBooks(s), n = b => (bk[b.id] || { n: 0 }).n, m = Math.min(...l.map(([b]) => n(b)));
+  return l.find(([b]) => !bk[b.id]) || l.find(([b]) => n(b) === m) || x;
+}
+/* 今天挑的書分孩子記（同一台換人玩時，每個孩子看到自己的下一集）；沒登入就整台共用 */
+const todayKey = a => { const k = S('cloud_kid', null); return k ? a + '@' + k : a; };
 function todayIdx(a) {
-  const day = dkey(), td = S('pb_today', {}), list = inLv(a); if (!list.length) return -1;
+  const day = dkey(), td = S('pb_today', {}), K = todayKey(a), list = inLv(a); if (!list.length) return -1;
   if (XMAS_PUSH(day)) {
-    if (td.d === day && td[a] != null) { const j = STORIES.findIndex(b => b.id === td[a]); if (j >= 0 && STORIES[j].xmas) return j; }
+    if (td.d === day && td[K] != null) { const j = STORIES.findIndex(b => b.id === td[K]); if (j >= 0 && STORIES[j].xmas) return j; }
     const bk0 = books(), xs = list.filter(([b]) => b.xmas && !bk0[b.id]);
-    if (xs.length) { const [b, i] = xs[hash(day + ':x' + a) % xs.length]; const nt = td.d === day ? td : { d: day }; nt[a] = b.id; W('pb_today', nt); return i; }
+    if (xs.length) { const [b, i] = xs[hash(day + ':x' + a) % xs.length]; const nt = td.d === day ? td : { d: day }; nt[K] = b.id; W('pb_today', nt); return i; }
   }
   const fresh = list.find(([b]) => openOn(b) === day); if (fresh) return fresh[1];
-  if (td.d === day && td[a] != null) { const j = STORIES.findIndex(b => b.id === td[a]); if (j >= 0) return j; }
-  const bk = books(), last = S('pb_last', {})[a];
+  if (td.d === day && td[K] != null) { const j = STORIES.findIndex(b => b.id === td[K]); if (j >= 0) return j; }
+  const bk = books(), last = S('pb_last', {})[K];
   let pool = list.filter(([b]) => !bk[b.id]);
   if (!pool.length) { const m = Math.min(...list.map(([b]) => bk[b.id].n)); pool = list.filter(([b]) => bk[b.id].n === m); }
   if (pool.length > 1) pool = pool.filter(([b]) => b.id !== last);
-  const [b, i] = pool[hash(day + ':' + a) % pool.length];
-  const nt = td.d === day ? td : { d: day }; nt[a] = b.id; W('pb_today', nt); W('pb_last', Object.assign(S('pb_last', {}), { [a]: b.id }));
+  const [b, i] = inOrder(pool[hash(day + ':' + a) % pool.length]);
+  const nt = td.d === day ? td : { d: day }; nt[K] = b.id; W('pb_today', nt); W('pb_last', Object.assign(S('pb_last', {}), { [K]: b.id }));
   return i;
 }
 function streak() {
@@ -891,6 +905,22 @@ $('#rSpd').onclick = () => { const ks = Object.keys(SPD), i = ks.indexOf(set.rat
   if (audStop) { aud.defaultPlaybackRate = aud.playbackRate = spd(); } else if (book && mode === 'read' && playing && !dueAt) readPage(curG); };
 paintSegs(); { let k = ''; try { k = decodeURIComponent((location.hash.match(/^#series-(.+)$/) || [])[1] || ''); } catch (e) {} if (k && showSer(k)) { let st = null; try { st = history.state; } catch (e) {} if (!st || !st.ser) hist('replaceState', { ser: k, root: 1 }, location.href); } else shelf(); } fillVoices();
 }
+</script>
+<script>
+/* 看書時量右上角帳號按鈕的大小，空出位置；按鈕的字會變（登入、換孩子、金幣），所以一直看著 */
+(() => {
+  const rd = document.getElementById('rd'), bar = rd.querySelector('.rbar'); let seen = null, ro = null;
+  const btn = () => { const h = document.getElementById('kg-cloud'), r = h && h.shadowRoot; return r ? [...r.querySelectorAll('.pill')].find(x => getComputedStyle(x).position === 'fixed') || null : null; };
+  const fit = () => {
+    if (rd.hidden) return;
+    const b = btn(), w = b && getComputedStyle(b).display !== 'none' ? Math.ceil(b.getBoundingClientRect().width) : 0;
+    if (b !== seen) { if (ro) ro.disconnect(); seen = b; if (b && window.ResizeObserver) { ro = new ResizeObserver(fit); ro.observe(b); } }
+    bar.classList.toggle('acct', w > 0); bar.classList.toggle('two', w > 0 && innerWidth < 760 + Math.max(0, w - 130));
+    bar.style.setProperty('--acct', w + 8 + 'px');
+  };
+  new MutationObserver(fit).observe(rd, { attributes: true, attributeFilter: ['hidden'] });
+  addEventListener('resize', fit); addEventListener('cloud-updated', () => setTimeout(fit, 60)); setInterval(fit, 1500); fit();
+})();
 </script>
 <script>window.addEventListener("cloud-updated",()=>{try{paintCoins()}catch(e){}});</script>
 </body>
