@@ -75,6 +75,7 @@ Our World 的例句和中文是自行編寫的練習句，不是課本原文。
 - 同一個系列在書架上只放一個封面，點進去看整套。加新書時照 `books/index.html` 裡「系列」那段註解寫 `xmas`／`boba`／`series`＋`ep`（粉圓大冒險四季是 `bq`、`bq2`、`bq3`、`bq4`），就會自己收進系列；全新的系列再加 `seriesZh`。
 - 粉圓大冒險第三季《環遊世界》20 集（11 歲）在 `books/boba-quest3.js`，單字在 `books/words_boba3.js`。
 - 粉圓大冒險第四季《台灣遊》20 集（11 歲）在 `books/boba-quest4.js`，單字在 `books/words_boba4.js`，走完 22 個縣市。
+- 錄音念法：人名（Hsu、Mochi…）、Ms.、read／live／use 等同字不同音，要照 `picture-books/audio-fix/` 的對照表給音標，不能直接丟給語音程式；重錄一定用新檔名，裝置才會換掉舊的。
 - 閱讀順序：先念英文，念完才出現中文，留時間看完再自動翻頁；中文翻譯和翻頁方式可以在設定裡改。
 - 英文朗讀用開源語音 [Kokoro-82M](https://github.com/hexgrad/kokoro)（Apache-2.0）事先錄製，放在 `books/audio/`。
 
