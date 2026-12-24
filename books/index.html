@@ -124,6 +124,16 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 .tw{color:var(--r);font-weight:700;border-bottom:3px dotted currentColor;cursor:pointer}
 .tw .w.on{color:#b3261e}
 .rd.zh-hide .zh{display:none}
+/* 先聽英文：念完之前中文先藏起來（位置留著，畫面不會跳） */
+.zh{position:relative}
+.zhw{display:none;position:absolute;inset:0 0 auto 0;font-weight:700;color:var(--soft)}
+.rd.wait .zhw{display:block}.rd.wait .zhw.nudge{color:var(--r);animation:shk .5s}
+.zh .s{transition:opacity .6s}.rd.wait .zh .s{visibility:hidden;opacity:0;transition:none}
+.zhbar{height:7px;border-radius:9px;background:var(--line);overflow:hidden;visibility:hidden}.zhbar i{display:block;height:100%;width:0;background:var(--y);border-radius:9px}
+.zhbar.on{visibility:visible}
+.rd.zh-hide .zhbar{display:none}
+.rnav .nb.lock{opacity:.35}.rnav .nb.nudge{animation:shk .4s}
+.quiz.wait .qz,.quiz.wait .oz{visibility:hidden}
 .rnav{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));border-top:2px solid var(--line)}
 .rnav .nb{width:58px;height:58px;border-radius:50%;background:light-dark(#f3ecdd,#312d46);font:700 28px/1 "Fredoka"}
 .rnav .nb:disabled{opacity:.35;cursor:default}
@@ -206,8 +216,8 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 
   <div class="setbox" id="setbox">
     <div class="row"><span>朗讀速度</span><div class="seg" data-k="rate"><button type="button" data-v="vslow">很慢</button><button type="button" data-v="slow">慢</button><button type="button" data-v="normal">一般</button><button type="button" data-v="fast">快</button></div></div>
-    <div class="row"><span>中文翻譯</span><div class="seg" data-k="zh"><button type="button" data-v="show">顯示</button><button type="button" data-v="read">顯示也念出來</button><button type="button" data-v="hide">只看英文</button></div></div>
-    <div class="row"><span>翻頁</span><div class="seg" data-k="auto"><button type="button" data-v="on">念完自動翻</button><button type="button" data-v="off">自己翻</button></div></div>
+    <div class="row"><span>中文翻譯</span><div class="seg" data-k="zh"><button type="button" data-v="show">念完英文再出現</button><button type="button" data-v="read">再念中文</button><button type="button" data-v="both">一直顯示</button><button type="button" data-v="hide">只看英文</button></div></div>
+    <div class="row"><span>翻頁</span><div class="seg" data-k="auto"><button type="button" data-v="on">看完自動翻</button><button type="button" data-v="off">自己翻</button></div></div>
     <div class="row vrow" hidden><span>英文聲音</span><select class="vsel" aria-label="英文聲音（美式）"></select><button type="button" class="vtry pill">試聽</button></div>
   </div>
 
@@ -269,13 +279,13 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
   </div>
   <div class="ropts" id="rOpts" hidden>
     <div class="row"><span>朗讀速度</span><div class="seg" data-k="rate"><button type="button" data-v="vslow">很慢</button><button type="button" data-v="slow">慢</button><button type="button" data-v="normal">一般</button><button type="button" data-v="fast">快</button></div></div>
-    <div class="row"><span>中文翻譯</span><div class="seg" data-k="zh"><button type="button" data-v="show">顯示</button><button type="button" data-v="read">顯示也念出來</button><button type="button" data-v="hide">只看英文</button></div></div>
-    <div class="row"><span>翻頁</span><div class="seg" data-k="auto"><button type="button" data-v="on">念完自動翻</button><button type="button" data-v="off">自己翻</button></div></div>
+    <div class="row"><span>中文翻譯</span><div class="seg" data-k="zh"><button type="button" data-v="show">念完英文再出現</button><button type="button" data-v="read">再念中文</button><button type="button" data-v="both">一直顯示</button><button type="button" data-v="hide">只看英文</button></div></div>
+    <div class="row"><span>翻頁</span><div class="seg" data-k="auto"><button type="button" data-v="on">看完自動翻</button><button type="button" data-v="off">自己翻</button></div></div>
     <div class="row vrow" hidden><span>英文聲音</span><select class="vsel" aria-label="英文聲音（美式）"></select><button type="button" class="vtry pill">試聽</button></div>
   </div>
   <div class="stage" id="stage">
     <div class="pic" id="pic"><div id="art"></div><div class="bub" id="bub" hidden></div><p class="tip">點圖裡的東西，聽聽英文怎麼說</p></div>
-    <div class="txt" id="txt"><div class="en" id="en" lang="en-US"></div><div class="zh" id="zh" lang="zh-Hant"></div><p class="nosp" id="nosp" hidden>這個瀏覽器不能朗讀，可以自己看圖讀字。</p></div>
+    <div class="txt" id="txt"><div class="en" id="en" lang="en-US"></div><div class="zh" id="zh" lang="zh-Hant"></div><div class="zhbar" id="zhbar" aria-hidden="true"><i></i></div><p class="nosp" id="nosp" hidden>這個瀏覽器不能朗讀，可以自己看圖讀字。</p></div>
   </div>
   <div>
     <div class="dots" id="dots" aria-hidden="true"></div>
@@ -293,6 +303,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 <script src="words.js"></script>
 <script src="words_boba.js"></script>
 <script src="words_boba2.js"></script>
+<script src="words_boba3.js"></script>
 <script src="stories-6.js"></script>
 <script src="stories-8.js"></script>
 <script src="stories-11.js"></script>
@@ -304,6 +315,7 @@ h2{font:900 clamp(24px,3.4vw,34px)/1.15 "Noto Sans TC";margin:34px 0 6px}
 <script src="ham.js"></script>
 <script src="boba-quest.js"></script>
 <script src="boba-quest2.js"></script>
+<script src="boba-quest3.js"></script>
 <script src="biz.js"></script>
 <script src="wisdom.js"></script>
 <script src="xmas-6.js"></script>
@@ -614,34 +626,67 @@ document.addEventListener('click', e => {
   const b = e.target.closest('.seg button'); if (!b) return;
   const k = b.closest('.seg').dataset.k; set[k] = b.dataset.v; W('pb_' + k, set[k]); paintSegs(); sfx('pop');
   if (k === 'rate') { paintSpd(); if (audStop) { aud.defaultPlaybackRate = aud.playbackRate = spd(); return; } }
-  if (book && mode === 'read' && playing && (k === 'rate' || k === 'zh')) readPage(0);
+  if (book && mode === 'read') { paintWait(); if (playing && (k === 'rate' || k === 'zh') && !dueAt) readPage(curG); }
 });
 
 /* ---------- reader ---------- */
 const rd = $('#rd'), art = $('#art'), enB = $('#en'), zhB = $('#zh'), bub = $('#bub'), pop = $('#pop');
 let book = null, bi = 0, pi = 0, mode = 'read', playing = false, turnT = 0, opener = null, items = [], qi = 0, tries = 0, firstOK = 0;
+/* 先聽英文，再看中文：
+   heardP 記這次讀到現在已經念完英文的頁；還沒念完的頁中文先不出現，也先不能翻到下一頁。
+   中文出現後照字數留時間看，黃色的條走完就自動翻頁；看得快的孩子可以自己按下一頁。
+   設定選「一直顯示」就跟以前一樣，中文一開始就在，隨時可以翻頁。 */
+let heardP = new Set(), curG = 0, cont = false, leftMs = 0, dueAt = 0, freeAt = 0;
+const READ_CPS = { 6: 2.5, 8: 3.5, 11: 5, 12: 6 }; // 每秒大約看幾個中文字
+const listenFirst = () => set.zh !== 'both';
+const zhReady = () => !listenFirst() || heardP.has(pi);
+const readMs = () => { if (set.zh === 'hide' || set.zh === 'both') return 1300; if (set.zh === 'read') return 2000; const n = (book.pages[pi].zh.join('').match(/[\u4e00-\u9fff]/g) || []).length; return Math.max(3000, Math.min(30000, 1500 + n / (READ_CPS[AGE(book)] || 4) * 1000)); };
+function paintWait() {
+  const w = mode === 'read' && !zhReady(); rd.classList.toggle('wait', w && set.zh !== 'hide');
+  $('#next').classList.toggle('lock', w); $('#next').setAttribute('aria-disabled', w);
+}
+function reveal() { if (heardP.has(pi)) return; heardP.add(pi); freeAt = Date.now() + 1000; paintWait(); if (set.zh !== 'both' && set.zh !== 'hide') try { zhB.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+function barOff() { const b = $('#zhbar') || txtEl.querySelector('#zhbar'); b.classList.remove('on'); }
+function barRun(all, left) { const b = $('#zhbar'); if (!b) return; b.classList.toggle('on', all > 1500); const i = b.firstElementChild; i.style.transition = 'none'; i.style.width = (1 - left / all) * 100 + '%'; void i.offsetWidth; i.style.transition = `width ${left}ms linear`; i.style.width = '100%'; }
+/* 還沒念完就按下一頁：不翻頁，提醒先聽；停住的話就接著念 */
+function nudge() {
+  const w = zhB.querySelector('.zhw'); if (w) { w.classList.remove('nudge'); void w.offsetWidth; w.classList.add('nudge'); }
+  const n = $('#next'); n.classList.remove('nudge'); void n.offsetWidth; n.classList.add('nudge');
+  if (!playing) { cont = false; hidePop(); readPage(curG); }
+}
+/* 點單字或點圖會先停下來，聽完再接著念（或接著倒數） */
+function interrupt() { if (playing) { cont = true; leftMs = dueAt ? Math.max(800, dueAt - Date.now()) : 0; } playing = false; dueAt = 0; hush(); barOff(); paintPlay(); }
+function resume() {
+  if (!cont || !book || mode !== 'read' || !pop.hidden) return;
+  cont = false; if (leftMs) { playing = true; paintPlay(); turnSoon(leftMs); } else readPage(curG);
+}
+function turnSoon(ms) {
+  const tok = run, all = Math.max(ms, readMs()); dueAt = Date.now() + ms; barRun(all, ms);
+  turnT = setTimeout(() => { if (tok !== run || !playing) return; dueAt = 0; if (pi < book.pages.length - 1) { pi++; sfx('turn'); render(); readPage(0); } else startQuiz(); }, ms);
+}
 function clearMarks() { [enB, zhB].forEach(b => b.querySelectorAll('.on').forEach(x => x.classList.remove('on'))); }
 function openBook(i, from) {
-  unlock(); opener = from; bi = i; book = STORIES[i]; pi = 0; mode = 'read';
+  unlock(); opener = from; bi = i; book = STORIES[i]; pi = 0; mode = 'read'; heardP = new Set();
   rd.hidden = false; document.body.style.overflow = 'hidden'; $('#rdT').textContent = book.pages[0].en[0].replace(/\[([^\]|]+)(\|[^\]]+)?\]/g, '$1');
   txtEl.querySelector('#nosp').hidden = !!synth || Object.keys(CLIPS).length > 0; items = []; paintSegs(); paintCoins(); $('header').inert = $('main').inert = true;
   playing = true; render(); readPage(0, true);
   $('#play').focus();
 }
-function closeBook() { hush(); playing = false; hidePop(); rd.hidden = true; document.body.style.overflow = ''; book = null; $('header').inert = $('main').inert = false; shelf(); const s = grouped(STORIES[bi]), g = document.querySelector(`button[data-open="${bi}"]`) || (s && [...document.querySelectorAll('.go[data-ser]')].find(x => x.dataset.ser === s.k)); if (g) g.focus(); }
+function closeBook() { hush(); playing = false; cont = false; hidePop(); rd.hidden = true; document.body.style.overflow = ''; book = null; $('header').inert = $('main').inert = false; shelf(); const s = grouped(STORIES[bi]), g = document.querySelector(`button[data-open="${bi}"]`) || (s && [...document.querySelectorAll('.go[data-ser]')].find(x => x.dataset.ser === s.k)); if (g) g.focus(); }
 function render() {
+  cont = false; curG = 0; leftMs = dueAt = 0;
   hidePop(); bub.hidden = true;
   const p = book.pages[pi];
   $('#stage').innerHTML = '';
-  $('#stage').append($('#pic') || picEl, $('#txt') || txtEl);
+  $('#stage').append($('#pic') || picEl, $('#txt') || txtEl); $('#stage').scrollTop = 0;
   art.innerHTML = svgWrap(p.art(), true);
   enB.innerHTML = p.en.map((s, i) => `<span class="s" data-i="${i}">${parse(s).html}</span>`).join(' ');
-  zhB.innerHTML = p.zh.map((s, i) => `<span class="s" data-i="${i}">${esc(s)}</span>`).join('');
+  zhB.innerHTML = `<span class="zhw">👂 先聽英文，念完中文就會出現</span>` + p.zh.map((s, i) => `<span class="s" data-i="${i}">${esc(s)}</span>`).join('');
   $('#dots').innerHTML = book.pages.map((_, i) => `<i class="${i === pi ? 'on' : ''}"></i>`).join('') + '<i></i>';
   $('#prev').disabled = pi === 0; $('#next').disabled = false; $('#next').classList.remove('hint');
   $('#next').setAttribute('aria-label', pi === book.pages.length - 1 ? '小問題' : '下一頁');
   $('#prev').hidden = $('#next').hidden = $('#play').hidden = false;
-  paintPlay();
+  barOff(); paintWait(); paintPlay();
 }
 const picEl = $('#pic'), txtEl = $('#txt');
 function paintPlay() { $('#play').innerHTML = playing ? '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="5" height="16" rx="2" fill="currentColor"/><rect x="12" y="2" width="5" height="16" rx="2" fill="currentColor"/></svg>暫停' : '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2 L18 10 L4 18Z" fill="currentColor"/></svg>' + (pi === 0 && !items.length ? '開始' : '聽這頁'); }
@@ -654,7 +699,7 @@ function buildItems() {
 /* 整頁的英文串成一段一口氣念（不再一句一句停），中文也串成一段；
    用語音回報的位置標出念到的句子和字；電腦上有些聲音不回報位置，就照時間估算句子 */
 function readPage(from = 0) {
-  hush(); const tok = run; items = buildItems().slice(from); playing = true; paintPlay();
+  hush(); const tok = run; items = buildItems(); playing = true; cont = false; leftMs = dueAt = 0; barOff(); paintPlay();
   const groups = [];
   for (const it of items) { const g = groups[groups.length - 1]; if (g && g.lang === it.lang && g.n + it.text.length < 220) { g.items.push(it); g.n += it.text.length + 1; } else groups.push({ lang: it.lang, items: [it], n: it.text.length }); } /* Chrome 的線上聲音太長會被截斷，所以一段最多約 220 字 */
   groups.forEach(g => { let t = ''; g.items.forEach(it => { it.at = t.length; t += it.text + ' '; }); g.text = t.trim(); });
@@ -667,6 +712,7 @@ function readPage(from = 0) {
     if (tok !== run) return;
     clearMarks();
     if (gi >= groups.length) return pageDone(tok);
+    curG = gi; if (groups[gi].lang !== 'en-US') reveal();
     const g = groups[gi]; let heard = false, est = [];
     mark(g, 0);
     utter(g.text, g.lang, {
@@ -687,24 +733,25 @@ function readPage(from = 0) {
       done: () => { est.forEach(clearTimeout); if (tok === run) step(gi + 1); }
     });
   };
-  Promise.race([clipsP, new Promise(r => setTimeout(r, 2500))]).then(() => { if (tok === run) step(0); });
+  Promise.race([clipsP, new Promise(r => setTimeout(r, 2500))]).then(() => { if (tok === run) step(from > 0 && from < groups.length ? from : 0); });
 }
 function pageDone(tok) {
-  clearMarks();
-  if (set.auto === 'on') {
-    turnT = setTimeout(() => { if (tok !== run || !playing) return; if (pi < book.pages.length - 1) { pi++; sfx('turn'); render(); readPage(0); } else startQuiz(); }, 1300);
-  } else { playing = false; paintPlay(); $('#next').classList.add('hint'); }
+  clearMarks(); curG = 0; reveal();
+  if (set.auto === 'on') turnSoon(readMs());
+  else { playing = false; paintPlay(); $('#next').classList.add('hint'); }
 }
 function go(d) {
   if (!book) return; unlock();
   if (mode !== 'read') return;
+  if (d > 0 && !zhReady()) { nudge(); return; }
+  if (d > 0 && listenFirst() && Date.now() < freeAt) return; // 中文剛出現的那一秒先不翻，連按的手指才不會跳過
   if (d > 0 && pi === book.pages.length - 1) { hush(); startQuiz(); return; }
   const n = pi + d; if (n < 0 || n >= book.pages.length) return;
   hush(); pi = n; sfx('turn'); render(); if (playing) readPage(0);
 }
 $('#prev').onclick = () => go(-1);
 $('#next').onclick = () => go(1);
-$('#play').onclick = () => { unlock(); if (mode !== 'read') return; if (playing) { playing = false; hush(); paintPlay(); } else readPage(0); };
+$('#play').onclick = () => { unlock(); if (mode !== 'read') return; if (playing) { playing = false; cont = false; const l = dueAt ? Math.max(800, dueAt - Date.now()) : 0; hush(); dueAt = 0; leftMs = l; barOff(); paintPlay(); } else if (leftMs) { playing = true; paintPlay(); const l = leftMs; leftMs = 0; turnSoon(l); } else { hidePop(); readPage(curG); } };
 $('#rClose').onclick = closeBook;
 $('#rSet').onclick = e => { const o = $('#rOpts'); o.hidden = !o.hidden; e.currentTarget.setAttribute('aria-expanded', !o.hidden); };
 document.addEventListener('keydown', e => {
@@ -721,11 +768,11 @@ $('#stage').addEventListener('pointercancel', () => { sx = null; });
 $('#stage').addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 70 && mode === 'read') go(dx < 0 ? 1 : -1); });
 
 /* tap a word in the text */
-const stopReading = () => { playing = false; hush(); paintPlay(); };
+const stopReading = interrupt;
 enB.addEventListener('click', e => {
   const tw = e.target.closest('.tw'), w = e.target.closest('.w');
   if (tw) { stopReading(); showPop(tw.dataset.k, tw); return; }
-  if (w) { stopReading(); hidePop(); const t = w.textContent.replace(/[^A-Za-z’']/g, ''); if (t) { w.classList.add('on'); utter(t, 'en-US', { rate: .88 * spd(), done: () => w.classList.remove('on') }); } }
+  if (w) { hidePop(); stopReading(); const t = w.textContent.replace(/[^A-Za-z’']/g, ''); if (t) { w.classList.add('on'); utter(t, 'en-US', { rate: .88 * spd(), done: () => { w.classList.remove('on'); resume(); } }); } }
 });
 function showPop(k, at) {
   const d = WD[k]; if (!d) return;
@@ -742,7 +789,7 @@ function showPop(k, at) {
   say(); sfx('pop'); $('#popSay').focus();
 }
 let popFrom = null;
-function hidePop() { if (pop.hidden) return; const back = pop.contains(document.activeElement); pop.hidden = true; if (back && popFrom && popFrom.isConnected) popFrom.focus(); }
+function hidePop() { if (pop.hidden) return; const back = pop.contains(document.activeElement); pop.hidden = true; if (back && popFrom && popFrom.isConnected) popFrom.focus(); if (cont) { const t = run; setTimeout(() => { if (t === run) resume(); }, 250); } }
 document.addEventListener('pointerdown', e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.tw')) hidePop(); });
 
 /* 新書的小問題圖片：依實際大小置中放大，不會被切掉 */
@@ -759,13 +806,13 @@ function fitOpts() {
 /* tap a thing in the picture */
 art.addEventListener('click', e => {
   const h = e.target.closest('.hot'); if (!h) return;
-  stopReading(); hidePop();
+  hidePop(); stopReading();
   const pr = $('#pic').getBoundingClientRect();
   bub.innerHTML = `${esc(h.dataset.en)}${set.zh !== 'hide' ? `<small>${esc(h.dataset.zh)}</small>` : ''}`;
   const hr = h.getBoundingClientRect(), cx = e.clientX || hr.left + hr.width / 2, cy = e.clientY || hr.top + hr.height / 2;
   bub.style.left = Math.max(70, Math.min(cx - pr.left, pr.width - 70)) + 'px'; bub.style.top = Math.max(48, cy - pr.top) + 'px';
   bub.hidden = false; clearTimeout(bub._t); bub._t = setTimeout(() => bub.hidden = true, 2600);
-  sfx('pop'); utter(h.dataset.en, 'en-US', { rate: .88 * spd(), done: () => { if (set.zh === 'read') utter(h.dataset.zh, 'zh-TW'); } });
+  const tok = run; sfx('pop'); utter(h.dataset.en, 'en-US', { rate: .88 * spd(), done: () => { if (tok !== run) return; if (set.zh === 'read') utter(h.dataset.zh, 'zh-TW', { done: () => { if (tok === run) resume(); } }); else setTimeout(() => { if (tok === run) resume(); }, 900); } });
 });
 
 /* ---------- quiz ---------- */
@@ -774,18 +821,19 @@ function showQ() {
   hush(); hidePop(); tries = 0;
   const q = book.quiz[qi];
   const opts = shuffle(q.opts.map((o, i) => ({ o, i })));
-  $('#prev').hidden = $('#next').hidden = $('#play').hidden = true;
+  $('#prev').hidden = $('#next').hidden = $('#play').hidden = true; rd.classList.remove('wait');
   $('#dots').innerHTML = book.quiz.map((_, i) => `<i class="${i === qi ? 'on' : ''}"></i>`).join('');
-  $('#stage').innerHTML = `<div class="quiz"><div class="qn">小問題 ${qi + 1} / ${book.quiz.length}</div><h3>${esc(q.q)}</h3>${set.zh !== 'hide' ? `<p class="qz">${esc(q.z)}</p>` : ''}<button class="again" type="button" id="qAgain">再聽一次</button>
+  $('#stage').innerHTML = `<div class="quiz${listenFirst() ? ' wait' : ''}"><div class="qn">小問題 ${qi + 1} / ${book.quiz.length}</div><h3>${esc(q.q)}</h3>${set.zh !== 'hide' ? `<p class="qz">${esc(q.z)}</p>` : ''}<button class="again" type="button" id="qAgain">再聽一次</button>
     <div class="opts ${q.type === 'txt' ? 'txto' : ''}">${opts.map(({ o, i }) => q.type === 'pic'
       ? `<button class="opt" type="button" data-i="${i}" aria-label="${esc(o[0])}"><svg viewBox="0 0 120 140" aria-hidden="true"><g>${o[1]()}</g></svg></button>`
       : `<button class="opt" type="button" data-i="${i}"><span class="ot">${esc(o[0])}</span>${set.zh !== 'hide' ? `<span class="oz">${esc(o[1])}</span>` : ''}</button>`).join('')}</div></div>`;
   if (book.day || book.fit || book.xmas) fitOpts();
-  const sayQ = () => { hush(); const tok = run; utter(q.q.replace('___', 'blank'), 'en-US', { done: () => { if (tok === run && set.zh === 'read') utter(q.z, 'zh-TW'); } }); };
+  const sayQ = () => { hush(); const tok = run; utter(q.q.replace('___', 'blank'), 'en-US', { done: () => { if (tok !== run) return; showZ(); if (set.zh === 'read') utter(q.z, 'zh-TW'); } }); };
+  const showZ = () => { const el = $('#stage').querySelector('.quiz'); if (el) el.classList.remove('wait'); };
   $('#qAgain').onclick = sayQ;
   $('#stage').querySelector('.opts').onclick = e => {
     const b = e.target.closest('.opt'); if (!b || b.disabled) return;
-    const o = q.opts[+b.dataset.i];
+    const o = q.opts[+b.dataset.i]; showZ();
     if (o[2]) {
       if (tries === 0) firstOK++;
       b.classList.add('ok'); sfx('ok'); $('#stage').querySelectorAll('.opt').forEach(x => x.disabled = true);
@@ -831,7 +879,7 @@ function finish() {
     if (allGot || book !== bk2) return; allGot = true;
     addCoins(AGE(book), 5); paintCoins(); $('#eAllG').hidden = false; $('#eAll').querySelector('small').textContent = '（這次已拿 5 金幣）'; sfx('ok');
   });
-  $('#eAgain').onclick = () => { pi = 0; mode = 'read'; playing = true; render(); readPage(0); };
+  $('#eAgain').onclick = () => { heardP = new Set(); pi = 0; mode = 'read'; playing = true; render(); readPage(0); };
   if ($('#eNext')) $('#eNext').onclick = () => openBook(nextIdx(), opener);
   $('#eShelf').onclick = closeBook;
   $('#eAgain').focus({ preventScroll: true });
@@ -840,7 +888,7 @@ function finish() {
 
 /* boot */
 $('#rSpd').onclick = () => { const ks = Object.keys(SPD), i = ks.indexOf(set.rate); set.rate = ks[(i + 1) % ks.length]; W('pb_rate', set.rate); paintSegs(); sfx('pop');
-  if (audStop) { aud.defaultPlaybackRate = aud.playbackRate = spd(); } else if (book && mode === 'read' && playing) readPage(0); };
+  if (audStop) { aud.defaultPlaybackRate = aud.playbackRate = spd(); } else if (book && mode === 'read' && playing && !dueAt) readPage(curG); };
 paintSegs(); { let k = ''; try { k = decodeURIComponent((location.hash.match(/^#series-(.+)$/) || [])[1] || ''); } catch (e) {} if (k && showSer(k)) { let st = null; try { st = history.state; } catch (e) {} if (!st || !st.ser) hist('replaceState', { ser: k, root: 1 }, location.href); } else shelf(); } fillVoices();
 }
 </script>

@@ -199,5 +199,6 @@ Object.assign(WD, Object.fromEntries(Object.entries({
   expedition: ['探險、遠征', '[ˏɛkspəˋdɪʃən]', 'ㄝ(ㄎ) ㄙㄆㄜ ㄉㄧ* ㄕ*ㄜ(ㄋ)'],
   glimmer: ['微光', '[ˋglɪmɚ]', 'ㄍㄌㄧ* ㄇㄦ'],
   unfold: ['展開', '[ənˋfold]', 'ㄜ(ㄋ) ㄈㄡ(ㄌ)(ㄉ)'],
-  drag: ['拖著走', '[dræg]', 'ㄉㄖㄝ*(ㄍ)']
+  drag: ['拖著走', '[dræg]', 'ㄉㄖㄝ*(ㄍ)'],
+  tighten: ['變緊、拉緊', '[ˋtaɪtən]', 'ㄊㄞ ㄊㄜ(ㄋ)']
 }).filter(([k]) => !(k in WD))));

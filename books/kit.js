@@ -120,16 +120,16 @@ function lionfish() {
   const fan = Array.from({ length: 9 }, (_, i) => `<path d="M${-20 + i * 6} -12 L${-34 + i * 9} -46" stroke="#7a3b1e" stroke-width="3" stroke-linecap="round"/>`).join('') + Array.from({ length: 6 }, (_, i) => `<path d="M${-14 + i * 6} 12 L${-30 + i * 10} 40" stroke="#c1552a" stroke-width="3" stroke-linecap="round"/>`).join('');
   return `${fan}<path d="M30 0 L50 -16 L50 16Z" fill="#c1552a"/><ellipse cx="0" cy="0" rx="34" ry="17" fill="#c1552a"/>${[-18, -8, 2, 12, 22].map(x => `<rect x="${x}" y="-17" width="5" height="34" fill="#fff4e6"/>`).join('')}<circle cx="-22" cy="-4" r="5" fill="#fff"/>${eye(-22, -4, 2.6)}`;
 }
-const smallFish = (x, y, s = 1, c = '#ffb43a', d = 0) => T(x, y, s, `<path d="M10 0 L20 -8 L20 8Z" fill="${c}"/><ellipse rx="13" ry="8" fill="${c}"/>${eye(-6, -1, 2)}`, { c: 'bob', d });
+const smallFish = (x, y, s = 1, c = '#ffb43a', d = 0, f = 0) => T(x, y, s, `<path d="M9 0 Q16 -10 23 -9 Q19 0 23 9 Q16 10 9 0Z" fill="${c}"/><path d="M-3 -7 Q3 -15 10 -9 L7 -4Z M-2 7 Q3 13 8 9 L5 4Z" fill="${c}"/><path d="M9 0 Q16 -10 23 -9 Q19 0 23 9 Q16 10 9 0Z M-3 -7 Q3 -15 10 -9 L7 -4Z M-2 7 Q3 13 8 9 L5 4Z" fill="#000" opacity=".14"/><path d="M-15 0 Q-9 -10 1 -9 Q11 -8 14 0 Q11 8 1 9 Q-9 10 -15 0Z" fill="${c}"/><path d="M-3 -7 Q1 0 -3 7" stroke="#fff" stroke-width="1.8" fill="none" opacity=".8"/><path d="M4 -4 q3 4 0 8 M8 -3 q2 3 0 6" stroke="#fff" stroke-width="1.4" fill="none" opacity=".55"/><circle cx="-8" cy="-2" r="2.9" fill="#fff"/>${eye(-8.4, -2, 1.9)}<path d="M-13.4 2.6 q2.4 1.8 4.4 .2" stroke="#272241" stroke-width="1.2" fill="none" stroke-linecap="round"/>`, { c: 'bob', d, f });
 function seaBg(sand = true) {
   return `<rect width="400" height="280" fill="#1f7fbf"/><rect y="0" width="400" height="90" fill="#2a95d1"/>
   <g opacity=".1" fill="#fff"><path d="M60 0 L110 0 L60 200 L20 200Z"/><path d="M220 0 L260 0 L240 200 L190 200Z"/></g>
   ${sand ? '<path d="M0 222 Q80 204 170 220 Q260 236 330 216 Q370 206 400 214 V280 H0Z" fill="#f0d9a0"/>' : ''}
   ${[[30, 240, '#3fae5a'], [372, 236, '#2f9a48'], [350, 244, '#4cc06a']].map(([x, y, c]) => `<g transform="translate(${x} ${y})"><g class="sway"><path d="M0 0 Q-12 -30 0 -60 Q12 -88 2 -110" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/></g></g>`).join('')}
-  <g transform="translate(76 236)"><path d="M0 0 V-34 M0 -22 L-14 -40 M0 -26 L14 -46 M14 -46 L22 -56" stroke="#ff7aa2" stroke-width="7" stroke-linecap="round"/></g>
+  <g transform="translate(76 236)"><path d="M0 0 V-46 M0 -12 Q-18 -16 -20 -40 M-20 -30 Q-30 -32 -31 -44 M0 -16 Q18 -20 20 -48 M19 -34 Q30 -36 31 -50 M0 -30 Q-10 -34 -9 -54 M0 -34 Q9 -40 9 -58" stroke="#e8557f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M0 0 V-46 M0 -12 Q-18 -16 -20 -40 M-20 -30 Q-30 -32 -31 -44 M0 -16 Q18 -20 20 -48 M19 -34 Q30 -36 31 -50 M0 -30 Q-10 -34 -9 -54 M0 -34 Q9 -40 9 -58" stroke="#ff8fb1" stroke-width="4" stroke-linecap="round" fill="none"/></g>
   ${[[120, 200], [250, 180], [320, 210], [180, 150]].map(([x, y], i) => `<g class="rise" style="animation-delay:${i * .8}s"><circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#d9f3ff" stroke-width="2"/></g>`).join('')}`;
 }
-const coral = (x, y) => hot('coral', '珊瑚', `<g transform="translate(${x} ${y})"><path d="M0 0 V-34 M0 -22 L-14 -40 M0 -26 L14 -46 M14 -46 L22 -56" stroke="#ff7aa2" stroke-width="7" stroke-linecap="round"/></g>`);
+const coral = (x, y) => hot('coral', '珊瑚', `<g transform="translate(${x} ${y})"><path d="M0 0 V-46 M0 -12 Q-18 -16 -20 -40 M-20 -30 Q-30 -32 -31 -44 M0 -16 Q18 -20 20 -48 M19 -34 Q30 -36 31 -50 M0 -30 Q-10 -34 -9 -54 M0 -34 Q9 -40 9 -58" stroke="#e8557f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M0 0 V-46 M0 -12 Q-18 -16 -20 -40 M-20 -30 Q-30 -32 -31 -44 M0 -16 Q18 -20 20 -48 M19 -34 Q30 -36 31 -50 M0 -30 Q-10 -34 -9 -54 M0 -34 Q9 -40 9 -58" stroke="#ff8fb1" stroke-width="4" stroke-linecap="round" fill="none"/></g>`);
 
 
 /* ======================================================================
@@ -193,7 +193,7 @@ function kid(o = {}) {
   }[o.hs || 'short'];
   const extras = ''
     + (o.glasses ? `<g fill="none" stroke="${K}" stroke-width="2"><circle cx="-9" cy="${hY}" r="6.5"/><circle cx="9" cy="${hY}" r="6.5"/><path d="M-2.5 ${hY} H2.5"/></g>` : '')
-    + (o.cap ? `<path d="M${-hR} ${hY - 6} Q0 ${top0 - 14} ${hR} ${hY - 6}Z" fill="${o.cap}"/><path d="M${hR - 4} ${hY - 8} q16 -2 22 4 q-12 2 -22 0z" fill="${o.cap}"/>` : '')
+    + (o.cap ? `<path d="M${-hR - 1} ${hY - 11} Q${-hR - 3} ${top0 - 13} 0 ${top0 - 14} Q${hR + 3} ${top0 - 13} ${hR + 1} ${hY - 11} Q0 ${hY - 22} ${-hR - 1} ${hY - 11}Z" fill="${o.cap}"/><path d="M0 ${top0 - 14} V${hY - 18} M${-hR * .55} ${top0 - 9} Q${-hR * .62} ${hY - 24} ${-hR * .5} ${hY - 15} M${hR * .55} ${top0 - 9} Q${hR * .62} ${hY - 24} ${hR * .5} ${hY - 15}" stroke="#000" stroke-opacity=".16" stroke-width="1.8" fill="none"/><circle cx="0" cy="${top0 - 14}" r="3" fill="${o.cap}"/><path d="M${-hR - 3} ${hY - 11} Q0 ${hY - 27} ${hR + 3} ${hY - 11} Q${hR - 2} ${hY - 5} 0 ${hY - 12} Q${-hR + 2} ${hY - 5} ${-hR - 3} ${hY - 11}Z" fill="${o.cap}"/><path d="M${-hR - 3} ${hY - 11} Q0 ${hY - 27} ${hR + 3} ${hY - 11} Q${hR - 2} ${hY - 5} 0 ${hY - 12} Q${-hR + 2} ${hY - 5} ${-hR - 3} ${hY - 11}Z" fill="#000" opacity=".22"/>` : '')
     + (o.bow ? `<path d="M${hR - 10} ${top0 + 4} l10 -8 v14z M${hR - 10} ${top0 + 4} l-10 -8 v14z" fill="${o.bow}"/><circle cx="${hR - 10}" cy="${top0 + 4}" r="3" fill="${o.bow}"/>` : '')
     + (o.hat ? o.hat(hY, top0, hR) : '');
   const hand = o.arm === 'hold' ? [hw - 3 + 30 * Math.sin(80 * Math.PI / 180), sy + 30 * Math.cos(80 * Math.PI / 180)] : [hw + 2, sy + 30];
