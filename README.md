@@ -72,11 +72,14 @@ Our World 的例句和中文是自行編寫的練習句，不是課本原文。
 - 紅色的字點一下聽發音、看中文和音標；點圖裡的東西會說出英文。
 - 讀完有 3 題小問題，金幣直接加到單字樂園對應年齡的金幣。
 - 中文翻譯可顯示／念出／隱藏，可自動翻頁。
-- 同一個系列在書架上只放一個封面，點進去看整套。加新書時照 `books/index.html` 裡「系列」那段註解寫 `xmas`／`boba`／`series`＋`ep`（粉圓大冒險四季是 `bq`、`bq2`、`bq3`、`bq4`），就會自己收進系列；全新的系列再加 `seriesZh`。
+- 同一個系列在書架上只放一個封面，點進去看整套。加新書時照 `books/index.html` 裡「系列」那段註解寫 `xmas`／`boba`／`series`＋`ep`（粉圓大冒險第一季是 `bq`，後面是 `bq2`、`bq3`…一直到 `bq11`），就會自己收進系列；全新的系列再加 `seriesZh`。
 - 選單有五格：6、8、11、12 歲和「粉圓」。粉圓的書（`boba` 或 `bq`…，聖誕節的除外）只出現在粉圓那一格：粉圓大冒險一季一個封面，生活小故事一個封面；讀完的金幣照舊加在那本書的級別。
 - 粉圓大冒險一季一季打開：前一季每一集都讀過（`pb_books` 有紀錄），下一季才打開；書架只多放下一季的上鎖封面。讀過後面幾季的孩子不會被鎖回去。大人可以在「給家長」先打開下一季，季數記在 `pb_books._sea`（`n` 固定 0），會跟帳號同步。加新的一季只要寫好 `series` 和 `ep`，不用改規則。
 - 粉圓大冒險第三季《環遊世界》20 集（11 歲）在 `books/boba-quest3.js`，單字在 `books/words_boba3.js`。
 - 粉圓大冒險第四季《台灣遊》20 集（11 歲）在 `books/boba-quest4.js`，單字在 `books/words_boba4.js`，走完 22 個縣市。
+- 粉圓大冒險第五季《宇宙遊》20 集（11 歲）在 `books/boba-quest5.js`，單字在 `books/words_boba5.js`。
+- 第一到第四季第 1 集的前情提要和人物介紹在 `books/boba-recap.js`，用書的 id 插在封面後面，要排在 `boba-quest4.js` 後面載入。
+- 粉圓大冒險的背景光影在 `books/kit-fine.js`（排在 `kit2.js` 後面載入）：故事檔用 `FINE.on()` 開頭、`fineAll(…); FINE.off();` 結尾。人物和粉圓維持原本畫法（包在 `RAW()` 裡，不加光影）。
 - 粉圓大冒險第六季《時光遊》20 集（11 歲）在 `books/boba-quest6.js`，單字在 `books/words_boba6.js`，series 是 `bq6`。
 - 粉圓大冒險第七季《台灣歷史遊》20 集（11 歲）在 `books/boba-quest7.js`，單字在 `books/words_boba7.js`，series 是 `bq7`。
 - 粉圓大冒險第八季《身體遊》20 集（11 歲）在 `books/boba-quest8.js`，單字在 `books/words_boba8.js`，series 是 `bq8`。
